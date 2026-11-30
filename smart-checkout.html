@@ -1,0 +1,1028 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="sc-title">Checkout Unificado - Bemobi | Case Study</title>
+    <link rel="icon" type="image/png" href="https://herllon.com/favicon.png">
+    <meta name="description" content="Case study: Smart Checkout da Bemobi. Digitalizando a arrecadação de Utilities com uma solução omnicanal de alta escala.">
+    
+    <!-- Social Sharing -->
+    <meta property="og:title" content="Case: Checkout Unificado - Herllon Alves">
+    <meta property="og:description" content="De R$650k a R$55M de TPV em 5 meses: a jornada de escala do Smart Checkout da Bemobi.">
+    <meta property="og:image" content="https://herllon.com/assets/images/og-v6.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://herllon.com/smart-checkout">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://herllon.com/assets/images/og-v6.png">
+    
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "wljl2zkhhn");
+    </script>
+
+    <style>
+      body.locked { opacity: 0; }
+    </style>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/lang.js"></script>
+    <script src="assets/js/analytics.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="assets/css/case.css">
+    <style>
+      :root {
+        --accent: #7d62fb;
+        --accent-bg: rgba(125, 98, 251, 0.08);
+        --accent-glow: rgba(125, 98, 251, 0.6);
+        --accent-border: rgba(125, 98, 251, 0.35);
+        --glow: rgba(125, 98, 251, 0.6);
+      }
+      .hero-montage {
+        position: relative; width: 100%; height: 420px;
+        display: flex; align-items: center; justify-content: center;
+        perspective: 1200px; pointer-events: none;
+        animation: float-hero 6s ease-in-out infinite;
+        will-change: transform;
+      }
+      .hero-montage::before {
+        content: ""; position: absolute; top: -5%; left: -5%; right: -5%; bottom: -5%;
+        background: radial-gradient(circle at center, var(--glow), transparent 50%);
+        z-index: -1;
+      }
+      .mock-screen {
+        position: absolute;
+        transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1), opacity 1s cubic-bezier(0.23, 1, 0.32, 1);
+        will-change: transform, opacity;
+      }
+      .mock-screen img {
+        max-height: 400px; width: auto; height: auto;
+        object-fit: contain; display: block;
+        filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.9));
+      }
+      .screen--vertical img { max-height: 320px !important; transform: scale(0.9); }
+      .screen--horizontal img { max-height: 380px !important; transform: scale(1.1); }
+
+      .mock-screen[data-pos="0"] { z-index: 3; transform: rotateY(-15deg) rotateX(5deg) translateZ(80px); opacity: 1; }
+      .mock-screen[data-pos="1"] { z-index: 2; transform: rotateY(10deg) rotateX(-5deg) translateX(80px) translateY(40px) translateZ(-40px); opacity: 0.8; }
+      .mock-screen[data-pos="2"] { z-index: 1; transform: rotateY(-25deg) rotateX(10deg) translateX(-80px) translateY(-60px) translateZ(-120px); opacity: 0.5; }
+
+      @keyframes float-hero {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+      }
+
+      @media (max-width: 600px) {
+        .hero-montage { height: 260px; animation: none; perspective: none; }
+        .mock-screen { transition: opacity 0.4s ease; transform: none !important; opacity: 0; }
+        .mock-screen[data-pos="0"] { opacity: 1; }
+        .screen--vertical img { max-height: 220px !important; transform: none; }
+        .screen--horizontal img { max-height: 180px !important; transform: none; }
+      }
+
+      /* ── Process step output ── */
+      .process-step { margin-top: 48px; }
+      .process-step-header {
+        display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px;
+      }
+      .process-step-num {
+        font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em;
+        text-transform: uppercase; color: var(--accent);
+        font-family: var(--mono, monospace); flex-shrink: 0;
+      }
+      .process-step-title {
+        font-size: 0.95rem; font-weight: 700; color: var(--white);
+      }
+      .process-step-why {
+        font-size: 0.85rem; color: var(--soft); line-height: 1.6;
+        margin-bottom: 20px; max-width: 680px;
+      }
+      .process-output {
+        margin-top: 20px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: 0 10px 10px 0;
+        padding: 16px 20px;
+        display: flex; flex-direction: column; gap: 8px;
+      }
+      .process-output-label {
+        font-size: 0.62rem; font-weight: 700; letter-spacing: 0.13em;
+        text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
+      }
+      .process-output-item {
+        display: flex; align-items: flex-start; gap: 10px;
+        font-size: 0.8rem; color: var(--soft); line-height: 1.5;
+      }
+      .process-output-item::before {
+        content: "→"; color: var(--accent); font-weight: 700;
+        flex-shrink: 0; margin-top: 1px;
+      }
+      .process-output--link {
+        border-left-color: #60a5fa;
+      }
+      .process-output--link .process-output-label { color: #60a5fa; }
+      .process-output--link .process-output-item::before { color: #60a5fa; }
+
+      /* ── Personas ── */
+      .subsection-type {
+        font-size: 0.63rem; font-weight: 700; letter-spacing: 0.13em;
+        text-transform: uppercase; color: var(--soft);
+        margin: 32px 0 14px; display: flex; align-items: center; gap: 10px;
+      }
+      .subsection-type::after {
+        content: ""; flex: 1; height: 1px; background: var(--border);
+      }
+      .personas-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      }
+      .personas-grid--single { grid-template-columns: 1fr; }
+      .personas-grid--three  { grid-template-columns: repeat(3, 1fr); }
+      .persona-card {
+        padding: 24px; border-top: 2px solid var(--border);
+        background: var(--surface2); border-radius: 12px;
+      }
+      .persona-card--op       { border-top-color: var(--accent); }
+      .persona-card--consumer { border-top-color: #60a5fa; }
+      .persona-header {
+        display: flex; align-items: center; gap: 14px; margin-bottom: 18px;
+      }
+      .persona-avatar {
+        width: 40px; height: 40px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 0.75rem; font-weight: 800; flex-shrink: 0;
+        object-fit: cover;
+      }
+      .persona-card--op       .persona-avatar { background: var(--accent-bg); color: var(--accent); }
+      .persona-card--consumer .persona-avatar { background: rgba(96,165,250,0.1); color: #60a5fa; }
+      .persona-name { font-size: 0.9rem; font-weight: 700; line-height: 1.2; }
+      .persona-role { font-size: 0.72rem; color: var(--soft); margin-top: 2px; }
+      .persona-badge {
+        font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em;
+        text-transform: uppercase; padding: 2px 7px; border-radius: 3px;
+        margin-left: auto; flex-shrink: 0;
+      }
+      .persona-card--op       .persona-badge { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
+      .persona-card--consumer .persona-badge { background: rgba(96,165,250,0.08); color: #60a5fa; border: 1px solid rgba(96,165,250,0.2); }
+      .persona-lists {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px;
+      }
+      .persona-list-label {
+        font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em;
+        text-transform: uppercase; color: var(--soft); margin-bottom: 8px;
+      }
+      .persona-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+      .persona-list li {
+        font-size: 0.78rem; color: var(--soft); line-height: 1.5;
+        padding-left: 12px; position: relative;
+      }
+      .persona-list li::before {
+        content: ""; position: absolute; left: 0; top: 8px;
+        width: 4px; height: 4px; border-radius: 50%;
+      }
+      .persona-card--op       .persona-list li::before { background: var(--accent); }
+      .persona-card--consumer .persona-list li::before { background: #60a5fa; }
+      .persona-quote {
+        font-size: 0.78rem; color: var(--soft); font-style: italic;
+        line-height: 1.6; border-left: 2px solid var(--border);
+        padding-left: 12px; margin-top: 16px;
+      }
+      @media (max-width: 900px) {
+        .personas-grid--three { grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 600px) {
+        .personas-grid, .personas-grid--three { grid-template-columns: 1fr; }
+      }
+
+      /* ── Needs → Features grid ── */
+      .needs-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px;
+      }
+      .needs-group {
+        background: var(--surface2); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden;
+      }
+      .needs-group-header {
+        display: flex; align-items: center; gap: 8px;
+        padding: 10px 14px; border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .needs-group-name { font-weight: 700; font-size: 0.85rem; }
+      .needs-group-badge {
+        font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em;
+        text-transform: uppercase; padding: 2px 6px; border-radius: 3px;
+      }
+      .needs-group-badge--op {
+        background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border);
+      }
+      .needs-group-badge--consumer {
+        background: rgba(96,165,250,0.08); color: #60a5fa; border: 1px solid rgba(96,165,250,0.2);
+      }
+      .needs-group-items { display: flex; flex-direction: column; }
+      .needs-item {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; padding: 9px 14px; border-bottom: 1px solid var(--border);
+        font-size: 0.78rem; color: var(--soft); line-height: 1.4;
+      }
+      .needs-item:last-child { border-bottom: none; }
+      .needs-item-text { flex: 1; }
+      .need-chip {
+        display: inline-flex; align-items: center; font-size: 0.68rem;
+        font-weight: 600; white-space: nowrap; padding: 2px 8px;
+        border-radius: 4px; border: 1px solid transparent; flex-shrink: 0;
+      }
+      .need-chip--mvp  { background: rgba(76,175,114,0.08); border-color: rgba(76,175,114,0.2); color: #4caf72; }
+      .need-chip--q2   { background: rgba(96,165,250,0.06); border-color: rgba(96,165,250,0.18); color: #60a5fa; }
+      .need-chip--road { background: var(--surface2); border-color: var(--border); color: var(--muted); }
+      @media (max-width: 700px) { .needs-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="locked">
+    <nav class="site-nav">
+      <div class="wrap" style="width: 100%">
+        <div class="nav-inner">
+          <a href="cases.html" class="nav-back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span data-i18n="nav-back">Voltar</span>
+          </a>
+          <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="pt">PT</button>
+            <span class="lang-sep">/</span>
+            <button class="lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <nav class="case-toc" id="case-toc" aria-label="Índice do case">
+      <ul class="toc-list">
+        <li><a href="#contexto" class="toc-link"><span class="toc-num">01</span><span class="toc-label" data-i18n="sc-toc-1">Contexto</span></a></li>
+        <li><a href="#processo" class="toc-link"><span class="toc-num">02</span><span class="toc-label" data-i18n="sc-toc-2">Processo</span></a></li>
+        <li><a href="#usuarios" class="toc-link"><span class="toc-num">03</span><span class="toc-label" data-i18n="sc-toc-3">Usuários</span></a></li>
+        <li><a href="#solucao" class="toc-link"><span class="toc-num">04</span><span class="toc-label" data-i18n="sc-toc-4">Solução</span></a></li>
+        <li><a href="#resultados" class="toc-link"><span class="toc-num">05</span><span class="toc-label" data-i18n="sc-toc-6">Resultados</span></a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <div class="wrap">
+      <div class="cs-header">
+        <span class="cs-header-id" data-i18n="sc-cs-id">Bemobi Smart Checkout</span>
+        <div class="cs-header-meta">
+          <span data-i18n="tag-pd">Product Design</span>
+          <span data-i18n="tag-fin">Fintech</span>
+          <span>2024</span>
+        </div>
+      </div>
+      <div class="hero">
+        <div class="hero-inner">
+          <div>
+            <span class="hero-label" data-i18n="sc-hero-label">Bemobi Ecossistema de Pagamentos</span>
+            <h1 class="hero-title" data-i18n="sc-title">Checkout Unificado</h1>
+            <p class="hero-desc" data-i18n="sc-hero-desc">
+              Digitalizando a arrecadação de gigantes de serviços essenciais (Energia, Água, Gás e Telecom) com uma solução omnicanal que une mobilidade, autoatendimento e automação.
+            </p>
+            <div class="hero-tags">
+              <span class="tag tag--accent">PRODUCT DESIGNER</span>
+              <span class="tag">B2B2C</span>
+              <span class="tag" data-i18n="tag-sc-omni">OMNICANAL</span>
+              <span class="tag" data-i18n="tag-sc-rec">PIX &amp; RECORRÊNCIA</span>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <div class="hero-stat-number">R$55M</div>
+                <div class="hero-stat-label" data-i18n="sc-stat1">TPV mensal de pico</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-number">412k</div>
+                <div class="hero-stat-label" data-i18n="sc-stat2">transações no semestre</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-number">85×</div>
+                <div class="hero-stat-label" data-i18n="sc-stat3">crescimento em 5 meses</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-number">22%</div>
+                <div class="hero-stat-label" data-i18n="sc-stat4">transações via PIX</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-montage">
+            <div class="mock-screen screen--horizontal" data-pos="0"><img src="https://herllon.com/assets/images/Utilities/web1.png" alt="Checkout 1"></div>
+            <div class="mock-screen screen--vertical" data-pos="1"><img src="https://herllon.com/assets/images/Utilities/pos1.png" alt="Checkout 2"></div>
+            <div class="mock-screen screen--vertical" data-pos="2"><img src="https://herllon.com/assets/images/Utilities/app1.png" alt="Checkout 3"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 - CONTEXTO -->
+    <section id="contexto">
+      <div class="wrap">
+        <button class="section-toggle" aria-expanded="true" aria-controls="body-contexto">
+          <div class="section-toggle-text">
+            <p class="section-label" data-i18n="sc-01-label">01 Contexto &amp; Problema</p>
+            <h2 class="section-title" data-i18n="sc-01-title">O que é Utilities?</h2>
+          </div>
+          <svg class="toggle-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="section-body" id="body-contexto">
+          <p class="section-desc" data-i18n="sc-01-desc">
+            No contexto corporativo, <strong>Utilities</strong> são empresas de serviços essenciais como eletricidade, saneamento, gás e telecomunicações. O desafio central era modernizar a arrecadação dessas companhias que sofriam com processos legados, falta de integração digital e altíssima inadimplência.
+          </p>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px;">
+            <figure class="case-figure">
+              <div class="case-image-wrap"><img src="https://herllon.com/assets/images/Utilities/analise equatorial.png" alt="Análise de maturidade"></div>
+              <figcaption class="case-caption" data-i18n="sc-fig1"><strong data-i18n="sc-fig1-t">Análise de maturidade:</strong> Mapeamento da jornada atual da Equatorial Energia identificando gaps digitais e pontos de perda na arrecadação presencial.</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <div class="case-image-wrap"><img src="https://herllon.com/assets/images/Utilities/invoice equatorial.png" alt="Fatura digital"></div>
+              <figcaption class="case-caption" data-i18n="sc-fig2"><strong data-i18n="sc-fig2-t">Fatura digital:</strong> Referência de como a Equatorial apresentava cobranças ao consumidor final ponto de partida para redesenhar o comprovante.</figcaption>
+            </figure>
+          </div>
+
+          <div class="pain-grid">
+            <div class="pain-card">
+              <div class="pain-number" data-i18n="sc-p1-num">Insight 01</div>
+              <div class="pain-title" data-i18n="sc-p1-t">Fluxos Extensos</div>
+              <div class="pain-desc" data-i18n="sc-p1-d">Fricção excessiva com campos obrigatórios desnecessários e etapas redundantes no checkout de pagamento.</div>
+            </div>
+            <div class="pain-card">
+              <div class="pain-number" data-i18n="sc-p2-num">Insight 02</div>
+              <div class="pain-title" data-i18n="sc-p2-t">Interface Quebrada</div>
+              <div class="pain-desc" data-i18n="sc-p2-d">Sistemas sem responsividade impedindo pagamento via dispositivos móveis, bloqueando a cobrança em campo.</div>
+            </div>
+            <div class="pain-card">
+              <div class="pain-number" data-i18n="sc-p3-num">Insight 03</div>
+              <div class="pain-title" data-i18n="sc-p3-t">Comprovantes Precários</div>
+              <div class="pain-desc" data-i18n="sc-p3-d">Ausência de informação clara e impossibilidade de download ou compartilhamento de recibos após o pagamento.</div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <p class="callout-label" data-i18n="sc-c1-t">Ponto de partida</p>
+            <p class="callout-text" data-i18n="sc-c1-d">
+              O tour pela jornada atual revelou que a perda do momento de contato presencial era o principal gerador de inadimplência o agente chegava, mas não conseguia finalizar a cobrança.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 - PROCESSO -->
+    <section id="processo">
+      <div class="wrap">
+        <button class="section-toggle" aria-expanded="true" aria-controls="body-processo">
+          <div class="section-toggle-text">
+            <p class="section-label" data-i18n="sc-02-label">02 Processo de Design</p>
+            <h2 class="section-title" data-i18n="sc-02-title">Como construímos a experiência</h2>
+          </div>
+          <svg class="toggle-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="section-body" id="body-processo">
+          <p class="section-desc" data-i18n="sc-02-desc">Cada etapa do processo produziu um artefato concreto que alimentou a seguinte. O userflow definiu o escopo, o benchmark calibrou os targets, e os testes com usuários reais geraram os insights que viraram as personas e o backlog de prioridades.</p>
+
+          <!-- Etapa 1 -->
+          <div class="process-step">
+            <div class="process-step-header">
+              <span class="process-step-num" data-i18n="sc-ps1-num">Etapa 01</span>
+              <span class="process-step-title" data-i18n="sc-sub1">Userflow &amp; Arquitetura</span>
+            </div>
+            <p class="process-step-why" data-i18n="sc-ps1-why">Antes de qualquer tela, mapeamos todos os fluxos possíveis nos três canais. O objetivo era entender onde os contextos de uso divergiam, e onde o mesmo comportamento exigia soluções completamente diferentes.</p>
+            <figure class="case-figure">
+              <div class="case-image-wrap"><img src="https://herllon.com/assets/images/Utilities/userflow.png" alt="Userflow"></div>
+              <figcaption class="case-caption"><strong data-i18n="sc-fig3-t">Userflow completo:</strong> <span data-i18n="sc-fig3">Mapeamento de todos os fluxos do autoatendimento web até a cobrança presencial via POS.</span></figcaption>
+            </figure>
+            <div class="process-output">
+              <span class="process-output-label" data-i18n="sc-ps1-out-label">O que isso gerou</span>
+              <div class="process-output-item" data-i18n="sc-ps1-o1">3 tracks de design independentes: web (autoatendimento), app mobile (scan + histórico) e POS presencial, cada um com modelo de interação próprio</div>
+              <div class="process-output-item" data-i18n="sc-ps1-o2">Identificação de que o operador de campo tinha constraints únicos: conexão instável, teclado físico e necessidade de confirmação presencial, inviáveis no mesmo fluxo do consumidor web</div>
+              <div class="process-output-item" data-i18n="sc-ps1-o3">Definição do escopo do MVP: quais jornadas entravam no primeiro ciclo e quais iam para o roadmap</div>
+            </div>
+          </div>
+
+          <!-- Etapa 2 -->
+          <div class="process-step">
+            <div class="process-step-header">
+              <span class="process-step-num" data-i18n="sc-ps2-num">Etapa 02</span>
+              <span class="process-step-title" data-i18n="sc-sub2">Benchmarking</span>
+            </div>
+            <p class="process-step-why" data-i18n="sc-ps2-why">Com o mapa de jornadas definido, analisamos o que existia no mercado, tanto concorrentes diretos quanto referências de fintechs, para entender por que os sistemas de utilities falhavam e qual bar de qualidade queríamos atingir.</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px">
+              <figure class="case-figure">
+                <div class="case-image-wrap"><img src="https://herllon.com/assets/images/Utilities/benchmark direto.png" alt="Bench direto"></div>
+                <figcaption class="case-caption"><strong data-i18n="sc-fig4-t">Benchmark direto:</strong> <span data-i18n="sc-fig4">Análise dos concorrentes que atuam no mesmo segmento de utilities.</span></figcaption>
+              </figure>
+              <figure class="case-figure">
+                <div class="case-image-wrap"><img src="https://herllon.com/assets/images/Utilities/benchmark indireto.png" alt="Bench indireto"></div>
+                <figcaption class="case-caption"><strong data-i18n="sc-fig5-t">Benchmark indireto:</strong> <span data-i18n="sc-fig5">Referências de experiências de pagamento no mercado amplo (fintechs e bancos).</span></figcaption>
+              </figure>
+            </div>
+            <div class="process-output">
+              <span class="process-output-label" data-i18n="sc-ps2-out-label">O que isso gerou</span>
+              <div class="process-output-item" data-i18n="sc-ps2-o1">Concorrentes diretos tinham checkouts com 6 a 8 etapas e zero responsividade mobile, confirmando que o mercado estava abaixo do bar mínimo de usabilidade</div>
+              <div class="process-output-item" data-i18n="sc-ps2-o2">Fintechs como Nubank e Inter provavam que confirmação + pagamento cabiam em 2 telas: adotamos esse padrão como target em vez de imitar os sistemas legados de utilities</div>
+              <div class="process-output-item" data-i18n="sc-ps2-o3">Nenhum concorrente direto tinha POS mobile integrado. Oportunidade clara de diferenciação no canal de campo</div>
+            </div>
+          </div>
+
+          <!-- Etapa 3 -->
+          <div class="process-step">
+            <div class="process-step-header">
+              <span class="process-step-num" data-i18n="sc-ps3-num">Etapa 03</span>
+              <span class="process-step-title" data-i18n="sc-sub3">Testes de Usabilidade &amp; Entrevistas</span>
+            </div>
+            <p class="process-step-why" data-i18n="sc-ps3-why">Testamos protótipos com usuários reais dos três perfis: operadores de campo, consumidores digitais e conservadores. As sessões de entrevista geraram os dados qualitativos que transformamos em personas, cada uma com dores e objetivos verificados, não assumidos.</p>
+            <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px;">
+              <figure class="case-figure">
+                <div class="case-image-wrap"><img src="https://herllon.com/assets/images/Utilities/testes de usabilidade.png" alt="Testes"></div>
+                <figcaption class="case-caption"><strong data-i18n="sc-fig6-t">Sessões de teste:</strong> <span data-i18n="sc-fig6">Observação direta de usuários reais navegando o checkout, identificando atritos críticos.</span></figcaption>
+              </figure>
+              <figure class="case-figure">
+                <div class="case-image-wrap"><img src="https://herllon.com/assets/images/Utilities/consolidação dos testes.png" alt="Consolidação"></div>
+                <figcaption class="case-caption"><strong data-i18n="sc-fig7-t">Consolidação:</strong> <span data-i18n="sc-fig7">Achados sintetizados por severidade para priorizar o backlog de design.</span></figcaption>
+              </figure>
+            </div>
+            <div class="process-output process-output--link">
+              <span class="process-output-label" data-i18n="sc-ps3-out-label">O que isso gerou e o que vem a seguir</span>
+              <div class="process-output-item" data-i18n="sc-ps3-o2">Consumidores conservadores abandonavam no step de confirmação por não entenderem o que seria debitado. Gerou a tela de confirmação obrigatória com valor detalhado</div>
+              <div class="process-output-item" data-i18n="sc-ps3-o3">Usuários digitais esperavam poder escanear o código de barras em vez de digitar. Definiu o app mobile como canal necessário</div>
+              <div class="process-output-item" data-i18n="sc-ps3-o4">Os achados das entrevistas consolidaram os 4 perfis de usuário da seção seguinte: Daniel, João, Mônica e Eduardo</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 - USUARIOS -->
+    <section id="usuarios">
+      <div class="wrap">
+        <button class="section-toggle" aria-expanded="true" aria-controls="body-usuarios">
+          <div class="section-toggle-text">
+            <p class="section-label" data-i18n="sc-03-label">03 Usuários &amp; Personas</p>
+            <h2 class="section-title" data-i18n="sc-03-title">Para quem fizemos?</h2>
+          </div>
+          <svg class="toggle-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="section-body" id="body-usuarios">
+          <p class="section-desc" data-i18n="sc-03-desc">O Smart Checkout foi desenhado para dois perfis radicalmente diferentes: o operador de campo que precisa fechar uma negociação no momento da visita, e o consumidor final com graus distintos de familiaridade digital. Cada canal foi calibrado para quem o usa.</p>
+
+          <div class="subsection-type" data-i18n="sc-sub-b2b">B2B: Operadores de campo</div>
+          <div class="personas-grid personas-grid--single">
+            <div class="persona-card persona-card--op">
+              <div class="persona-header">
+                <img src="https://herllon.com/assets/images/personas/persona_daniel_operator_1778103679092.png" class="persona-avatar" alt="Daniel">
+                <div>
+                  <div class="persona-name">Daniel</div>
+                  <div class="persona-role" data-i18n="sc-da-role">30 anos · Operador de campo · Concessionária</div>
+                </div>
+                <span class="persona-badge">B2B</span>
+              </div>
+              <div class="persona-lists">
+                <div>
+                  <div class="persona-list-label" data-i18n="sc-goals">Objetivos</div>
+                  <ul class="persona-list">
+                    <li data-i18n="sc-da-g1">Fechar a negociação com o cliente no momento da visita</li>
+                    <li data-i18n="sc-da-g2">Registrar pagamento em tempo real sem voltar ao escritório</li>
+                    <li data-i18n="sc-da-g3">Ver histórico de débitos do cliente em campo</li>
+                  </ul>
+                </div>
+                <div>
+                  <div class="persona-list-label" data-i18n="sc-frust">Frustrações</div>
+                  <ul class="persona-list">
+                    <li data-i18n="sc-da-f1">Cliente quer pagar mas não tem boleto em mãos</li>
+                    <li data-i18n="sc-da-f2">Sistema não confirma recebimento na hora da visita</li>
+                    <li data-i18n="sc-da-f3">Sem meio de pagamento digital disponível em campo</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="persona-quote" data-i18n="sc-da-quote">"Chego na casa do cliente, ele quer pagar, e eu não tenho como receber. Perco o momento e ele acaba pagando com atraso."</div>
+            </div>
+          </div>
+
+          <div class="subsection-type" style="margin-top: 28px;" data-i18n="sc-sub-b2c">B2C: Consumidores finais</div>
+          <div class="personas-grid personas-grid--three">
+
+            <div class="persona-card persona-card--consumer">
+              <div class="persona-header">
+                <img src="https://herllon.com/assets/images/personas/persona_joao_student_1778103703006.png" class="persona-avatar" alt="João">
+                <div>
+                  <div class="persona-name">João</div>
+                  <div class="persona-role" data-i18n="sc-jo-role">22 anos · Estudante</div>
+                </div>
+                <span class="persona-badge">B2C</span>
+              </div>
+              <div class="persona-lists">
+                <div>
+                  <div class="persona-list-label" data-i18n="sc-goals">Objetivos</div>
+                  <ul class="persona-list">
+                    <li data-i18n="sc-jo-g1">Pagar a conta sem ir até a agência</li>
+                    <li data-i18n="sc-jo-g2">Parcelar débitos quando o dinheiro está curto</li>
+                    <li data-i18n="sc-jo-g3">Ter comprovante imediato no celular</li>
+                  </ul>
+                </div>
+                <div>
+                  <div class="persona-list-label" data-i18n="sc-frust">Frustrações</div>
+                  <ul class="persona-list">
+                    <li data-i18n="sc-jo-f1">Conta vence antes de lembrar de pagar</li>
+                    <li data-i18n="sc-jo-f2">Boleto vencido gera multa e mais atraso</li>
+                    <li data-i18n="sc-jo-f3">Sem opção de pagamento parcelado</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="persona-quote" data-i18n="sc-jo-quote">"Quando lembro da conta já tá vencida. Se pudesse pagar pelo celular na hora eu nunca mais atrasaria."</div>
+            </div>
+
+            <div class="persona-card persona-card--consumer">
+              <div class="persona-header">
+                <img src="https://herllon.com/assets/images/personas/persona_monica_digital_1778103730261.png" class="persona-avatar" alt="Mônica">
+                <div>
+                  <div class="persona-name">Mônica</div>
+                  <div class="persona-role" data-i18n="sc-mo-role">32 anos · Nativa digital</div>
+                </div>
+                <span class="persona-badge">B2C</span>
+              </div>
+              <div class="persona-lists">
+                <div>
+                  <div class="persona-list-label" data-i18n="sc-goals">Objetivos</div>
+                  <ul class="persona-list">
+                    <li data-i18n="sc-mo-g1">Resolver tudo em menos de 2 minutos pelo app</li>
+                    <li data-i18n="sc-mo-g2">Configurar débito automático ou alerta de vencimento</li>
+                    <li data-i18n="sc-mo-g3">Ter histórico de pagamentos acessível</li>
+                  </ul>
+                </div>
+                <div>
+                  <div class="persona-list-label" data-i18n="sc-frust">Frustrações</div>
+                  <ul class="persona-list">
+                    <li data-i18n="sc-mo-f1">Site da concessionária quebra no mobile</li>
+                    <li data-i18n="sc-mo-f2">Débito automático cancela sem aviso prévio</li>
+                    <li data-i18n="sc-mo-f3">Precisa confirmar cada pagamento manualmente</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="persona-quote" data-i18n="sc-mo-quote">"Começo o pagamento, trava, fecho o app e digo 'pago depois'. O depois às vezes não vem."</div>
+            </div>
+
+            <div class="persona-card persona-card--consumer">
+              <div class="persona-header">
+                <img src="https://herllon.com/assets/images/personas/persona_eduardo_humble.png" class="persona-avatar" alt="Eduardo">
+                <div>
+                  <div class="persona-name">Eduardo</div>
+                  <div class="persona-role" data-i18n="sc-ed-role">56 anos · Conservador</div>
+                </div>
+                <span class="persona-badge">B2C</span>
+              </div>
+              <div class="persona-lists">
+                <div>
+                  <div class="persona-list-label" data-i18n="sc-goals">Objetivos</div>
+                  <ul class="persona-list">
+                    <li data-i18n="sc-ed-g1">Pagar com segurança sabendo exatamente o que vai sair</li>
+                    <li data-i18n="sc-ed-g2">Ter comprovante físico ou por email</li>
+                    <li data-i18n="sc-ed-g3">Poder falar com alguém se algo der errado</li>
+                  </ul>
+                </div>
+                <div>
+                  <div class="persona-list-label" data-i18n="sc-frust">Frustrações</div>
+                  <ul class="persona-list">
+                    <li data-i18n="sc-ed-f1">Medo de pagar no valor errado ou duplicado</li>
+                    <li data-i18n="sc-ed-f2">Interface confusa sem explicação dos campos</li>
+                    <li data-i18n="sc-ed-f3">Sem canal de suporte imediato quando algo falha</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="persona-quote" data-i18n="sc-ed-quote">"Prefiro ir até a agência do que arriscar errar e perder dinheiro."</div>
+            </div>
+
+          </div>
+
+          <!-- Needs → Features -->
+          <h3 class="subsection-title" style="margin-top: 48px;" data-i18n="sc-feat-title">Como as personas geraram o produto omnicanal</h3>
+          <p class="section-desc" style="margin-bottom: 24px;" data-i18n="sc-feat-desc">Cada canal e funcionalidade do Smart Checkout tem origem direta em uma necessidade mapeada. O que não tinha persona associada foi explicitamente colocado no roadmap.</p>
+
+          <div class="needs-grid">
+
+            <div class="needs-group">
+              <div class="needs-group-header">
+                <span class="needs-group-name">Daniel</span>
+                <span class="needs-group-badge needs-group-badge--op">B2B</span>
+              </div>
+              <div class="needs-group-items">
+                <div class="needs-item">
+                  <span class="needs-item-text" data-i18n="sc-nc1">Fechar negociação no momento da visita</span>
+                  <span class="need-chip need-chip--mvp" data-i18n="sc-nch1">Smart POS presencial</span>
+                </div>
+                <div class="needs-item">
+                  <span class="needs-item-text" data-i18n="sc-nc2">Registrar pagamento em tempo real</span>
+                  <span class="need-chip need-chip--mvp" data-i18n="sc-nch2">Confirmação instantânea no sistema</span>
+                </div>
+                <div class="needs-item">
+                  <span class="needs-item-text" data-i18n="sc-nc3">Ver histórico de débitos do cliente em campo</span>
+                  <span class="need-chip need-chip--q2" data-i18n="sc-nch3">Histórico de faturas (Q2)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="needs-group">
+              <div class="needs-group-header">
+                <span class="needs-group-name">João</span>
+                <span class="needs-group-badge needs-group-badge--consumer">B2C</span>
+              </div>
+              <div class="needs-group-items">
+                <div class="needs-item">
+                  <span class="needs-item-text" data-i18n="sc-nc4">Pagar sem ir até a agência</span>
+                  <span class="need-chip need-chip--mvp" data-i18n="sc-nch4">Web Checkout autoatendimento</span>
+                </div>
+                <div class="needs-item">
+                  <span class="needs-item-text" data-i18n="sc-nc5">Parcelar débitos quando o dinheiro está curto</span>
+                  <span class="need-chip need-chip--mvp" data-i18n="sc-nch5">Parcelamento via cartão</span>
+                </div>
+                <div class="needs-item">
+                  <span class="needs-item-text" data-i18n="sc-nc6">Ter comprovante imediato no celular</span>
+                  <span class="need-chip need-chip--mvp" data-i18n="sc-nch6">Comprovante digital por SMS / email</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="needs-group">
+              <div class="needs-group-header">
+                <span class="needs-group-name">Mônica</span>
+                <span class="needs-group-badge needs-group-badge--consumer">B2C</span>
+              </div>
+              <div class="needs-group-items">
+                <div class="needs-item">
+                  <span class="needs-item-text" data-i18n="sc-nc7">Resolver em menos de 2 minutos pelo celular</span>
+                  <span class="need-chip need-chip--mvp" data-i18n="sc-nch7">App com leitura de código de barras</span>
+                </div>
+                <div class="needs-item">
+                  <span class="needs-item-text" data-i18n="sc-nc8">Configurar débito automático ou alerta</span>
+                  <span class="need-chip need-chip--q2" data-i18n="sc-nch8">Recorrência automática (Q2)</span>
+                </div>
+                <div class="needs-item">
+                  <span class="needs-item-text" data-i18n="sc-nc9">Ter histórico de pagamentos acessível</span>
+                  <span class="need-chip need-chip--q2" data-i18n="sc-nch9">Dashboard de faturas (Q2)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="needs-group">
+              <div class="needs-group-header">
+                <span class="needs-group-name">Eduardo</span>
+                <span class="needs-group-badge needs-group-badge--consumer">B2C</span>
+              </div>
+              <div class="needs-group-items">
+                <div class="needs-item">
+                  <span class="needs-item-text" data-i18n="sc-nc10">Pagar sabendo exatamente o valor antes de confirmar</span>
+                  <span class="need-chip need-chip--mvp" data-i18n="sc-nch10">Tela de confirmação obrigatória</span>
+                </div>
+                <div class="needs-item">
+                  <span class="needs-item-text" data-i18n="sc-nc11">Ter comprovante físico da transação</span>
+                  <span class="need-chip need-chip--mvp" data-i18n="sc-nch11">Impressão de comprovante via POS</span>
+                </div>
+                <div class="needs-item">
+                  <span class="needs-item-text" data-i18n="sc-nc12">Poder falar com alguém se algo der errado</span>
+                  <span class="need-chip need-chip--road" data-i18n="sc-nch12">Central de atendimento integrada</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 - SOLUCAO -->
+    <section id="solucao">
+      <div class="wrap">
+        <button class="section-toggle" aria-expanded="true" aria-controls="body-solucao">
+          <div class="section-toggle-text">
+            <p class="section-label" data-i18n="sc-04-label">04 A Solução Omnicanal</p>
+            <h2 class="section-title" data-i18n="sc-04-title">Ecossistema de Pagamentos Digitais</h2>
+          </div>
+          <svg class="toggle-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="section-body" id="body-solucao">
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px;">
+            <figure class="case-figure">
+              <div class="case-image-wrap"><img src="https://herllon.com/assets/images/Utilities/pos1.png" alt="POS 1"></div>
+              <figcaption class="case-caption" data-i18n="sc-fig8"><strong data-i18n="sc-fig8-t">POS Entrada:</strong> Tela inicial otimizada para campo.</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <div class="case-image-wrap"><img src="https://herllon.com/assets/images/Utilities/pos2.png" alt="POS 2"></div>
+              <figcaption class="case-caption" data-i18n="sc-fig9"><strong data-i18n="sc-fig9-t">POS Sucesso:</strong> Comprovante e impressão imediata.</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <div class="case-image-wrap"><img src="https://herllon.com/assets/images/Utilities/app1.png" alt="App 1"></div>
+              <figcaption class="case-caption" data-i18n="sc-fig10"><strong data-i18n="sc-fig10-t">App Scan:</strong> Identificação rápida de faturas via barcode.</figcaption>
+            </figure>
+            <figure class="case-figure">
+              <div class="case-image-wrap"><img src="https://herllon.com/assets/images/Utilities/app2.png" alt="App 2"></div>
+              <figcaption class="case-caption" data-i18n="sc-fig11"><strong data-i18n="sc-fig11-t">App Checkout:</strong> Seleção fluida de meios de pagamento.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 - RESULTADOS -->
+    <section id="resultados">
+      <div class="wrap">
+        <button class="section-toggle" aria-expanded="true" aria-controls="body-resultados">
+          <div class="section-toggle-text">
+            <p class="section-label" data-i18n="sc-06-label">05 Resultados</p>
+            <h2 class="section-title" data-i18n="sc-06-title">Impacto em números reais</h2>
+          </div>
+          <svg class="toggle-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="section-body" id="body-resultados">
+          <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center;">
+            <div>
+              <p class="section-desc" style="max-width: 100%;" data-i18n="sc-06-desc">
+                A Bemobi tornou-se parceira estratégica das maiores fornecedoras do país. O ecossistema escalou de R$650k para R$55M de TPV em apenas 5 meses, processando 412 mil transações em 17 estados.
+              </p>
+              <div style="display: grid; grid-template-columns: 1fr; gap: 32px; margin-top: 48px;">
+                <div style="border-left: 3px solid var(--accent); padding-left: 24px;">
+                  <div style="font-family: var(--mono); font-size: 3rem; font-weight: 800; color: var(--accent);">R$55M</div>
+                  <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em;" data-i18n="sc-stat1">TPV mensal de pico</div>
+                </div>
+                <div style="border-left: 3px solid var(--accent); padding-left: 24px;">
+                  <div style="font-family: var(--mono); font-size: 3rem; font-weight: 800; color: var(--accent);">85×</div>
+                  <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em;" data-i18n="sc-stat3">Crescimento em 5 meses</div>
+                </div>
+              </div>
+            </div>
+            <img src="https://herllon.com/assets/images/brazil-map-purple.png" alt="Mapa" style="width: 100%; filter: invert(1) hue-rotate(180deg) brightness(1.1); mix-blend-mode: multiply;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-cta-section" id="contact">
+      <div class="wrap">
+        <h2 class="cta-headline">
+          <span data-i18n="cta-headline-line1">Vamos fazer algo</span>
+          <span class="cta-headline-accent" data-i18n="cta-headline-accent">incrível juntos?</span>
+        </h2>
+        <a class="cta-say-hi" href="https://www.linkedin.com/in/herllon-alves/" target="_blank" rel="noopener">
+          <span data-i18n="cta-say-hi">Comece dizendo oi.</span>
+          <span class="cta-arrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+        </a>
+        <div class="cta-side-links">
+          <button class="cta-link" id="cta-email-btn">herllon.alves@gmail.com</button>
+          <span class="cta-link-sep"></span>
+          <a class="cta-link" href="cases.html" data-i18n="cta-home">Voltar para Home</a>
+        </div>
+        <div class="footer-grid"></div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <div class="toast-dot"></div>
+      <span data-i18n="toast-text">Email copiado</span>
+    </div>
+
+    <script src="assets/js/case.js"></script>
+    <script src="assets/js/case-suggester.js"></script>
+    <script>
+      // Hero Carousel
+      function rotateScreens() {
+        const screens = document.querySelectorAll('.mock-screen');
+        if (!screens.length) return;
+        let pos = [];
+        screens.forEach((s, i) => pos[i] = parseInt(s.getAttribute('data-pos')));
+        screens.forEach((s, i) => s.setAttribute('data-pos', (pos[i] + 1) % screens.length));
+      }
+      setInterval(rotateScreens, 4000);
+
+      // Email Clipboard & Toast
+      const copyEmail = () => {
+        navigator.clipboard.writeText('herllon.alves@gmail.com').then(() => {
+          const toast = document.getElementById('toast');
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 2500);
+        });
+      };
+
+      const emailBtn = document.getElementById('cta-email-btn');
+      const footerEmailBtn = document.getElementById('footer-email-btn');
+      if (emailBtn) emailBtn.addEventListener('click', copyEmail);
+      if (footerEmailBtn) footerEmailBtn.addEventListener('click', copyEmail);
+    </script>
+    <script>
+      window.translations = {
+        pt: {
+          'nav-back': 'Voltar', 'nav-work': 'Trabalho', 'nav-testimonials': 'Depoimentos', 'nav-contact': 'Contato', 'nav-cta': 'Diga oi',
+          'sc-toc-1': 'Contexto', 'sc-toc-2': 'Processo', 'sc-toc-3': 'Usuários', 'sc-toc-4': 'Solução', 'sc-toc-6': 'Resultados',
+          'sc-cs-id': 'Bemobi Smart Checkout', 'tag-pd': 'Product Design', 'tag-fin': 'Fintech',
+          'sc-hero-label': 'Bemobi Ecossistema de Pagamentos', 'sc-title': 'Checkout Unificado',
+          'sc-hero-desc': 'Digitalizando a arrecadação de gigantes de serviços essenciais (Energia, Água, Gás e Telecom) com uma solução omnicanal que une mobilidade, autoatendimento e automação.',
+          'tag-sc-omni': 'OMNICANAL', 'tag-sc-rec': 'PIX & RECORRÊNCIA',
+          'sc-stat1': 'TPV mensal de pico', 'sc-stat2': 'transações no semestre', 'sc-stat3': 'crescimento em 5 meses', 'sc-stat4': 'transações via PIX',
+          'sc-01-label': '01 Contexto & Problema', 'sc-01-title': 'O que é Utilities?',
+          'sc-01-desc': 'No contexto corporativo, Utilities são empresas de serviços essenciais como eletricidade, saneamento, gás e telecomunicações. O desafio central era modernizar a arrecadação dessas companhias que sofriam com processos legados, falta de integração digital e altíssima inadimplência.',
+          'sc-fig1-t': 'Análise de maturidade:', 'sc-fig1': 'Mapeamento da jornada atual da Equatorial Energia identificando gaps digitais e pontos de perda na arrecadação presencial.',
+          'sc-fig2-t': 'Fatura digital:', 'sc-fig2': 'Referência de como a Equatorial apresentava cobranças ao consumidor final ponto de partida para redesenhar o comprovante.',
+          'sc-p1-num': 'Insight 01', 'sc-p1-t': 'Fluxos Extensos', 'sc-p1-d': 'Fricção excessiva com campos obrigatórios desnecessários e etapas redundantes no checkout de pagamento.',
+          'sc-p2-num': 'Insight 02', 'sc-p2-t': 'Interface Quebrada', 'sc-p2-d': 'Sistemas sem responsividade impedindo pagamento via dispositivos móveis, bloqueando a cobrança em campo.',
+          'sc-p3-num': 'Insight 03', 'sc-p3-t': 'Comprovantes Precários', 'sc-p3-d': 'Ausência de informação clara e impossibilidade de download ou compartilhamento de recibos após o pagamento.',
+          'sc-c1-t': 'Ponto de partida', 'sc-c1-d': 'O tour pela jornada atual revelou que a perda do momento de contato presencial era o principal gerador de inadimplência o agente chegava, mas não conseguia finalizar a cobrança.',
+          'sc-02-label': '02 Processo de Design', 'sc-02-title': 'Como construímos a experiência',
+          'sc-02-desc': 'Cada etapa do processo produziu um artefato concreto que alimentou a seguinte. O userflow definiu o escopo, o benchmark calibrou os targets, e os testes com usuários reais geraram os insights que viraram as personas e o backlog de prioridades.',
+          'sc-sub1': 'Userflow & Arquitetura', 'sc-fig3-t': 'Userflow completo:', 'sc-fig3': 'Mapeamento de todos os fluxos do autoatendimento web até a cobrança presencial via POS.',
+          'sc-sub2': 'Benchmarking', 'sc-fig4-t': 'Benchmark direto:', 'sc-fig4': 'Análise dos concorrentes que atuam no mesmo segmento de utilities.',
+          'sc-fig5-t': 'Benchmark indireto:', 'sc-fig5': 'Referências de experiências de pagamento no mercado amplo (fintechs e bancos).',
+          'sc-sub3': 'Testes de Usabilidade & Entrevistas', 'sc-fig6-t': 'Sessões de teste:', 'sc-fig6': 'Observação direta de usuários reais navegando o checkout, identificando atritos críticos.',
+          'sc-fig7-t': 'Consolidação:', 'sc-fig7': 'Achados sintetizados por severidade para priorizar o backlog de design.',
+          'sc-ps1-num': 'Etapa 01',
+          'sc-ps1-why': 'Antes de qualquer tela, mapeamos todos os fluxos possíveis nos três canais. O objetivo era entender onde os contextos de uso divergiam, e onde o mesmo comportamento exigia soluções completamente diferentes.',
+          'sc-ps1-out-label': 'O que isso gerou',
+          'sc-ps1-o1': '3 tracks de design independentes: web (autoatendimento), app mobile (scan + histórico) e POS presencial, cada um com modelo de interação próprio',
+          'sc-ps1-o2': 'Identificação de que o operador de campo tinha constraints únicos: conexão instável, teclado físico e necessidade de confirmação presencial, inviáveis no mesmo fluxo do consumidor web',
+          'sc-ps1-o3': 'Definição do escopo do MVP: quais jornadas entravam no primeiro ciclo e quais iam para o roadmap',
+          'sc-ps2-num': 'Etapa 02',
+          'sc-ps2-why': 'Com o mapa de jornadas definido, analisamos o que existia no mercado, tanto concorrentes diretos quanto referências de fintechs, para entender por que os sistemas de utilities falhavam e qual bar de qualidade queríamos atingir.',
+          'sc-ps2-out-label': 'O que isso gerou',
+          'sc-ps2-o1': 'Concorrentes diretos tinham checkouts com 6 a 8 etapas e zero responsividade mobile, confirmando que o mercado estava abaixo do bar mínimo de usabilidade',
+          'sc-ps2-o2': 'Fintechs como Nubank e Inter provavam que confirmação + pagamento cabiam em 2 telas: adotamos esse padrão como target em vez de imitar os sistemas legados de utilities',
+          'sc-ps2-o3': 'Nenhum concorrente direto tinha POS mobile integrado. Oportunidade clara de diferenciação no canal de campo',
+          'sc-ps3-num': 'Etapa 03',
+          'sc-ps3-why': 'Testamos protótipos com usuários reais dos três perfis: operadores de campo, consumidores digitais e conservadores. As sessões de entrevista geraram os dados qualitativos que transformamos em personas, cada uma com dores e objetivos verificados, não assumidos.',
+          'sc-ps3-out-label': 'O que isso gerou e o que vem a seguir',
+          'sc-ps3-o2': 'Consumidores conservadores abandonavam no step de confirmação por não entenderem o que seria debitado. Gerou a tela de confirmação obrigatória com valor detalhado',
+          'sc-ps3-o3': 'Usuários digitais esperavam poder escanear o código de barras em vez de digitar. Definiu o app mobile como canal necessário',
+          'sc-ps3-o4': 'Os achados das entrevistas consolidaram os 4 perfis de usuário da seção seguinte: Daniel, João, Mônica e Eduardo',
+          'sc-03-label': '03 Usuários & Personas', 'sc-03-title': 'Para quem fizemos?',
+          'sc-03-desc': 'O Smart Checkout foi desenhado para dois perfis radicalmente diferentes: o operador de campo que precisa fechar uma negociação no momento da visita, e o consumidor final com graus distintos de familiaridade digital. Cada canal foi calibrado para quem o usa.',
+          'sc-sub-b2b': 'B2B: Operadores de campo',
+          'sc-goals': 'Objetivos', 'sc-frust': 'Frustrações',
+          'sc-da-role': '30 anos · Operador de campo · Concessionária',
+          'sc-da-g1': 'Fechar a negociação com o cliente no momento da visita',
+          'sc-da-g2': 'Registrar pagamento em tempo real sem voltar ao escritório',
+          'sc-da-g3': 'Ver histórico de débitos do cliente em campo',
+          'sc-da-f1': 'Cliente quer pagar mas não tem boleto em mãos',
+          'sc-da-f2': 'Sistema não confirma recebimento na hora da visita',
+          'sc-da-f3': 'Sem meio de pagamento digital disponível em campo',
+          'sc-da-quote': '"Chego na casa do cliente, ele quer pagar, e eu não tenho como receber. Perco o momento e ele acaba pagando com atraso."',
+          'sc-sub-b2c': 'B2C: Consumidores finais',
+          'sc-jo-role': '22 anos · Estudante',
+          'sc-jo-g1': 'Pagar a conta sem ir até a agência',
+          'sc-jo-g2': 'Parcelar débitos quando o dinheiro está curto',
+          'sc-jo-g3': 'Ter comprovante imediato no celular',
+          'sc-jo-f1': 'Conta vence antes de lembrar de pagar',
+          'sc-jo-f2': 'Boleto vencido gera multa e mais atraso',
+          'sc-jo-f3': 'Sem opção de pagamento parcelado',
+          'sc-jo-quote': '"Quando lembro da conta já tá vencida. Se pudesse pagar pelo celular na hora eu nunca mais atrasaria."',
+          'sc-mo-role': '32 anos · Nativa digital',
+          'sc-mo-g1': 'Resolver tudo em menos de 2 minutos pelo app',
+          'sc-mo-g2': 'Configurar débito automático ou alerta de vencimento',
+          'sc-mo-g3': 'Ter histórico de pagamentos acessível',
+          'sc-mo-f1': 'Site da concessionária quebra no mobile',
+          'sc-mo-f2': 'Débito automático cancela sem aviso prévio',
+          'sc-mo-f3': 'Precisa confirmar cada pagamento manualmente',
+          'sc-mo-quote': '"Começo o pagamento, trava, fecho o app e digo \'pago depois\'. O depois às vezes não vem."',
+          'sc-ed-role': '56 anos · Conservador',
+          'sc-ed-g1': 'Pagar com segurança sabendo exatamente o que vai sair',
+          'sc-ed-g2': 'Ter comprovante físico ou por email',
+          'sc-ed-g3': 'Poder falar com alguém se algo der errado',
+          'sc-ed-f1': 'Medo de pagar no valor errado ou duplicado',
+          'sc-ed-f2': 'Interface confusa sem explicação dos campos',
+          'sc-ed-f3': 'Sem canal de suporte imediato quando algo falha',
+          'sc-ed-quote': '"Prefiro ir até a agência do que arriscar errar e perder dinheiro."',
+          'sc-feat-title': 'Como as personas geraram o produto omnicanal',
+          'sc-feat-desc': 'Cada canal e funcionalidade do Smart Checkout tem origem direta em uma necessidade mapeada. O que não tinha persona associada foi explicitamente colocado no roadmap.',
+          'sc-nc1': 'Fechar negociação no momento da visita', 'sc-nch1': 'Smart POS presencial',
+          'sc-nc2': 'Registrar pagamento em tempo real', 'sc-nch2': 'Confirmação instantânea no sistema',
+          'sc-nc3': 'Ver histórico de débitos do cliente em campo', 'sc-nch3': 'Histórico de faturas (Q2)',
+          'sc-nc4': 'Pagar sem ir até a agência', 'sc-nch4': 'Web Checkout autoatendimento',
+          'sc-nc5': 'Parcelar débitos quando o dinheiro está curto', 'sc-nch5': 'Parcelamento via cartão',
+          'sc-nc6': 'Ter comprovante imediato no celular', 'sc-nch6': 'Comprovante digital por SMS / email',
+          'sc-nc7': 'Resolver em menos de 2 minutos pelo celular', 'sc-nch7': 'App com leitura de código de barras',
+          'sc-nc8': 'Configurar débito automático ou alerta', 'sc-nch8': 'Recorrência automática (Q2)',
+          'sc-nc9': 'Ter histórico de pagamentos acessível', 'sc-nch9': 'Dashboard de faturas (Q2)',
+          'sc-nc10': 'Pagar sabendo exatamente o valor antes de confirmar', 'sc-nch10': 'Tela de confirmação obrigatória',
+          'sc-nc11': 'Ter comprovante físico da transação', 'sc-nch11': 'Impressão de comprovante via POS',
+          'sc-nc12': 'Poder falar com alguém se algo der errado', 'sc-nch12': 'Central de atendimento integrada',
+          'sc-04-label': '04 A Solução Omnicanal', 'sc-04-title': 'Ecossistema de Pagamentos Digitais',
+          'sc-fig8-t': 'POS Entrada:', 'sc-fig8': 'Tela inicial otimizada para campo.',
+          'sc-fig9-t': 'POS Sucesso:', 'sc-fig9': 'Comprovante e impressão imediata.',
+          'sc-fig10-t': 'App Scan:', 'sc-fig10': 'Identificação rápida de faturas via barcode.',
+          'sc-fig11-t': 'App Checkout:', 'sc-fig11': 'Seleção fluida de meios de pagamento.',
+          'sc-06-label': '06 Resultados', 'sc-06-title': 'Impacto em números reais', 'sc-06-desc': 'A Bemobi tornou-se parceira estratégica das maiores fornecedoras do país. O ecossistema escalou de R$650k para R$55M de TPV em apenas 5 meses, processando 412 mil transações em 17 estados.',
+          'cta-headline-line1': 'Vamos fazer algo', 'cta-headline-accent': 'incrível juntos?', 'cta-say-hi': 'Comece dizendo oi.',
+          'cta-home': 'Voltar para Home', 'toast-text': 'Email copiado'
+        },
+        en: {
+          'nav-back': 'Back', 'nav-work': 'Work', 'nav-testimonials': 'Testimonials', 'nav-contact': 'Contact', 'nav-cta': 'Say hi',
+          'sc-toc-1': 'Context', 'sc-toc-2': 'Process', 'sc-toc-3': 'Users', 'sc-toc-4': 'Solution', 'sc-toc-6': 'Results',
+          'sc-cs-id': 'Bemobi Smart Checkout', 'tag-pd': 'Product Design', 'tag-fin': 'Fintech',
+          'sc-hero-label': 'Bemobi Payment Ecosystem', 'sc-title': 'Checkout Unificado',
+          'sc-hero-desc': 'Digitalizing the collection of essential service giants (Energy, Water, Gas, and Telecom) with an omnichannel solution that unites mobility, self-service, and automation.',
+          'tag-sc-omni': 'OMNICHANNEL', 'tag-sc-rec': 'PIX & RECURRENCE',
+          'sc-stat1': 'Peak monthly TPV', 'sc-stat2': 'transactions in semester', 'sc-stat3': 'growth in 5 months', 'sc-stat4': 'transactions via PIX',
+          'sc-01-label': '01 Context & Problem', 'sc-01-title': 'What are Utilities?',
+          'sc-01-desc': 'In the corporate context, Utilities are essential service companies like electricity, sanitation, gas, and telecommunications. The central challenge was to modernize the collection of these companies, which suffered from legacy processes, lack of digital integration, and high delinquency.',
+          'sc-fig1-t': 'Maturity analysis:', 'sc-fig1': 'Mapping the current journey of Equatorial Energia, identifying digital gaps and points of loss in in-person collection.',
+          'sc-fig2-t': 'Digital invoice:', 'sc-fig2': 'Reference of how Equatorial presented charges to the end consumer, starting point for redesigning the receipt.',
+          'sc-p1-num': 'Insight 01', 'sc-p1-t': 'Extensive Flows', 'sc-p1-d': 'Excessive friction with unnecessary required fields and redundant steps in the payment checkout.',
+          'sc-p2-num': 'Insight 02', 'sc-p2-t': 'Broken Interface', 'sc-p2-d': 'Non-responsive systems preventing payment via mobile devices, blocking field collection.',
+          'sc-p3-num': 'Insight 03', 'sc-p3-t': 'Precarious Receipts', 'sc-p3-d': 'Lack of clear information and impossibility of downloading or sharing receipts after payment.',
+          'sc-c1-t': 'Starting point', 'sc-c1-d': 'The tour of the current journey revealed that the loss of the in-person contact moment was the main driver of delinquency: the agent arrived but could not finalize the collection.',
+          'sc-02-label': '02 Design Process', 'sc-02-title': 'How we built the experience',
+          'sc-02-desc': 'Each process step produced a concrete artifact that fed the next. The userflow defined the scope, benchmarking calibrated the targets, and usability testing with real users generated the insights that became the personas and priority backlog.',
+          'sc-sub1': 'Userflow & Architecture', 'sc-fig3-t': 'Complete userflow:', 'sc-fig3': 'Mapping all flows, from web self-service to in-person collection via POS.',
+          'sc-sub2': 'Benchmarking', 'sc-fig4-t': 'Direct benchmark:', 'sc-fig4': 'Analysis of competitors acting in the same utilities segment.',
+          'sc-fig5-t': 'Indirect benchmark:', 'sc-fig5': 'References of payment experiences in the broader market (fintechs and banks).',
+          'sc-sub3': 'Usability Testing & Interviews', 'sc-fig6-t': 'Testing sessions:', 'sc-fig6': 'Direct observation of real users navigating the checkout, identifying critical frictions.',
+          'sc-fig7-t': 'Consolidation:', 'sc-fig7': 'Findings synthesized by severity to prioritize the design backlog.',
+          'sc-ps1-num': 'Step 01',
+          'sc-ps1-why': 'Before any screen, we mapped all possible flows across the three channels. The goal was to understand where usage contexts diverged, and where the same behavior required entirely different solutions.',
+          'sc-ps1-out-label': 'What this produced',
+          'sc-ps1-o1': '3 independent design tracks: web (self-service), mobile app (scan + history), and in-person POS, each with its own interaction model',
+          'sc-ps1-o2': 'The field operator had unique constraints: unstable connection, physical keyboard, and need for in-person confirmation, making a shared flow with the web consumer unfeasible',
+          'sc-ps1-o3': 'Definition of MVP scope: which journeys went into the first cycle and which went to the roadmap',
+          'sc-ps2-num': 'Step 02',
+          'sc-ps2-why': 'With the journey map defined, we analyzed what existed in the market, both direct competitors and fintech references, to understand why utilities systems failed and what quality bar we wanted to hit.',
+          'sc-ps2-out-label': 'What this produced',
+          'sc-ps2-o1': 'Direct competitors had checkouts with 6 to 8 steps and zero mobile responsiveness, confirming the market was below the minimum usability bar',
+          'sc-ps2-o2': 'Fintechs like Nubank and Inter proved that confirmation + payment fit in 2 screens: we adopted this pattern as the target instead of imitating legacy utilities systems',
+          'sc-ps2-o3': 'No direct competitor had integrated mobile POS. A clear differentiation opportunity in the field channel',
+          'sc-ps3-num': 'Step 03',
+          'sc-ps3-why': 'We tested prototypes with real users from three profiles: field operators, digital consumers, and conservatives. The interview sessions generated qualitative data that we turned into personas, each with verified pain points and goals, not assumptions.',
+          'sc-ps3-out-label': 'What this produced and what comes next',
+          'sc-ps3-o2': 'Conservative consumers abandoned at the confirmation step because they did not understand what would be charged. Generated the mandatory confirmation screen with detailed amount',
+          'sc-ps3-o3': 'Digital users expected to scan the barcode instead of typing. Defined the mobile app as a required channel',
+          'sc-ps3-o4': 'Interview findings consolidated the 4 user profiles in the following section: Daniel, João, Mônica and Eduardo',
+          'sc-03-label': '03 Users & Personas', 'sc-03-title': 'Who did we make it for?',
+          'sc-03-desc': 'Smart Checkout was designed for two radically different profiles: the field operator who needs to close a negotiation on the spot, and the end consumer with varying degrees of digital familiarity. Each channel was calibrated for who uses it.',
+          'sc-sub-b2b': 'B2B: Field Operators',
+          'sc-goals': 'Goals', 'sc-frust': 'Frustrations',
+          'sc-da-role': '30 years · Field Operator · Utility Provider',
+          'sc-da-g1': 'Close the negotiation with the client on the spot',
+          'sc-da-g2': 'Record payment in real time without returning to the office',
+          'sc-da-g3': 'View client debt history in the field',
+          'sc-da-f1': 'Client wants to pay but has no bill on hand',
+          'sc-da-f2': 'System does not confirm receipt at the time of the visit',
+          'sc-da-f3': 'No digital payment method available in the field',
+          'sc-da-quote': '"I arrive at the client\'s home, they want to pay, and I have no way to collect. I lose the moment and they end up paying late."',
+          'sc-sub-b2c': 'B2C: End Consumers',
+          'sc-jo-role': '22 years · Student',
+          'sc-jo-g1': 'Pay the bill without going to the agency',
+          'sc-jo-g2': 'Installment debts when money is tight',
+          'sc-jo-g3': 'Get an immediate receipt on the phone',
+          'sc-jo-f1': 'Bill comes due before remembering to pay',
+          'sc-jo-f2': 'Overdue bill generates fines and more delay',
+          'sc-jo-f3': 'No installment payment option',
+          'sc-jo-quote': '"By the time I remember the bill it\'s already overdue. If I could pay by phone on the spot I\'d never be late again."',
+          'sc-mo-role': '32 years · Digital Native',
+          'sc-mo-g1': 'Get everything done in under 2 minutes via the app',
+          'sc-mo-g2': 'Set up automatic debit or due date alerts',
+          'sc-mo-g3': 'Have accessible payment history',
+          'sc-mo-f1': 'Utility company website breaks on mobile',
+          'sc-mo-f2': 'Automatic debit cancels without prior notice',
+          'sc-mo-f3': 'Needs to manually confirm each payment',
+          'sc-mo-quote': '"I start the payment, it freezes, I close the app and tell myself \'I\'ll do it later\'. Later doesn\'t always come."',
+          'sc-ed-role': '56 years · Conservative',
+          'sc-ed-g1': 'Pay securely knowing exactly what will be charged',
+          'sc-ed-g2': 'Have a physical receipt or confirmation by email',
+          'sc-ed-g3': 'Be able to talk to someone if something goes wrong',
+          'sc-ed-f1': 'Fear of paying the wrong amount or double-charging',
+          'sc-ed-f2': 'Confusing interface with no explanation of fields',
+          'sc-ed-f3': 'No immediate support channel when something fails',
+          'sc-ed-quote': '"I prefer to go to the agency rather than risk making a mistake and losing money."',
+          'sc-feat-title': 'How personas shaped the omnichannel product',
+          'sc-feat-desc': 'Every channel and feature in Smart Checkout traces directly back to a mapped need. What had no persona attached was explicitly placed on the roadmap.',
+          'sc-nc1': 'Close deal on the spot during visit', 'sc-nch1': 'In-person Smart POS',
+          'sc-nc2': 'Record payment in real time', 'sc-nch2': 'Instant system confirmation',
+          'sc-nc3': 'View client debt history in the field', 'sc-nch3': 'Invoice history (Q2)',
+          'sc-nc4': 'Pay without going to the agency', 'sc-nch4': 'Web self-service checkout',
+          'sc-nc5': 'Installment debts when money is tight', 'sc-nch5': 'Card installment payments',
+          'sc-nc6': 'Get immediate receipt on the phone', 'sc-nch6': 'Digital receipt via SMS / email',
+          'sc-nc7': 'Get everything done in under 2 minutes by phone', 'sc-nch7': 'App with barcode scanning',
+          'sc-nc8': 'Set up automatic debit or alert', 'sc-nch8': 'Automatic recurrence (Q2)',
+          'sc-nc9': 'Have accessible payment history', 'sc-nch9': 'Invoice dashboard (Q2)',
+          'sc-nc10': 'Pay knowing exactly the amount before confirming', 'sc-nch10': 'Mandatory confirmation screen',
+          'sc-nc11': 'Have a physical receipt for the transaction', 'sc-nch11': 'Receipt printing via POS',
+          'sc-nc12': 'Be able to talk to someone if something goes wrong', 'sc-nch12': 'Integrated support center',
+          'sc-04-label': '04 The Omnichannel Solution', 'sc-04-title': 'Digital Payment Ecosystem',
+          'sc-fig8-t': 'POS Entry:', 'sc-fig8': 'Initial screen optimized for the field.',
+          'sc-fig9-t': 'POS Success:', 'sc-fig9': 'Success screen and immediate printing.',
+          'sc-fig10-t': 'App Scan:', 'sc-fig10': 'Quick invoice identification via barcode.',
+          'sc-fig11-t': 'App Checkout:', 'sc-fig11': 'Fluid selection of payment methods.',
+          'sc-06-label': '06 Results', 'sc-06-title': 'Impact in real numbers', 'sc-06-desc': 'Bemobi became a strategic partner for the country\'s largest providers. The ecosystem scaled from R$650k to R$55M TPV in just 5 months, processing 412k transactions in 17 states.',
+          'cta-headline-line1': 'Let\'s make something', 'cta-headline-accent': 'incredible together?', 'cta-say-hi': 'Start by saying hi.',
+          'cta-home': 'Back to Home', 'toast-text': 'Email copied'
+        }
+      };
+    </script>
+</body></html>

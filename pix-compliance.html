@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="https://herllon.com/favicon.png">
+    <title data-i18n="pix-title">Design dentro da Regulação | Case Study</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/lang.js"></script>
+    <script src="assets/js/analytics.js"></script>
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "wljl2zkhhn");
+    </script>
+    <link rel="stylesheet" href="assets/css/case.css" />
+    <style>
+      :root {
+        --accent: #008080;
+        --accent-bg: rgba(0, 128, 128, 0.08);
+        --accent-glow: rgba(0, 128, 128, 0.4);
+        --accent-border: rgba(0, 128, 128, 0.25);
+        --glow: rgba(0, 128, 128, 0.5);
+      }
+      body.locked { opacity: 0; }
+
+      .scope-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-top: 40px;
+      }
+
+      .scope-panel {
+        background: var(--surface2);
+        border-radius: 16px;
+        padding: 28px;
+        border: 1px solid var(--border);
+      }
+
+      .scope-panel--active {
+        border-color: var(--accent-border);
+        background: var(--accent-bg);
+      }
+
+      .scope-panel-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .scope-panel-count {
+        font-size: 2.4rem;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--accent);
+        font-family: var(--mono);
+      }
+
+      .scope-panel--inactive .scope-panel-count {
+        color: var(--soft);
+      }
+
+      .scope-panel-label {
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--soft);
+        font-weight: 600;
+        padding-top: 6px;
+        line-height: 1.5;
+      }
+
+      .scope-panel--active .scope-panel-label {
+        color: var(--accent);
+      }
+
+      .scope-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .scope-list-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.875rem;
+        color: var(--body);
+        line-height: 1.4;
+      }
+
+      .scope-list-item:last-child {
+        border-bottom: none;
+      }
+
+      .scope-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex-shrink: 0;
+        margin-top: 5px;
+      }
+
+      .scope-panel--inactive .scope-dot {
+        background: var(--border);
+      }
+
+      .scope-reason {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--soft);
+        margin-top: 2px;
+      }
+
+      .role-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-top: 40px;
+      }
+
+      .role-card {
+        background: var(--surface2);
+        border-radius: 16px;
+        padding: 28px;
+        border: 1px solid var(--border);
+      }
+
+      .role-card-eyebrow {
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .role-card-title {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--heading);
+        margin-bottom: 16px;
+      }
+
+      .role-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .role-list-item {
+        padding: 7px 0 7px 14px;
+        font-size: 0.875rem;
+        color: var(--body);
+        border-bottom: 1px solid var(--border);
+        position: relative;
+        line-height: 1.4;
+      }
+
+      .role-list-item:last-child {
+        border-bottom: none;
+      }
+
+      .role-list-item::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 14px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .impact-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 40px;
+      }
+
+      .impact-card {
+        background: var(--surface2);
+        border-radius: 14px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+        text-align: center;
+      }
+
+      .impact-card-number {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--accent);
+        font-family: var(--mono);
+        line-height: 1;
+        margin-bottom: 8px;
+      }
+
+      .impact-card-label {
+        font-size: 0.8rem;
+        color: var(--soft);
+        line-height: 1.4;
+      }
+
+      @media (max-width: 768px) {
+        .scope-grid { grid-template-columns: 1fr; }
+        .role-split { grid-template-columns: 1fr; }
+        .impact-grid { grid-template-columns: 1fr 1fr; }
+      }
+
+      @media (max-width: 480px) {
+        .impact-grid { grid-template-columns: 1fr; }
+      }
+
+      /* ── HERO PHONES (montagem ciclica) ── */
+      @keyframes float-hero {
+        0%, 100% { transform: translateY(0); }
+        50%       { transform: translateY(-14px); }
+      }
+
+      .pix-hero-montage {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 500px;
+        perspective: 1000px;
+        animation: float-hero 6s ease-in-out infinite;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      .pix-mock-screen {
+        position: absolute;
+        width: 210px;
+        height: 441px;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid rgba(0,0,0,0.08);
+        transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1),
+                    opacity    1s cubic-bezier(0.23, 1, 0.32, 1),
+                    box-shadow 1s cubic-bezier(0.23, 1, 0.32, 1);
+        will-change: transform, opacity;
+      }
+
+      .pix-mock-screen img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+      }
+
+      /* Todas as posições usam as mesmas funções na mesma ordem para interpolação suave */
+      .pix-mock-screen[data-pos="0"] {
+        z-index: 3;
+        transform: translateX(0px) translateY(0px) rotateY(-8deg) scale(1);
+        opacity: 1;
+        box-shadow: 0 32px 80px rgba(0,128,128,0.22), 0 16px 48px rgba(0,0,0,0.12);
+      }
+
+      .pix-mock-screen[data-pos="1"] {
+        z-index: 2;
+        transform: translateX(110px) translateY(30px) rotateY(20deg) scale(0.8);
+        opacity: 0.65;
+        box-shadow: 0 16px 40px rgba(0,0,0,0.10);
+      }
+
+      .pix-mock-screen[data-pos="2"] {
+        z-index: 1;
+        transform: translateX(-110px) translateY(30px) rotateY(-20deg) scale(0.8);
+        opacity: 0.65;
+        box-shadow: 0 16px 40px rgba(0,0,0,0.10);
+      }
+
+      @media (max-width: 1024px) {
+        .pix-hero-montage { height: 380px; }
+        .pix-mock-screen  { width: 170px; height: 357px; }
+        .pix-mock-screen[data-pos="1"] { transform: translateX(88px)  translateY(24px) rotateY(20deg)  scale(0.8); }
+        .pix-mock-screen[data-pos="2"] { transform: translateX(-88px) translateY(24px) rotateY(-20deg) scale(0.8); }
+      }
+
+      @media (max-width: 768px) {
+        .pix-hero-montage { display: none; }
+      }
+
+      /* ── PHONE MARQUEE (seção 02) ── */
+      @keyframes phone-scroll {
+        from { transform: translateX(0); }
+        to   { transform: translateX(-50%); }
+      }
+
+      .phone-marquee {
+        position: relative;
+        overflow: hidden;
+        padding: 36px 0 20px;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+      }
+
+      .phone-marquee-inner {
+        display: flex;
+        gap: 16px;
+        width: max-content;
+        animation: phone-scroll 28s linear infinite;
+      }
+
+      .phone-marquee-inner:hover {
+        animation-play-state: paused;
+      }
+
+      /* ── PHONE ITEM (compartilhado) ── */
+      .phone-item {
+        flex: 0 0 auto;
+        width: 158px;
+        height: 336px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 28px rgba(0,0,0,0.13);
+        border: 1px solid var(--border);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .phone-item img {
+        width: 100%;
+        height: 100% !important;
+        display: block;
+        object-fit: cover !important;
+        object-position: top !important;
+        transform: none !important;
+        cursor: default !important;
+      }
+
+      .phone-marquee .phone-item:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 20px 48px rgba(0,0,0,0.22);
+      }
+
+      /* ── PHONE DUO (seção 03 — jornada de envio) ── */
+      .phone-duo {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        align-items: flex-end;
+        padding: 24px 0 8px;
+      }
+
+      .phone-duo .phone-item {
+        width: 46%;
+        max-width: 190px;
+        height: auto;
+        aspect-ratio: 9 / 19.5;
+      }
+
+      .phone-duo .phone-item:nth-child(1) { transform: translateY(14px); }
+      .phone-duo .phone-item:nth-child(2) { transform: translateY(-14px); }
+
+      /* ── PHONE QUAD (seção 03 — jornadas gerenciadas) ── */
+      .phone-quad {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 16px 0 8px;
+      }
+
+      .phone-quad .phone-item {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 9 / 19.5;
+      }
+
+      @media (max-width: 768px) {
+        .phone-item { width: 120px; height: 256px; }
+        .phone-duo .phone-item { aspect-ratio: unset; height: 260px; }
+        .phone-quad .phone-item { aspect-ratio: unset; height: 190px; }
+      }
+
+      @media (max-width: 480px) {
+        .phone-item { width: 96px; height: 204px; border-radius: 14px; }
+        .phone-duo { gap: 12px; }
+        .phone-quad .phone-item { height: 150px; }
+      }
+
+      /* ── METHODOLOGY STEPS (sec 02) ── */
+      .analysis-process {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin: 40px 0 40px;
+      }
+      .process-step {
+        background: var(--surface2);
+        border-radius: 12px;
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--accent);
+      }
+      .process-step-num {
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        color: var(--accent);
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        margin-bottom: 10px;
+      }
+      .process-step-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--heading);
+        margin-bottom: 6px;
+      }
+      .process-step-desc {
+        font-size: 0.8rem;
+        color: var(--soft);
+        line-height: 1.55;
+      }
+
+      /* ── CHAPTER ANALYSIS EXAMPLES (sec 02) ── */
+      .chapter-examples-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--soft);
+        font-weight: 600;
+        margin-bottom: 14px;
+      }
+      .chapter-examples {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+      .chapter-example {
+        background: var(--surface2);
+        border-radius: 12px;
+        padding: 20px;
+        border: 1px solid var(--border);
+      }
+      .chapter-example-title {
+        font-size: 0.825rem;
+        font-weight: 700;
+        color: var(--heading);
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+        line-height: 1.4;
+      }
+      .chapter-row {
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .chapter-row:last-child { border-bottom: none; }
+      .chapter-row-label {
+        font-size: 0.6rem;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--soft);
+        font-weight: 600;
+        margin-bottom: 3px;
+      }
+      .chapter-row-value {
+        font-size: 0.8rem;
+        color: var(--body);
+        line-height: 1.45;
+      }
+      .decision-in  { color: var(--accent); font-weight: 600; }
+      .decision-def { color: var(--soft);   font-weight: 600; }
+
+      /* ── DELIVERABLE BLOCK (sec 04) ── */
+      .deliverable-block {
+        background: var(--accent-bg);
+        border: 1px solid var(--accent-border);
+        border-radius: 16px;
+        padding: 28px 32px;
+        margin: 32px 0;
+      }
+      .deliverable-eyebrow {
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .deliverable-title {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--heading);
+        margin-bottom: 10px;
+      }
+      .deliverable-desc {
+        font-size: 0.875rem;
+        color: var(--body);
+        line-height: 1.65;
+      }
+
+      @media (max-width: 900px) {
+        .analysis-process  { grid-template-columns: 1fr 1fr; }
+        .chapter-examples  { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 480px) {
+        .analysis-process  { grid-template-columns: 1fr; }
+      }
+      .hero-title { font-size: clamp(2rem, 3.8vw, 3rem) !important; }
+    </style>
+  </head>
+  <body class="locked">
+    <div id="progress-bar"></div>
+
+    <nav class="site-nav">
+      <div class="wrap" style="width: 100%">
+        <div class="nav-inner">
+          <a href="cases.html" class="nav-back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span data-i18n="nav-back">Voltar</span>
+          </a>
+          <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="pt">PT</button>
+            <span class="lang-sep">/</span>
+            <button class="lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <nav class="case-toc" id="case-toc" aria-label="Indice do case">
+      <ul class="toc-list">
+        <li><a href="#contexto" class="toc-link"><span class="toc-num">01</span><span class="toc-label" data-i18n="pix-toc-1">Contexto</span></a></li>
+        <li><a href="#analise" class="toc-link"><span class="toc-num">02</span><span class="toc-label" data-i18n="pix-toc-2">Análise</span></a></li>
+        <li><a href="#design" class="toc-link"><span class="toc-num">03</span><span class="toc-label" data-i18n="pix-toc-3">Tradução</span></a></li>
+        <li><a href="#resultado" class="toc-link"><span class="toc-num">04</span><span class="toc-label" data-i18n="pix-toc-4">Resultado</span></a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <div class="wrap">
+      <div class="cs-header">
+        <span class="cs-header-id" data-i18n="pix-header-id">Fintech Pix & Compliance BACEN</span>
+        <div class="cs-header-meta">
+          <span data-i18n="pix-meta-type">Regulatório</span>
+          <span class="sep"></span>
+          <span>Product Management</span>
+          <span class="sep"></span>
+          <span>Product Design</span>
+          <span class="sep"></span>
+          <span>2025</span>
+        </div>
+      </div>
+      <div class="hero">
+        <div class="hero-inner">
+          <div>
+            <span class="hero-label" data-i18n="pix-hero-label">Fintech & Regulação BACEN</span>
+            <h1 class="hero-title" data-i18n="pix-title">Design dentro da Regulação</h1>
+            <p class="hero-desc" data-i18n="pix-hero-desc">
+              A busca pela licença SPSAV transformou um requisito regulatório em projeto de produto. Analisei 22 capítulos da normativa do Banco Central, defini o escopo de 13 jornadas para a fase 1 e desenhei a primeira experiência Pix da Transfero do zero. A Transfero já operava como IP para CNPJ esse trabalho foi parte do processo que habilitou a extensão dessa licença para Pessoa Física.
+            </p>
+            <div class="hero-tags">
+              <span class="tag tag--accent">PRODUCT MANAGER & DESIGNER</span>
+              <span class="tag">FINTECH</span>
+              <span class="tag">BACEN</span>
+              <span class="tag">PIX</span>
+              <span class="tag">REGULAÇÃO</span>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <div class="hero-stat-number">13</div>
+                <div class="hero-stat-label" data-i18n="pix-stat-1">jornadas desenhadas do zero</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-number">1ª</div>
+                <div class="hero-stat-label" data-i18n="pix-stat-2">experiência Pix no app</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-number">✓</div>
+                <div class="hero-stat-label" data-i18n="pix-stat-3">aprovado pelo BACEN</div>
+              </div>
+            </div>
+          </div>
+          <div class="pix-hero-montage">
+            <div class="pix-mock-screen" data-pos="0">
+              <img src="https://herllon.com/assets/images/Fintech/pix-hub.png" alt="Área Pix - hub de serviços" />
+            </div>
+            <div class="pix-mock-screen" data-pos="1">
+              <img src="https://herllon.com/assets/images/Fintech/pix-envio-revisao.png" alt="Pix - revisão de transferência" />
+            </div>
+            <div class="pix-mock-screen" data-pos="2">
+              <img src="https://herllon.com/assets/images/Fintech/pix-chaves.jpg" alt="Minhas chaves Pix" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 - CONTEXTO -->
+    <section id="contexto">
+      <div class="wrap">
+        <button class="section-toggle" aria-expanded="true" aria-controls="body-contexto">
+          <div class="section-toggle-text">
+            <p class="section-label">01 Contexto & Desafio</p>
+            <h2 class="section-title" data-i18n="pix-sec1-title">O Pix como Pré-requisito de Licença</h2>
+          </div>
+          <svg class="toggle-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="section-body" id="body-contexto">
+          <p class="section-desc" data-i18n="pix-sec1-desc">
+            O objetivo estratégico da Transfero era obter a licença <strong>SPSAV</strong> (Sociedade de Pagamento e Serviços de Ativos Virtuais). Essa licença exigia uma mudança estrutural no modelo de contas: cada cliente precisaria ter seu saldo em <strong>custódia própria</strong>, em vez de contas pool nominais da Transfero. Para abrir contas nominais, o BACEN exigia que a experiência Pix do app estivesse conforme os Requisitos Mínimos v7.3. O Pix não era uma feature era a porta de entrada.
+          </p>
+
+          <div class="pain-grid">
+            <div class="pain-card">
+              <div class="pain-number">Desafio 01</div>
+              <div class="pain-title" data-i18n="pix-pain1-title">Modelo de Conta Incompatível</div>
+              <div class="pain-desc" data-i18n="pix-pain1-desc">As contas pool (bolsão) da Transfero não atendiam às exigências da licença SPSAV. A migração para contas nominais individuais era condição para avançar.</div>
+            </div>
+            <div class="pain-card">
+              <div class="pain-number">Desafio 02</div>
+              <div class="pain-title" data-i18n="pix-pain2-title">Pix como Condição de Aprovação</div>
+              <div class="pain-desc" data-i18n="pix-pain2-desc">A abertura de contas nominais dependia de conformidade com os Requisitos Mínimos para Experiência do Usuário v7.3 do Banco Central um documento de 22 capítulos.</div>
+            </div>
+            <div class="pain-card">
+              <div class="pain-number">Desafio 03</div>
+              <div class="pain-title" data-i18n="pix-pain3-title">Prazo e Escopo Incertos</div>
+              <div class="pain-desc" data-i18n="pix-pain3-desc">O tempo era curto. Antes de desenhar qualquer tela, era preciso definir quais capítulos da normativa eram mandatórios para a fase 1 e quais podiam ser adiados.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 - ANÁLISE REGULATÓRIA -->
+    <section id="analise">
+      <div class="wrap">
+        <button class="section-toggle" aria-expanded="true" aria-controls="body-analise">
+          <div class="section-toggle-text">
+            <p class="section-label">02 Análise Regulatória</p>
+            <h2 class="section-title" data-i18n="pix-sec2-title">22 Capítulos. Uma Decisão de Escopo.</h2>
+          </div>
+          <svg class="toggle-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="section-body" id="body-analise">
+          <p class="section-desc" data-i18n="pix-sec2-desc">
+            O documento "Requisitos Mínimos para Experiência do Usuário v7.3" do Banco Central cobre todas as modalidades Pix para PSPs brasileiros. Cada requisito é classificado como <strong>Obrigatório</strong> ou <strong>Recomendado</strong>. O trabalho de PM foi duplo: primeiro ler e entender o que a norma exige em cada jornada; depois definir quais capítulos entravam no escopo de fase 1, considerando o modelo de negócio da Transfero e o prazo disponível.
+          </p>
+
+          <div class="analysis-process">
+            <div class="process-step">
+              <div class="process-step-num">PASSO 01</div>
+              <div class="process-step-title">Leitura integral</div>
+              <div class="process-step-desc">22 capítulos lidos na íntegra. Cada requisito extraído e transcrito com a classificação original do BACEN: Obrigatório ou Recomendado.</div>
+            </div>
+            <div class="process-step">
+              <div class="process-step-num">PASSO 02</div>
+              <div class="process-step-title">Classificação</div>
+              <div class="process-step-desc">Cada item anotado com tipo e aplicabilidade. "Quando aplicável ao PSP" é o gatilho para cruzamento com o modelo de negócio.</div>
+            </div>
+            <div class="process-step">
+              <div class="process-step-num">PASSO 03</div>
+              <div class="process-step-title">Mapeamento</div>
+              <div class="process-step-desc">Cruzamento com a realidade da Transfero: mobile-first, B2C, sem rede física, prazo da licença SPSAV como restrição.</div>
+            </div>
+            <div class="process-step">
+              <div class="process-step-num">PASSO 04</div>
+              <div class="process-step-title">Decisão documentada</div>
+              <div class="process-step-desc">Cada capítulo recebe uma decisão: Fase 1, Fase futura ou N/A. Toda exclusão tem justificativa explícita registrada.</div>
+            </div>
+          </div>
+
+          <p class="chapter-examples-label">Exemplos de análise capítulo a capítulo</p>
+          <div class="chapter-examples">
+            <div class="chapter-example">
+              <div class="chapter-example-title">Pix com Chave Pix</div>
+              <div class="chapter-row">
+                <div class="chapter-row-label">Classificação BACEN</div>
+                <div class="chapter-row-value">Obrigatório para todos os PSPs</div>
+              </div>
+              <div class="chapter-row">
+                <div class="chapter-row-label">Realidade Transfero</div>
+                <div class="chapter-row-value">Jornada central do produto, sem dependência de infraestrutura externa</div>
+              </div>
+              <div class="chapter-row">
+                <div class="chapter-row-label">Decisão</div>
+                <div class="chapter-row-value decision-in">Fase 1 obrigatório e viável no prazo</div>
+              </div>
+            </div>
+            <div class="chapter-example">
+              <div class="chapter-example-title">QR Code Dinâmico</div>
+              <div class="chapter-row">
+                <div class="chapter-row-label">Classificação BACEN</div>
+                <div class="chapter-row-value">Obrigatório para PSPs que suportam cobrança</div>
+              </div>
+              <div class="chapter-row">
+                <div class="chapter-row-label">Realidade Transfero</div>
+                <div class="chapter-row-value">Exige API merchant e geração dinâmica no backend, complexidade desproporcionalmente maior que o retorno imediato</div>
+              </div>
+              <div class="chapter-row">
+                <div class="chapter-row-label">Decisão</div>
+                <div class="chapter-row-value decision-def">Fase futura bloqueio de engenharia documentado</div>
+              </div>
+            </div>
+            <div class="chapter-example">
+              <div class="chapter-example-title">Pix Saque e Pix Troco</div>
+              <div class="chapter-row">
+                <div class="chapter-row-label">Classificação BACEN</div>
+                <div class="chapter-row-value">Recomendado (quando aplicável ao PSP)</div>
+              </div>
+              <div class="chapter-row">
+                <div class="chapter-row-label">Realidade Transfero</div>
+                <div class="chapter-row-value">Exige rede física de agentes, estruturalmente incompatível com app mobile-first B2C</div>
+              </div>
+              <div class="chapter-row">
+                <div class="chapter-row-label">Decisão</div>
+                <div class="chapter-row-value decision-def">N/A excluído com justificativa explícita</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="scope-grid">
+            <div class="scope-panel scope-panel--active">
+              <div class="scope-panel-header">
+                <div class="scope-panel-count">13</div>
+                <div class="scope-panel-label">jornadas<br/>fase 1</div>
+              </div>
+              <ul class="scope-list">
+                <li class="scope-list-item"><span class="scope-dot"></span>Obrigações e Recomendações Gerais</li>
+                <li class="scope-list-item"><span class="scope-dot"></span>Pix com Chave Pix</li>
+                <li class="scope-list-item"><span class="scope-dot"></span>Pix com Inserção Manual</li>
+                <li class="scope-list-item"><span class="scope-dot"></span>Geração de QR Code Estático</li>
+                <li class="scope-list-item"><span class="scope-dot"></span>Pagamento via QR Code Estático</li>
+                <li class="scope-list-item"><span class="scope-dot"></span>Extrato</li>
+                <li class="scope-list-item"><span class="scope-dot"></span>Devolução</li>
+                <li class="scope-list-item"><span class="scope-dot"></span>Minhas Chaves</li>
+                <li class="scope-list-item"><span class="scope-dot"></span>Meus Limites Pix</li>
+                <li class="scope-list-item"><span class="scope-dot"></span>Pix Agendado</li>
+                <li class="scope-list-item"><span class="scope-dot"></span>Pix Copia e Cola</li>
+                <li class="scope-list-item"><span class="scope-dot"></span>Pix Automático</li>
+                <li class="scope-list-item"><span class="scope-dot"></span>Autoatendimento MED</li>
+              </ul>
+            </div>
+            <div class="scope-panel scope-panel--inactive">
+              <div class="scope-panel-header">
+                <div class="scope-panel-count" style="color: var(--soft)">5</div>
+                <div class="scope-panel-label">jornadas<br/>fases futuras</div>
+              </div>
+              <ul class="scope-list">
+                <li class="scope-list-item">
+                  <span class="scope-dot"></span>
+                  <span>QR Code Dinâmico<span class="scope-reason">maior complexidade de backend</span></span>
+                </li>
+                <li class="scope-list-item">
+                  <span class="scope-dot"></span>
+                  <span>Serviço de Iniciação (PSI)<span class="scope-reason">não exigido para aprovação da licença SPSAV</span></span>
+                </li>
+                <li class="scope-list-item">
+                  <span class="scope-dot"></span>
+                  <span>Integração com Lista de Contatos<span class="scope-reason">melhoria de UX, não bloqueante</span></span>
+                </li>
+                <li class="scope-list-item">
+                  <span class="scope-dot"></span>
+                  <span>Pix em Internet Banking<span class="scope-reason">Transfero é mobile-first</span></span>
+                </li>
+                <li class="scope-list-item">
+                  <span class="scope-dot"></span>
+                  <span>Acessibilidade no Pix<span class="scope-reason">trilha dedicada separada</span></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout" style="margin-top: 40px;">
+            <p class="callout-label" data-i18n="pix-callout1-label">Critério de Corte</p>
+            <p class="callout-text" data-i18n="pix-callout1-text">
+              Cada exclusão tem uma razão documentada: Pix Saque/Troco exige rede física de agentes que a Transfero não opera; PSI não era exigido para a aprovação da licença SPSAV; Internet Banking não se aplica a um produto mobile-first. A justificativa explícita garante que o corte de escopo seja uma decisão não uma omissão.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 - O DESIGN -->
+    <section id="design">
+      <div class="wrap">
+        <button class="section-toggle" aria-expanded="true" aria-controls="body-design">
+          <div class="section-toggle-text">
+            <p class="section-label">03 Tradução</p>
+            <h2 class="section-title" data-i18n="pix-sec3-title">Primeira Experiência Pix da Transfero</h2>
+          </div>
+          <svg class="toggle-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="section-body" id="body-design">
+          <p class="section-desc" data-i18n="pix-sec3-desc">
+            A norma do BACEN é prescritiva: define quais informações devem aparecer em cada tela, quais estados de erro precisam ser comunicados e quais notificações devem ser disparadas. Isso não elimina o trabalho de design - o desafio era fazer o mandatório parecer nativo. As 13 jornadas precisavam ter coerência visual e de interação dentro do design system da Transfero, sem parecer um checklist regulatório colado no app.
+          </p>
+
+          <div class="role-split">
+            <div class="role-card">
+              <div class="role-card-eyebrow" data-i18n="pix-role1-eyebrow">PM</div>
+              <div class="role-card-title" data-i18n="pix-role1-title">Lendo a Regulação como Especificação de Produto</div>
+              <ul class="role-list">
+                <li class="role-list-item" data-i18n="pix-role1-item1">Classificar cada requisito: Obrigatório vs. Recomendado</li>
+                <li class="role-list-item" data-i18n="pix-role1-item2">Definir escopo da fase 1 com critérios documentados</li>
+                <li class="role-list-item" data-i18n="pix-role1-item3">Mapear cada capítulo contra o modelo de negócio da Transfero</li>
+                <li class="role-list-item" data-i18n="pix-role1-item4">Alinhar escopo com engenharia e prazo regulatório</li>
+                <li class="role-list-item" data-i18n="pix-role1-item5">Elaborar o documento de aplicação enviado ao BACEN, detalhando cada obrigação atendida para auditoria do Banco Central</li>
+              </ul>
+            </div>
+            <div class="role-card">
+              <div class="role-card-eyebrow" data-i18n="pix-role2-eyebrow">Product Designer</div>
+              <div class="role-card-title" data-i18n="pix-role2-title">Tornando Obrigatório em Intuitivo</div>
+              <ul class="role-list">
+                <li class="role-list-item" data-i18n="pix-role2-item1">Fluxos para as 13 jornadas dentro do design system Transfero</li>
+                <li class="role-list-item" data-i18n="pix-role2-item2">Mensagens de erro e notificações conforme exigências do BACEN</li>
+                <li class="role-list-item" data-i18n="pix-role2-item3">Coerência de navegação entre todas as jornadas Pix</li>
+                <li class="role-list-item" data-i18n="pix-role2-item4">Revisão de conformidade de cada tela contra a normativa</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="margin-top: 40px;">
+            <div class="phone-marquee">
+              <div class="phone-marquee-inner" aria-hidden="true">
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-app-home.png"           alt="App Transfero com acesso à Área Pix" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-onboarding.jpg"         alt="Primeiro acesso à Área Pix" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-hub.png"                alt="Hub da Área Pix" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-envio-destinatario.png" alt="Pix - entrada do destinatário" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-envio-revisao.png"      alt="Pix - revisão da transferência" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-chaves.jpg"             alt="Minhas chaves Pix" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-agendados.jpg"          alt="Pix agendados" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-automatico.png"         alt="Pix automático" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-limites.png"            alt="Meus limites Pix" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-contestacao.jpg"        alt="Contestação Pix" /></div>
+                <!-- duplicatas para loop contínuo -->
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-app-home.png"           alt="" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-onboarding.jpg"         alt="" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-hub.png"                alt="" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-envio-destinatario.png" alt="" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-envio-revisao.png"      alt="" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-chaves.jpg"             alt="" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-agendados.jpg"          alt="" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-automatico.png"         alt="" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-limites.png"            alt="" /></div>
+                <div class="phone-item"><img src="https://herllon.com/assets/images/Fintech/pix-contestacao.jpg"        alt="" /></div>
+              </div>
+            </div>
+            <p class="case-caption" style="padding: 14px 0 0; border-top: 1px solid var(--border); margin-top: 8px;">
+              <strong>13 Jornadas Entregues:</strong> Do acesso ao app até o autoatendimento MED, cada tela evidencia uma das jornadas desenhadas a partir da normativa BACEN v7.3.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 - RESULTADO -->
+    <section id="resultado">
+      <div class="wrap">
+        <button class="section-toggle" aria-expanded="true" aria-controls="body-resultado">
+          <div class="section-toggle-text">
+            <p class="section-label">04 Resultado & Impacto</p>
+            <h2 class="section-title" data-i18n="pix-sec4-title">Aprovados pelo BACEN como Aderentes ao Pix</h2>
+          </div>
+          <svg class="toggle-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="section-body" id="body-resultado">
+          <p class="section-desc" data-i18n="pix-sec4-desc">
+            As 13 jornadas foram entregues dentro do prazo regulatório e a Transfero foi <strong>aprovada pelo Banco Central como aderente à solução Pix</strong>. A conformidade removeu um blocker estrutural do processo da licença SPSAV, e esse trabalho foi parte da base que viabilizou a <strong>expansão da licença IP da Transfero para Pessoa Física (CPF)</strong>, habilitando contas transacionais e Pix direto para usuários individuais.
+          </p>
+
+          <div class="deliverable-block">
+            <div class="deliverable-eyebrow">Entregável-chave</div>
+            <div class="deliverable-title">Documento de Aplicação ao Banco Central</div>
+            <div class="deliverable-desc">
+              Além do produto no app, produzi o documento formal de aplicação enviado ao BACEN. Para cada uma das 13 jornadas: descrição da obrigação regulatória, evidência de como foi implementada e referência de tela no Figma. O documento foi revisado e aprovado internamente pelo time jurídico antes do envio ao Banco Central, e foi esse pacote que resultou na aprovação formal da Transfero como Instituição de Pagamento aderente ao Pix.
+            </div>
+          </div>
+
+          <div class="impact-grid">
+            <div class="impact-card">
+              <div class="impact-card-number" style="font-size: 1.5rem;">Aprovado</div>
+              <div class="impact-card-label" data-i18n="pix-impact-1">pelo BACEN como aderente ao Pix</div>
+            </div>
+            <div class="impact-card">
+              <div class="impact-card-number">13</div>
+              <div class="impact-card-label" data-i18n="pix-impact-2">jornadas Pix entregues na fase 1</div>
+            </div>
+            <div class="impact-card">
+              <div class="impact-card-number" style="font-size: 1.3rem;">IP</div>
+              <div class="impact-card-label" data-i18n="pix-impact-3">licença IP expandida para Pessoa Física pelo BACEN</div>
+            </div>
+          </div>
+
+          <div class="callout" style="margin-top: 40px;">
+            <p class="callout-label" data-i18n="pix-callout2-label">Aprendizado</p>
+            <p class="callout-text" data-i18n="pix-callout2-text">
+              Documentação regulatória é uma especificação de produto escrita por advogados. O trabalho de PM é ler e priorizar; o trabalho de Designer é tornar obrigatório em intuitivo. Quando os dois papéis são exercidos pela mesma pessoa, a tradução entre requisito regulatório e decisão de design acontece sem intermediários - e cada escolha visual tem uma justificativa rastreável na norma.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-cta-section" id="contact">
+      <div class="wrap">
+        <h2 class="cta-headline">
+          <span data-i18n="cta-headline-line1">Vamos fazer algo</span>
+          <span class="cta-headline-accent" data-i18n="cta-headline-accent">incrível juntos?</span>
+        </h2>
+        <a class="cta-say-hi" href="https://www.linkedin.com/in/herllon-alves/" target="_blank" rel="noopener">
+          <span data-i18n="cta-say-hi">Comece dizendo oi.</span>
+          <span class="cta-arrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+        </a>
+        <div class="cta-side-links">
+          <button class="cta-link" id="cta-email-btn">herllon.alves@gmail.com</button>
+          <span class="cta-link-sep"></span>
+          <a class="cta-link" href="cases.html" data-i18n="cta-home">Voltar para Home</a>
+        </div>
+        <div class="footer-grid"></div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <div class="toast-dot"></div>
+      <span data-i18n="toast-text">Email copiado</span>
+    </div>
+
+    <script src="assets/js/case.js"></script>
+    <script src="assets/js/case-suggester.js"></script>
+    <script>
+      function rotatePixScreens() {
+        var screens = document.querySelectorAll('.pix-mock-screen');
+        if (!screens.length) return;
+        var positions = Array.from(screens).map(function(s) { return parseInt(s.getAttribute('data-pos')); });
+        screens.forEach(function(s, i) { s.setAttribute('data-pos', (positions[i] + 1) % screens.length); });
+      }
+      setInterval(rotatePixScreens, 4000);
+    </script>
+
+    <script>
+      const copyEmail = () => {
+        navigator.clipboard.writeText('herllon.alves@gmail.com').then(() => {
+          const toast = document.getElementById('toast');
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 2500);
+        });
+      };
+      document.getElementById('footer-email-btn')?.addEventListener('click', copyEmail);
+      document.getElementById('cta-email-btn')?.addEventListener('click', copyEmail);
+
+      window.translations = {
+        en: {
+          'pix-title': 'Design dentro da Regulação',
+          'pix-toc-1': 'Context',
+          'pix-toc-2': 'Analysis',
+          'pix-toc-3': 'Translation',
+          'pix-toc-4': 'Results',
+          'pix-header-id': 'Fintech Pix & BACEN Compliance',
+          'pix-hero-label': 'Fintech & BACEN Regulation',
+          'pix-hero-title': 'Pix: Compliance as Product Requirement',
+          'pix-hero-desc': 'The pursuit of the SPSAV license turned a regulatory requirement into a product project. I analyzed 22 chapters of Brazil\'s Central Bank regulation, defined a scope of 13 journeys for phase 1, and designed the first Pix experience in the Transfero app from scratch. Transfero already held an IP license for legal entities (CNPJ) this work was part of the process that extended that license to individual customers (CPF).',
+          'pix-stat-1': 'journeys designed from scratch',
+          'pix-stat-2': '1st Pix experience in the app',
+          'pix-stat-3': 'approved by BACEN',
+          'pix-sec1-title': 'Pix as a License Prerequisite',
+          'pix-sec1-desc': 'Transfero\'s strategic goal was to obtain the <strong>SPSAV</strong> license (Sociedade de Pagamento e Serviços de Ativos Virtuais). This license required a structural change in the account model: each customer would need their balance in <strong>individual custody</strong>, rather than pool accounts held under Transfero\'s name. To open individual accounts, BACEN required the app\'s Pix experience to comply with Minimum Requirements v7.3. Pix wasn\'t a feature it was the entry gate.',
+          'pix-pain1-title': 'Incompatible Account Model',
+          'pix-pain1-desc': 'Transfero\'s pool accounts did not meet the SPSAV license requirements. Migrating to individual nominal accounts was a prerequisite to moving forward.',
+          'pix-pain2-title': 'Pix as an Approval Condition',
+          'pix-pain2-desc': 'Opening individual accounts required compliance with BACEN\'s Minimum User Experience Requirements v7.3, a 22-chapter document covering all Pix modalities.',
+          'pix-pain3-title': 'Uncertain Timeline and Scope',
+          'pix-pain3-desc': 'Time was tight. Before designing any screen, we had to define which chapters of the regulation were mandatory for phase 1 and which could be deferred.',
+          'pix-sec2-title': '22 Chapters. One Scope Decision.',
+          'pix-sec2-desc': 'The "Minimum Requirements for User Experience v7.3" document from Brazil\'s Central Bank covers every Pix modality for Brazilian PSPs. Each requirement is classified as <strong>Mandatory</strong> or <strong>Recommended</strong>. The PM work was twofold: first, read and understand what each journey requires; then define which chapters were in scope for phase 1, given Transfero\'s business model and the available timeline.',
+          'pix-fig1-title': 'Journey Breadth:',
+          'pix-callout1-label': 'Cut Criteria',
+          'pix-callout1-text': 'Each exclusion has a documented reason: Pix Saque/Troco requires a physical cash agent network that Transfero does not operate; PSI was not required for SPSAV license approval; Internet Banking does not apply to a mobile-first product. Explicit justification ensures that scope cuts are decisions not omissions.',
+          'pix-sec3-title': 'First Pix Experience in the Transfero App',
+          'pix-sec3-desc': 'The BACEN regulation is prescriptive: it defines which information must appear on each screen, which error states must be communicated, and which notifications must be triggered. This doesn\'t eliminate design work the challenge was making the mandatory feel native. The 13 journeys needed visual and interaction coherence within Transfero\'s design system, without feeling like a regulatory checklist pasted into the app.',
+          'pix-role1-eyebrow': 'PM',
+          'pix-role1-title': 'Reading the Regulation as a Product Spec',
+          'pix-role1-item1': 'Classify each requirement: Mandatory vs. Recommended',
+          'pix-role1-item2': 'Define phase 1 scope with documented criteria',
+          'pix-role1-item3': 'Map each chapter against Transfero\'s business model',
+          'pix-role1-item4': 'Align scope with engineering and regulatory deadline',
+          'pix-role1-item5': 'Write the application document submitted to BACEN, detailing each obligation met for the Central Bank\'s audit',
+          'pix-role2-eyebrow': 'Product Designer',
+          'pix-role2-title': 'Making Mandatory Feel Intuitive',
+          'pix-role2-item1': 'Flows for all 13 journeys within the Transfero design system',
+          'pix-role2-item2': 'Error messages and notifications per BACEN requirements',
+          'pix-role2-item3': 'Navigation coherence across all Pix journeys',
+          'pix-role2-item4': 'Compliance review of each screen against the regulation',
+          'pix-fig2-title': 'Send Journey:',
+          'pix-fig3-title': 'Managed Journeys:',
+          'pix-sec4-title': 'Approved by BACEN as Pix Compliant',
+          'pix-sec4-desc': 'The 13 journeys were delivered within the regulatory deadline and Transfero was <strong>approved by Brazil\'s Central Bank as Pix compliant</strong>. This compliance removed a structural blocker in the SPSAV license process and this work was part that enabled <strong>Transfero\'s IP license expansion to individual customers (CPF)</strong>, unlocking transactional accounts and direct Pix for end users.',
+          'pix-impact-1': 'approved by BACEN as Pix compliant',
+          'pix-impact-2': 'Pix journeys delivered in phase 1',
+          'pix-impact-3': 'IP license expanded to individual customers (CPF) by BACEN',
+          'pix-callout2-label': 'Key Learning',
+          'pix-callout2-text': 'Regulatory documentation is a product specification written by lawyers. The PM\'s job is to read and prioritize; the Designer\'s job is to make mandatory feel intuitive. When both roles are held by the same person, the translation from regulatory requirement to design decision happens without intermediaries and every visual choice has a traceable justification in the regulation.',
+          'pix-meta-type': 'Regulatory',
+          'nav-back': 'Back', 'nav-work': 'Work', 'nav-testimonials': 'Testimonials', 'nav-contact': 'Contact', 'nav-cta': 'Say hi',
+          'cta-label': 'Contact', 'cta-title': 'Want to chat about this case?', 'cta-home': 'Back to Home', 'cta-headline-line1': "Let's make something", 'cta-headline-accent': 'amazing together?', 'cta-say-hi': 'Start by saying hi.',
+          'footer-note': 'Available to discuss product, design, and the intersections between the two.', 'toast-text': 'Email copied'
+        }
+      };
+
+      document.querySelectorAll('.section-toggle').forEach(toggle => {
+        toggle.addEventListener('click', () => {
+          const bodyId = toggle.getAttribute('aria-controls');
+          const body = document.getElementById(bodyId);
+          const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', !isExpanded);
+          body.style.display = isExpanded ? 'none' : 'block';
+        });
+      });
+
+      (function() {
+        const bar = document.getElementById('progress-bar');
+        function updateProgress() {
+          const scrolled = document.documentElement.scrollTop || document.body.scrollTop;
+          const total = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = (total > 0 ? (scrolled / total) * 100 : 0) + '%';
+        }
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        updateProgress();
+      })();
+    </script>
+
+  </body>
+</html>

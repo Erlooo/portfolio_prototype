@@ -1,0 +1,1548 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="bs-title">Seguro de Automóvel sem Burocracia | Case Study</title>
+    <meta name="description" content="Case study: Transformação digital do fluxo de sinistro auto para a Bradesco Seguros. Alta escala e eficiência operacional.">
+    
+    <!-- Meta OG -->
+    <meta property="og:title" content="Seguro de Automóvel sem Burocracia - Herllon Alves">
+    <meta property="og:description" content="Digitalização do fluxo de aviso de sinistro: de 7 para 4 etapas, impactando 75k acessos diários.">
+    <meta property="og:image" content="https://herllon.com/assets/images/bs-dashboard.png">
+    <meta property="og:url" content="https://herllon.com/bradesco-sinistro">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "wljl2zkhhn");
+    </script>
+    <script src="assets/js/analytics.js" defer></script>
+
+    <style>
+      body.locked { opacity: 0; }
+    </style>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/lang.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="assets/css/case.css">
+    <style>
+      :root {
+        --accent: #e8112d;
+        --accent-bg: rgba(232, 17, 45, 0.07);
+        --accent-border: rgba(232, 17, 45, 0.2);
+        --accent-glow: rgba(232, 17, 45, 0.3);
+      }
+      .visual-component {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 48px;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      }
+      .visual-component::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; height: 1px;
+        background: linear-gradient(90deg, transparent, var(--accent-border), transparent);
+      }
+      .legacy-journey {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        padding: 40px 0;
+      }
+      .legacy-journey::before {
+        content: '';
+        position: absolute;
+        top: 56px;
+        left: 5%;
+        right: 5%;
+        height: 2px;
+        background: linear-gradient(90deg, var(--border) 0%, var(--accent-border) 50%, var(--border) 100%);
+        z-index: 0;
+      }
+      .journey-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        position: relative;
+        z-index: 1;
+        width: 12%;
+        transition: transform 0.3s ease;
+      }
+      .journey-step:hover { transform: translateY(-5px); }
+      .journey-step span {
+        width: 32px;
+        height: 32px;
+        background: var(--bg);
+        border: 2px solid var(--border);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: var(--muted);
+        transition: all 0.3s ease;
+      }
+      .journey-step p {
+        font-size: 0.6rem;
+        font-family: var(--mono);
+        text-transform: uppercase;
+        color: var(--muted);
+        text-align: center;
+        letter-spacing: 0.05em;
+        font-weight: 600;
+      }
+      .journey-step.active span {
+        border-color: var(--accent);
+        color: var(--accent);
+        box-shadow: 0 0 20px var(--accent-glow);
+        background: var(--accent-bg);
+      }
+      .journey-step.active p { color: var(--text); }
+
+      .branching-flow {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        align-items: center;
+        position: relative;
+      }
+      .flow-node {
+        padding: 14px 28px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        position: relative;
+        z-index: 2;
+        transition: all 0.3s ease;
+      }
+      .flow-node.main { 
+        border-color: var(--accent); 
+        color: var(--accent);
+        background: var(--accent-bg);
+        box-shadow: 0 10px 20px rgba(232, 17, 45, 0.1);
+      }
+      .flow-line {
+        width: 2px;
+        height: 32px;
+        background: linear-gradient(to bottom, var(--accent), var(--border));
+      }
+      .flow-split {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        width: 100%;
+        position: relative;
+      }
+      .flow-split::before {
+        content: '';
+        position: absolute;
+        top: -16px; left: 12.5%; right: 12.5%; height: 1px;
+        background: var(--border);
+      }
+      .flow-branch {
+        padding: 16px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        text-align: center;
+        font-size: 0.65rem;
+        font-family: var(--mono);
+        text-transform: uppercase;
+        color: var(--soft);
+        transition: all 0.3s ease;
+      }
+      .flow-branch:hover {
+        border-color: var(--accent-border);
+        background: var(--accent-bg);
+        color: var(--text);
+      }
+
+      .mobile-frame {
+        width: 280px;
+        margin: 0 auto;
+        background: #000;
+        border: 8px solid #1a1a1a;
+        border-radius: 32px;
+        height: 500px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+      }
+      .mobile-header {
+        padding: 40px 20px 20px;
+        text-align: center;
+      }
+      .mobile-header .bar {
+        width: 40px; height: 4px; background: var(--accent);
+        margin: 0 auto 20px; border-radius: 2px;
+      }
+      .mobile-header h5 { font-size: 0.9rem; margin-bottom: 8px; }
+      .mobile-header p { font-size: 0.6rem; color: var(--muted); }
+      
+      .wireframe-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 0 20px 20px;
+      }
+      .wf-card {
+        aspect-ratio: 1;
+        background: #111;
+        border: 1px solid #222;
+        border-radius: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        transition: all 0.3s ease;
+      }
+      .wf-card:hover { border-color: var(--accent); background: var(--accent-bg); }
+      .wf-card svg { color: var(--muted); transition: color 0.3s; }
+      .wf-card:hover svg { color: var(--accent); }
+
+      .system-map {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        padding: 40px 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+      }
+      .map-column {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .map-item {
+        padding: 10px 16px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        color: var(--muted);
+        text-align: center;
+        white-space: nowrap;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .map-center {
+        padding: 32px;
+        background: var(--accent-bg);
+        border: 2px solid var(--accent);
+        border-radius: 50%;
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 1rem;
+        box-shadow: 0 0 50px var(--accent-glow);
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 100px;
+        aspect-ratio: 1;
+      }
+      .map-connector {
+        width: 40px;
+        height: 1px;
+        background: var(--border);
+        position: relative;
+      }
+      .map-connector::after {
+        content: '→';
+        position: absolute;
+        right: -5px; top: -8px;
+        font-size: 12px;
+        color: var(--border);
+      }
+
+      .team-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 32px;
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 32px;
+        margin-top: 40px;
+        align-items: center;
+      }
+      .team-visual {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        height: 240px;
+        border: 1px solid var(--border);
+      }
+      .team-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 25%;
+        filter: grayscale(0.6) contrast(1.1);
+        transition: filter 0.5s ease;
+      }
+      .team-visual:hover img { filter: grayscale(0) contrast(1); }
+      .team-info {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .team-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        background: var(--accent-bg);
+        border: 1px solid var(--accent-border);
+        color: var(--accent);
+        border-radius: 100px;
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        width: fit-content;
+      }
+      .team-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text);
+        margin: 4px 0;
+      }
+      .team-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 16px;
+        list-style: none;
+        padding: 0;
+        margin: 8px 0 0;
+      }
+      .team-list-item {
+        font-size: 0.75rem;
+        color: var(--soft);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .team-list-item::before {
+        content: '';
+        width: 4px;
+        height: 4px;
+        background: var(--accent);
+        border-radius: 50%;
+      }
+
+      .app-mockup {
+        background: #f8f9fa;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        height: 400px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        position: relative;
+      }
+      .app-header-ui {
+        height: 40px;
+        background: #fff;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        align-items: center;
+        padding: 0 16px;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .header-dots { display: flex; gap: 4px; }
+      .dot { width: 8px; height: 8px; border-radius: 50%; background: #ddd; }
+      .app-body-ui {
+        display: flex;
+        flex: 1;
+        overflow: hidden;
+      }
+      .app-sidebar-ui {
+        width: 140px;
+        background: #fcfcfc;
+        border-right: 1px solid #eee;
+        padding: 20px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .sb-item { height: 6px; background: #eee; border-radius: 3px; width: 80%; }
+      .sb-item.active { background: var(--accent-bg); width: 100%; border-left: 2px solid var(--accent); }
+      .app-content-ui {
+        flex: 1;
+        background: #fff;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        overflow-y: auto;
+      }
+      
+      .hero-montage {
+        position: relative;
+        width: 100%;
+        height: 420px;
+        perspective: 1200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: float-hero 6s ease-in-out infinite;
+        pointer-events: none;
+      }
+      .mock-screen {
+        position: absolute;
+        transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1), opacity 1s cubic-bezier(0.23, 1, 0.32, 1);
+        will-change: transform, opacity;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mock-screen img {
+        max-height: 320px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+        filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.9));
+      }
+
+      .screen--vertical img { max-height: 300px !important; }
+      .screen--horizontal img { max-height: 340px !important; }
+
+      .mock-screen[data-pos="0"] { z-index: 3; transform: rotateY(-15deg) rotateX(5deg) translateZ(50px); opacity: 1; }
+      .mock-screen[data-pos="1"] { z-index: 2; transform: rotateY(10deg) rotateX(-5deg) translateX(40px) translateY(30px) translateZ(-20px); opacity: 0.8; }
+      .mock-screen[data-pos="2"] { z-index: 1; transform: rotateY(-25deg) rotateX(10deg) translateX(-40px) translateY(-40px) translateZ(-60px); opacity: 0.5; }
+
+      @keyframes float-hero {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+      }
+
+      /* Discovery Components */
+      .discovery-table-wrap,
+      .journey-map {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.1) rgba(255, 255, 255, 0.02);
+      }
+
+      .discovery-table-wrap::-webkit-scrollbar,
+      .journey-map::-webkit-scrollbar {
+        height: 6px;
+      }
+      .discovery-table-wrap::-webkit-scrollbar-track,
+      .journey-map::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 10px;
+      }
+      .discovery-table-wrap::-webkit-scrollbar-thumb,
+      .journey-map::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        transition: background 0.3s ease;
+      }
+
+      .discovery-table-wrap::-webkit-scrollbar-thumb,
+      .journey-map::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        transition: background 0.3s ease;
+      }
+      .discovery-table-wrap::-webkit-scrollbar-thumb:hover,
+      .journey-map::-webkit-scrollbar-thumb:hover {
+        background: var(--accent);
+      }
+
+      .discovery-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        margin: 40px 0;
+        padding: 24px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .discovery-table {
+        width: 100%;
+        min-width: 800px;
+        border-collapse: collapse;
+      }
+      .discovery-table th, .discovery-table td {
+        padding: 16px;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      .discovery-table th {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        color: var(--soft);
+        letter-spacing: 0.1em;
+      }
+      .discovery-table tr:last-child td { border-bottom: none; }
+      
+      .journey-map-outer {
+        position: relative;
+        margin: 40px -40px;
+      }
+      .journey-nav-btn {
+        position: absolute;
+        top: 50%; transform: translateY(-50%);
+        z-index: 10;
+        width: 36px; height: 36px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        color: var(--text);
+        cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        transition: background .2s, color .2s, opacity .2s;
+        box-shadow: 0 2px 12px rgba(0,0,0,.12);
+        font-size: 16px;
+        line-height: 1;
+      }
+      .journey-nav-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+      .journey-nav-btn.jnav-prev { left: 6px; }
+      .journey-nav-btn.jnav-next { right: 6px; }
+      .journey-nav-btn[disabled] { opacity: 0.25; pointer-events: none; }
+      .journey-map {
+        display: flex;
+        gap: 12px;
+        margin: 0;
+        padding: 20px 52px 28px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        cursor: grab;
+        user-select: none;
+        scroll-behavior: smooth;
+        /* subtle fade edges */
+        -webkit-mask-image: linear-gradient(to right, transparent 0px, black 52px, black calc(100% - 52px), transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0px, black 52px, black calc(100% - 52px), transparent 100%);
+      }
+      .journey-map.is-dragging { cursor: grabbing; scroll-behavior: auto; }
+      .journey-point {
+        flex: 0 0 210px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        transition: transform 0.3s ease;
+      }
+      .journey-point:hover { transform: translateY(-5px); border-color: var(--accent); }
+      .journey-point.highlight { border-color: var(--accent); background: var(--accent-bg); }
+      
+      .jp-header {
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        color: var(--soft);
+      }
+      .jp-title { font-weight: 700; font-size: 0.85rem; line-height: 1.3; }
+      .jp-action { font-size: 0.75rem; color: var(--soft); }
+      .jp-thought { 
+        font-style: italic; 
+        font-size: 0.75rem; 
+        color: var(--accent); 
+        padding: 10px; 
+        background: rgba(232, 17, 45, 0.05);
+        border-radius: 8px;
+        border-left: 2px solid var(--accent);
+      }
+      .jp-emoji { font-size: 1.5rem; text-align: center; margin: 10px 0; }
+      
+      .experience-bars { display: flex; flex-direction: column; gap: 4px; }
+      .exp-bar-item { display: flex; align-items: center; gap: 8px; font-size: 0.6rem; color: var(--soft); text-transform: uppercase; }
+      .exp-bar { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+      .exp-fill { height: 100%; background: var(--accent); border-radius: 2px; }
+      .exp-bar-item:nth-child(1) .exp-fill { background: var(--accent); }
+      .exp-bar-item:nth-child(2) .exp-fill { background: #3b7dc4; }
+      .exp-bar-item:nth-child(3) .exp-fill { background: #d97706; }
+
+      .entry-channels {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin: 32px 0;
+      }
+      .channel-card {
+        padding: 32px 24px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        text-align: center;
+        transition: border-color 0.3s ease;
+      }
+      .channel-card:hover { border-color: rgba(232, 17, 45, 0.3); }
+
+      .icon-box {
+        width: 52px;
+        height: 52px;
+        background: linear-gradient(135deg, rgba(232, 17, 45, 0.08) 0%, rgba(232, 17, 45, 0.02) 100%);
+        border: 1px solid rgba(232, 17, 45, 0.1);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .channel-card:hover .icon-box {
+        transform: scale(1.1) rotate(4deg);
+        background: rgba(232, 17, 45, 0.15);
+        border-color: var(--accent);
+        box-shadow: 0 10px 20px rgba(232, 17, 45, 0.15);
+      }
+
+      .channel-card .icon-svg { 
+        width: 24px; 
+        height: 24px; 
+        color: var(--accent);
+        filter: drop-shadow(0 2px 4px rgba(232, 17, 45, 0.2));
+      }
+
+      .jp-emoji {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        margin: 12px auto;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+      }
+      .journey-point:hover .jp-emoji {
+        background: rgba(255, 255, 255, 0.08);
+        transform: scale(1.1);
+      }
+      .journey-point.highlight .jp-emoji {
+        background: rgba(232, 17, 45, 0.1);
+        border-color: rgba(232, 17, 45, 0.3);
+        box-shadow: 0 0 15px rgba(232, 17, 45, 0.1);
+      }
+
+      .jp-emoji-svg { 
+        width: 20px; 
+        height: 20px; 
+        display: block; 
+        color: var(--soft);
+        stroke-width: 2.5;
+      }
+      
+      /* Status Colors */
+      .status-success { color: #4ade80; }
+      .status-neutral { color: var(--soft); }
+      .status-warning { color: #fbbf24; }
+      .status-critical { color: var(--accent); }
+
+      .journey-point.highlight .jp-emoji-svg { color: var(--accent); }
+      
+      .channel-card h4 { font-size: 0.95rem; margin-bottom: 8px; font-weight: 700; }
+      .channel-card p { font-size: 0.8rem; color: var(--soft); line-height: 1.4; }
+
+      /* Un-boxed Insights Board Override */
+      .insights-board {
+        background: transparent;
+        border: none;
+        padding: 0;
+        margin-top: 64px;
+      }
+      .insights-board-header { 
+        margin-bottom: 48px; 
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 24px;
+      }
+      .insights-board-label { font-family: var(--mono); font-size: 0.65rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+      .insights-board-title { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+      .insights-board-grid { 
+        display: grid; 
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 40px 64px; 
+      }
+      .insight-card {
+        background: transparent;
+        border: none;
+        border-left: 2px solid var(--accent-border);
+        border-radius: 0;
+        padding: 0 0 0 24px;
+        transition: border-color 0.3s ease;
+      }
+      .insight-card:hover { transform: none; border-left-color: var(--accent); }
+      .insight-status { 
+        display: inline-block; font-family: var(--mono); font-size: 0.55rem; font-weight: 700;
+        text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin-bottom: 12px;
+      }
+      .insight-status.positive { background: rgba(76, 175, 114, 0.1); color: #4caf72; }
+      .insight-status.opportunity { background: rgba(124, 140, 248, 0.1); color: #7c8cf8; }
+      .insight-text { font-size: 1.05rem; color: var(--soft); line-height: 1.6; }
+      .insight-text strong { color: var(--text); display: block; margin-bottom: 4px; }
+
+      /* Scroll fade indicator for tables */
+      .scroll-hint-wrap {
+        position: relative;
+      }
+      .scroll-hint-wrap::after {
+        content: '';
+        position: absolute;
+        right: 1px; top: 1px; bottom: 1px;
+        width: 48px;
+        background: linear-gradient(to right, transparent, var(--surface2));
+        pointer-events: none;
+        border-radius: 0 16px 16px 0;
+        z-index: 1;
+      }
+
+      @media (max-width: 768px) {
+        .flow-split { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 480px) {
+        .flow-split { grid-template-columns: 1fr; }
+      }
+
+      @media (max-width: 700px) {
+        .team-card { padding: 24px !important; gap: 24px !important; }
+        .team-visual { height: 240px !important; }
+      }
+
+      @media (max-width: 600px) {
+        .hero-montage { height: 260px; animation: none; perspective: none; }
+        .mock-screen { transition: opacity 0.4s ease; transform: none !important; opacity: 0; }
+        .mock-screen[data-pos="0"] { opacity: 1; }
+        .entry-channels { grid-template-columns: 1fr; }
+        .insights-board-grid { grid-template-columns: 1fr; }
+        .wireframe-grid { grid-template-columns: 1fr; }
+        .team-card { grid-template-columns: 1fr; padding: 18px !important; gap: 16px !important; }
+        .team-visual { height: 200px !important; }
+        .team-list { grid-template-columns: 1fr; }
+      }
+    </style>
+</head>
+<body class="locked">
+    <nav class="site-nav">
+      <div class="wrap" style="width: 100%">
+        <div class="nav-inner">
+          <a href="cases.html" class="nav-back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span data-i18n="nav-back">Voltar</span>
+          </a>
+          <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="pt">PT</button>
+            <span class="lang-sep">/</span>
+            <button class="lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <nav class="case-toc" id="case-toc" aria-label="Índice do case">
+      <ul class="toc-list">
+        <li><a href="#contexto" class="toc-link is-active"><span class="toc-num">01</span><span class="toc-label" data-i18n="bs-toc-1">Contexto</span></a></li>
+        <li><a href="#diagnostico" class="toc-link"><span class="toc-num">02</span><span class="toc-label" data-i18n="bs-toc-2">Diagnóstico</span></a></li>
+        <li><a href="#estrategia" class="toc-link"><span class="toc-num">03</span><span class="toc-label" data-i18n="bs-toc-3">Estratégia</span></a></li>
+        <li><a href="#resultados" class="toc-link"><span class="toc-num">04</span><span class="toc-label" data-i18n="bs-toc-4">Resultados</span></a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <div class="wrap">
+      <div class="cs-header">
+        <span class="cs-header-id">03 Bradesco Seguros</span>
+        <div class="cs-header-meta">
+          <span data-i18n="tag-pd">Product Design</span>
+          <span data-i18n="tag-ins">Insurtech</span>
+          <span>2019</span>
+        </div>
+      </div>
+      <div class="hero">
+        <div class="hero-inner">
+          <div>
+            <span class="hero-label" data-i18n="bs-h-label">Maior Seguradora da América Latina</span>
+            <h1 class="hero-title" data-i18n="bs-title">Seguro de Automóvel sem Burocracia</h1>
+            <p class="hero-desc" data-i18n="bs-h-lead">
+              Liderei a transformação digital do fluxo de aviso de sinistro auto, reduzindo o esforço cognitivo e etapas em 40% para impactar milhares de usuários em momentos críticos.
+            </p>
+            <div class="hero-tags">
+              <span class="tag tag--accent">PRODUCT DESIGNER</span>
+              <span class="tag">ALTA ESCALA</span>
+              <span class="tag">INSURTECH</span>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <div class="hero-stat-number">75k</div>
+                <div class="hero-stat-label" data-i18n="bs-s1">pageviews / dia</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-number">15k</div>
+                <div class="hero-stat-label" data-i18n="bs-s2">segurados ativos</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-number">+30</div>
+                <div class="hero-stat-label" data-i18n="bs-s3">pontos no NPS</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-montage">
+            <div class="mock-screen screen--horizontal" data-pos="0">
+              <img src="https://herllon.com/assets/images/bradesco_pdf/bradesco-page-20.png" alt="Central de Sinistro">
+            </div>
+            <div class="mock-screen screen--horizontal" data-pos="1">
+              <img src="https://herllon.com/assets/images/bradesco_pdf/bradesco-page-36.png" alt="Acompanhamento de Sinistro">
+            </div>
+            <div class="mock-screen screen--horizontal" data-pos="2">
+              <img src="https://herllon.com/assets/images/bradesco_pdf/bradesco-page-27.png" alt="Fluxo de Envio Digital">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 - CONTEXTO -->
+    <section id="contexto">
+      <div class="wrap">
+        <button class="section-toggle" aria-expanded="true" aria-controls="body-contexto">
+          <div class="section-toggle-text">
+            <p class="section-label" data-i18n="bs-01-label">01 Contexto</p>
+            <h2 class="section-title" data-i18n="bs-01-title">O desafio da escala legada</h2>
+          </div>
+          <svg class="toggle-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="section-body" id="body-contexto">
+          <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: start;">
+            <div>
+              <p class="section-desc" data-i18n="bs-01-desc">
+                Em 2019, o Aviso de Sinistro era o principal gargalo de suporte da Bradesco Seguros. O processo era lento, confuso e gerava alto abandono, forçando usuários em momentos de estresse a recorrerem ao call center.
+              </p>
+              <div class="callout">
+                <p class="callout-label" data-i18n="bs-01-role">Meu papel</p>
+                <p class="callout-text" data-i18n="bs-01-role-desc">
+                  Atuei como Product Designer em um squad multidisciplinar, liderando o discovery, arquitetura de informação e o design do novo fluxo end-to-end.
+                </p>
+              </div>
+            </div>
+            <div class="case-figure" style="background: none; border: none; box-shadow: none;">
+              <div class="system-map">
+                <div class="map-column">
+                  <div class="map-item" data-i18n="bs-map1">Site Bradesco</div>
+                  <div class="map-item" data-i18n="bs-map2">Site do Corretor</div>
+                  <div class="map-item" data-i18n="bs-map3">Site do Segurado</div>
+                </div>
+                <div class="map-connector"></div>
+                <div class="map-center" data-i18n="bs-map-c">AUTO</div>
+                <div class="map-connector"></div>
+                <div class="map-column">
+                  <div class="map-item" data-i18n="bs-map4">Oficinas</div>
+                  <div class="map-item" data-i18n="bs-map5">Peritos</div>
+                  <div class="map-item" data-i18n="bs-map6">Segurado</div>
+                </div>
+              </div>
+              <p class="case-caption" style="margin-top: 24px;"><strong data-i18n="bs-fig1-t">Ecossistema Conectado:</strong> <span data-i18n="bs-fig1-desc">Centralização de múltiplos canais de entrada em um único motor de regras para garantir consistência de dados.</span></p>
+            </div>
+          </div>
+
+          <!-- Squad Composition -->
+          <div class="team-card" style="margin-top: 80px; background: rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.06); border-radius: 24px; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; padding: 40px;">
+            <div class="team-visual" style="height: 380px; border-radius: 16px; overflow: hidden; border: 1px solid var(--border);">
+              <img src="https://herllon.com/assets/images/bradesco_pdf/bradesco-page-1.png" alt="Bradesco Seguros Team" style="width: 100%; height: 100%; object-fit: cover; object-position: top center; filter: grayscale(0.5) contrast(1.1);">
+            </div>
+            <div class="team-info">
+              <div>
+                <span class="team-badge" data-i18n="bs-squad-badge">Squad Multidisciplinar</span>
+                <h3 class="team-title" style="margin-top: 16px; font-size: 2rem; font-weight: 700; letter-spacing: -0.02em;" data-i18n="bs-team-title">Composição do Time</h3>
+                <p style="font-size: 1.1rem; color: var(--soft); margin-top: 12px; line-height: 1.6; max-width: 540px;" data-i18n="bs-team-desc">Atuamos em modelo Ágil (Scrum), com ciclos quinzenais de entrega e validação constante com stakeholders de negócios e operações.</p>
+              </div>
+              <ul class="team-list" style="margin-top: 40px; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <li class="team-list-item"><span style="color: var(--accent); font-weight: 700;">→</span> <span data-i18n="bs-role1">Product Owner</span></li>
+                <li class="team-list-item"><span style="color: var(--accent); font-weight: 700;">→</span> <span data-i18n="bs-role2">Scrum Master</span></li>
+                <li class="team-list-item"><span style="color: var(--accent); font-weight: 700;">→</span> <span data-i18n="bs-role3">Product Designers</span></li>
+                <li class="team-list-item"><span style="color: var(--accent); font-weight: 700;">→</span> <span data-i18n="bs-role4">Devs Front/Back</span></li>
+                <li class="team-list-item"><span style="color: var(--accent); font-weight: 700;">→</span> <span data-i18n="bs-role5">Analista de QA</span></li>
+                <li class="team-list-item"><span style="color: var(--accent); font-weight: 700;">→</span> <span data-i18n="bs-role6">COBOL Expert</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 - DISCOVERY & DIAGNÓSTICO -->
+    <section id="diagnostico">
+      <div class="wrap">
+        <button class="section-toggle" aria-expanded="true" aria-controls="body-diagnostico">
+          <div class="section-toggle-text">
+            <p class="section-label" data-i18n="bs-02-label">02 Discovery & Diagnóstico</p>
+            <h2 class="section-title" data-i18n="bs-02-title">Mapeando a dor e a jornada</h2>
+          </div>
+          <svg class="toggle-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="section-body" id="body-diagnostico">
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;">
+            <div>
+              <p class="section-desc" data-i18n="bs-02-desc">
+                Realizamos um mergulho profundo nos canais de atendimento para entender onde a experiência quebrava e como o segurado se sentia em cada etapa do processo.
+              </p>
+              
+              <div class="entry-channels">
+                <div class="channel-card">
+                  <div class="icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-svg"><path d="M3 21h18M3 7v14M21 7v14M6 21V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14M9 9h0M15 9h0M9 13h0M15 13h0M9 17h0M15 17h0"/></svg>
+                  </div>
+                  <h4 data-i18n="bs-ch1-t">Site Bradesco</h4>
+                  <p data-i18n="bs-ch1-d">Portal institucional</p>
+                </div>
+                <div class="channel-card">
+                  <div class="icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-svg"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                  </div>
+                  <h4 data-i18n="bs-ch2-t">Site do Corretor</h4>
+                  <p data-i18n="bs-ch2-d">Ferramenta operacional</p>
+                </div>
+                <div class="channel-card">
+                  <div class="icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-svg"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </div>
+                  <h4 data-i18n="bs-ch3-t">Site do Segurado</h4>
+                  <p data-i18n="bs-ch3-d">Área logada limitada</p>
+                </div>
+              </div>
+              <p class="case-caption" style="margin-top: 12px;"><strong data-i18n="bs-ch-t">Ecossistema de Entrada:</strong> <span data-i18n="bs-ch-desc">Fluxos de segurados, terceiros e corretores se encontram no aviso de sinistro.</span></p>
+            </div>
+
+            <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px;">
+              <p class="sub-label" style="margin: 0 0 20px;" data-i18n="bs-pains-title">Maiores dores encontradas</p>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px;">
+                <li style="display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; padding-bottom: 12px; border-bottom: 1px solid rgba(0,0,0,0.06);">
+                  <span style="color: var(--soft);" data-i18n="bs-dp1">1. Mau atendimento</span>
+                  <span style="color: var(--accent); font-weight: 700;" data-i18n="bs-sv1">Alta</span>
+                </li>
+                <li style="display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; padding-bottom: 12px; border-bottom: 1px solid rgba(0,0,0,0.06);">
+                  <span style="color: var(--soft);" data-i18n="bs-dp2">2. Demora na execução</span>
+                  <span style="color: var(--accent); font-weight: 700;" data-i18n="bs-sv1">Alta</span>
+                </li>
+                <li style="display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; padding-bottom: 12px; border-bottom: 1px solid rgba(0,0,0,0.06);">
+                  <span style="color: var(--soft);" data-i18n="bs-dp3">3. Cobranças indevidas</span>
+                  <span style="color: var(--soft);" data-i18n="bs-sv2">Média</span>
+                </li>
+                <li style="display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem;">
+                  <span style="color: var(--soft);" data-i18n="bs-dp4">4. Demora no andamento</span>
+                  <span style="color: var(--accent); font-weight: 700;" data-i18n="bs-sv1">Alta</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 class="sub-label" style="margin-top: 64px;" data-i18n="bs-j-t">Jornada do Usuário (As-Is)</h3>
+          
+          <div class="journey-legend" style="margin-bottom: 24px; display: flex; gap: 24px; font-size: 0.75rem; color: var(--soft); text-transform: uppercase; letter-spacing: 0.05em;">
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="width: 8px; height: 8px; background: var(--accent); border-radius: 2px;"></span> <strong style="color: var(--white);">AG</strong> <span data-i18n="bs-leg-ag">Agilidade</span></div>
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="width: 8px; height: 8px; background: #3b7dc4; border-radius: 2px;"></span> <strong style="color: var(--white);">RL</strong> <span data-i18n="bs-leg-rl">Relevância</span></div>
+            <div style="display: flex; align-items: center; gap: 8px;"><span style="width: 8px; height: 8px; background: #d97706; border-radius: 2px;"></span> <strong style="color: var(--white);">UT</strong> <span data-i18n="bs-leg-ut">Utilidade</span></div>
+          </div>
+
+          <div class="journey-map-outer">
+            <button class="journey-nav-btn jnav-prev" aria-label="Anterior" disabled>&#8592;</button>
+            <button class="journey-nav-btn jnav-next" aria-label="Próximo">&#8594;</button>
+          <div class="journey-map" id="journeyMap">
+            <!-- P1 -->
+            <div class="journey-point">
+              <span class="jp-header"><span data-i18n="bs-step">Passo</span> 01</span>
+              <span class="jp-title" data-i18n="bs-j1-t">Compra Carro</span>
+              <span class="jp-action" data-i18n="bs-j1-a">Pesquisa e planejamento</span>
+               <span class="jp-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jp-emoji-svg status-success"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <span class="jp-thought" data-i18n="bs-j1-th">Não posso errar na escolha!</span>
+              <div class="experience-bars">
+                <div class="exp-bar-item">AG <div class="exp-bar"><div class="exp-fill" style="width: 80%;"></div></div></div>
+                <div class="exp-bar-item">RL <div class="exp-bar"><div class="exp-fill" style="width: 30%;"></div></div></div>
+                <div class="exp-bar-item">UT <div class="exp-bar"><div class="exp-fill" style="width: 40%;"></div></div></div>
+              </div>
+            </div>
+            <!-- P2 -->
+            <div class="journey-point">
+              <span class="jp-header"><span data-i18n="bs-step">Passo</span> 02</span>
+              <span class="jp-title" data-i18n="bs-j2-t">Consulta Corretor</span>
+              <span class="jp-action" data-i18n="bs-j2-a">Avalia custo/benefício</span>
+               <span class="jp-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jp-emoji-svg status-warning"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+              <span class="jp-thought" data-i18n="bs-j2-th">Qual o melhor seguro?</span>
+              <div class="experience-bars">
+                <div class="exp-bar-item">AG <div class="exp-bar"><div class="exp-fill" style="width: 40%;"></div></div></div>
+                <div class="exp-bar-item">RL <div class="exp-bar"><div class="exp-fill" style="width: 90%;"></div></div></div>
+                <div class="exp-bar-item">UT <div class="exp-bar"><div class="exp-fill" style="width: 60%;"></div></div></div>
+              </div>
+            </div>
+            <!-- P3 -->
+            <div class="journey-point">
+              <span class="jp-header"><span data-i18n="bs-step">Passo</span> 03</span>
+              <span class="jp-title" data-i18n="bs-j3-t">Contrata Seguro</span>
+              <span class="jp-action" data-i18n="bs-j3-a">Assina o contrato</span>
+              <span class="jp-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jp-emoji-svg status-success"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <span class="jp-thought" data-i18n="bs-j3-th">Ainda bem que estou seguro.</span>
+              <div class="experience-bars">
+                <div class="exp-bar-item">AG <div class="exp-bar"><div class="exp-fill" style="width: 90%;"></div></div></div>
+                <div class="exp-bar-item">RL <div class="exp-bar"><div class="exp-fill" style="width: 95%;"></div></div></div>
+                <div class="exp-bar-item">UT <div class="exp-bar"><div class="exp-fill" style="width: 90%;"></div></div></div>
+              </div>
+            </div>
+            <!-- P4 -->
+            <div class="journey-point">
+              <span class="jp-header"><span data-i18n="bs-step">Passo</span> 04</span>
+              <span class="jp-title" data-i18n="bs-j4-t">Sofre Sinistro</span>
+              <span class="jp-action" data-i18n="bs-j4-a">Solicita guincho</span>
+               <span class="jp-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jp-emoji-svg status-warning"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+              <span class="jp-thought" data-i18n="bs-j4-th">E agora? O que eu faço?</span>
+              <div class="experience-bars">
+                <div class="exp-bar-item">AG <div class="exp-bar"><div class="exp-fill" style="width: 20%;"></div></div></div>
+                <div class="exp-bar-item">RL <div class="exp-bar"><div class="exp-fill" style="width: 100%;"></div></div></div>
+                <div class="exp-bar-item">UT <div class="exp-bar"><div class="exp-fill" style="width: 100%;"></div></div></div>
+              </div>
+            </div>
+            <!-- P5 HIGHLIGHT -->
+            <div class="journey-point highlight">
+              <span class="jp-header"><span data-i18n="bs-step">Passo</span> 05</span>
+              <span class="jp-title" data-i18n="bs-j5-t">Aviso de Sinistro</span>
+              <span class="jp-action" data-i18n="bs-j5-a">Tenta comunicar online</span>
+               <span class="jp-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jp-emoji-svg status-critical"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></span>
+              <span class="jp-thought" data-i18n="bs-j5-th">Quanto tempo isso vai demorar?</span>
+              <div class="experience-bars">
+                <div class="exp-bar-item">AG <div class="exp-bar"><div class="exp-fill" style="width: 5%;"></div></div></div>
+                <div class="exp-bar-item">RL <div class="exp-bar"><div class="exp-fill" style="width: 90%;"></div></div></div>
+                <div class="exp-bar-item">UT <div class="exp-bar"><div class="exp-fill" style="width: 40%;"></div></div></div>
+              </div>
+            </div>
+            <!-- P6 -->
+            <div class="journey-point">
+              <span class="jp-header"><span data-i18n="bs-step">Passo</span> 06</span>
+              <span class="jp-title" data-i18n="bs-j6-t">Leva Oficina</span>
+              <span class="jp-action" data-i18n="bs-j6-a">Vai até credenciada</span>
+               <span class="jp-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jp-emoji-svg status-warning"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+              <span class="jp-thought" data-i18n="bs-j6-th">Posso confiar nessa oficina?</span>
+              <div class="experience-bars">
+                <div class="exp-bar-item">AG <div class="exp-bar"><div class="exp-fill" style="width: 30%;"></div></div></div>
+                <div class="exp-bar-item">RL <div class="exp-bar"><div class="exp-fill" style="width: 70%;"></div></div></div>
+                <div class="exp-bar-item">UT <div class="exp-bar"><div class="exp-fill" style="width: 60%;"></div></div></div>
+              </div>
+            </div>
+            <!-- P7 -->
+            <div class="journey-point">
+              <span class="jp-header"><span data-i18n="bs-step">Passo</span> 07</span>
+              <span class="jp-title" data-i18n="bs-j7-t">Carro Reserva</span>
+              <span class="jp-action" data-i18n="bs-j7-a">Vai até a locadora</span>
+              <span class="jp-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jp-emoji-svg status-neutral"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg></span>
+              <span class="jp-thought" data-i18n="bs-j7-th">Espero que fique pronto logo.</span>
+              <div class="experience-bars">
+                <div class="exp-bar-item">AG <div class="exp-bar"><div class="exp-fill" style="width: 50%;"></div></div></div>
+                <div class="exp-bar-item">RL <div class="exp-bar"><div class="exp-fill" style="width: 60%;"></div></div></div>
+                <div class="exp-bar-item">UT <div class="exp-bar"><div class="exp-fill" style="width: 80%;"></div></div></div>
+              </div>
+            </div>
+            <!-- P8 -->
+            <div class="journey-point">
+              <span class="jp-header"><span data-i18n="bs-step">Passo</span> 08</span>
+              <span class="jp-title" data-i18n="bs-j8-t">Aguardando</span>
+              <span class="jp-action" data-i18n="bs-j8-a">Acompanha processo</span>
+               <span class="jp-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jp-emoji-svg status-warning"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+              <span class="jp-thought" data-i18n="bs-j8-th">Que demora para responderem!</span>
+              <div class="experience-bars">
+                <div class="exp-bar-item">AG <div class="exp-bar"><div class="exp-fill" style="width: 20%;"></div></div></div>
+                <div class="exp-bar-item">RL <div class="exp-bar"><div class="exp-fill" style="width: 50%;"></div></div></div>
+                <div class="exp-bar-item">UT <div class="exp-bar"><div class="exp-fill" style="width: 30%;"></div></div></div>
+              </div>
+            </div>
+            <!-- P9 -->
+            <div class="journey-point">
+              <span class="jp-header"><span data-i18n="bs-step">Passo</span> 09</span>
+              <span class="jp-title" data-i18n="bs-j9-t">Recebimento</span>
+              <span class="jp-action" data-i18n="bs-j9-a">Verifica conserto</span>
+               <span class="jp-emoji"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="jp-emoji-svg status-success"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <span class="jp-thought" data-i18n="bs-j9-th">Finalmente resolvido!</span>
+              <div class="experience-bars">
+                <div class="exp-bar-item">AG <div class="exp-bar"><div class="exp-fill" style="width: 90%;"></div></div></div>
+                <div class="exp-bar-item">RL <div class="exp-bar"><div class="exp-fill" style="width: 80%;"></div></div></div>
+                <div class="exp-bar-item">UT <div class="exp-bar"><div class="exp-fill" style="width: 100%;"></div></div></div>
+              </div>
+            </div>
+          </div>
+          </div><!-- /journey-map-outer -->
+
+          <h3 class="sub-label" style="margin-top: 64px;" data-i18n="bs-jt-t">Análise Crítica do Fluxo</h3>
+          <div class="scroll-hint-wrap">
+          <div class="discovery-table-wrap">
+            <table class="discovery-table">
+              <thead>
+                <tr>
+                  <th style="width: 15%;">Etapa</th>
+                  <th data-i18n="bs-jt1">Ações</th>
+                  <th data-i18n="bs-jt2">Dores e Ganhos</th>
+                  <th data-i18n="bs-jt3">Análise Crítica</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight: 700;">Conhecer</td>
+                  <td>Pesquisa no Google ou entra direto no site.</td>
+                  <td>Ansioso para resolver rapidamente o problema do carro.</td>
+                  <td>Receber e-mail com o link facilita a entrada.</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 700;">Começar</td>
+                  <td>Procura no site o link para o aviso de sinistro.</td>
+                  <td>Encontra rapidamente a central de sinistro.</td>
+                  <td>Acesso facilitado.</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 700; color: var(--accent);">Usar</td>
+                  <td>Clica no link e vê o formulário carregado.</td>
+                  <td>Fica surpreso com a quantidade de perguntas e burocracia.</td>
+                  <td>Não tem noção de quanto tempo vai precisar para fazer o aviso.</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 700; color: var(--accent);">Desenvolver</td>
+                  <td>Responde perguntas.</td>
+                  <td>Frustração em não entender perguntas ou não ter documentos.</td>
+                  <td>Ser mais objetivo. Aproveitar informações já existentes.</td>
+                </tr>
+                <tr>
+                  <td style="font-weight: 700; color: var(--accent);">Sair</td>
+                  <td>Não entendeu como responder e telefona para central.</td>
+                  <td>Irritado e frustrado, resolve telefonar.</td>
+                  <td>Se a experiência for boa, o usuário vai preferir completar pelo site.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 - ESTRATÉGIA -->
+    <section id="estrategia">
+      <div class="wrap">
+        <button class="section-toggle" aria-expanded="true" aria-controls="body-estrategia">
+          <div class="section-toggle-text">
+            <p class="section-label" data-i18n="bs-03-label">03 Estratégia de Produto</p>
+            <h2 class="section-title" data-i18n="bs-03-title">Reduzindo o "Custo de Servir"</h2>
+          </div>
+          <svg class="toggle-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="section-body" id="body-estrategia">
+          <div class="insights-board">
+            <div class="insights-board-header">
+              <p class="insights-board-label" data-i18n="bs-board-label">Insights e Oportunidades</p>
+              <h3 class="insights-board-title" data-i18n="bs-board-title">Pilares da Reformulação</h3>
+            </div>
+            <div class="insights-board-grid">
+              <div class="insight-card">
+                <span class="insight-status positive">User-centric</span>
+                <p class="insight-text"><strong data-i18n="bs-pil-1-t">Sistema de diálogo claro:</strong> <span data-i18n="bs-pil-1-d">Usuários precisam saber o que estão fazendo e os próximos passos a serem seguidos.</span></p>
+              </div>
+              <div class="insight-card">
+                <span class="insight-status positive">Efficiency</span>
+                <p class="insight-text"><strong data-i18n="bs-pil-2-t">Menos etapas, mais agilidade:</strong> <span data-i18n="bs-pil-2-d">Processos simples e sem burocracia focados na velocidade da comunicação.</span></p>
+              </div>
+              <div class="insight-card">
+                <span class="insight-status opportunity">Tech</span>
+                <p class="insight-text"><strong data-i18n="bs-pil-3-t">Perfil do usuário na plataforma:</strong> <span data-i18n="bs-pil-3-d">Dados pré-atrelados para evitar repetição de inputs e perda de dados por timeout.</span></p>
+              </div>
+              <div class="insight-card">
+                <span class="insight-status opportunity">Design</span>
+                <p class="insight-text"><strong data-i18n="bs-pil-4-t">Orientações claras:</strong> <span data-i18n="bs-pil-4-d">Alinhar expectativas para que o usuário saiba como proceder após o aviso.</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 80px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center;">
+              <div class="visual-component">
+                <div class="branching-flow">
+                  <div class="flow-node main" data-i18n="bs-f2">Identificação via Perfil</div>
+                  <div class="flow-line"></div>
+                  <div class="flow-node" data-i18n="bs-f1">Confirmar Veículo</div>
+                  <div class="flow-line"></div>
+                  <div class="flow-node" data-i18n="bs-f3">Seleção de Natureza</div>
+                  <div class="flow-split">
+                    <div class="flow-branch" data-i18n="bs-fb1">Colisão</div>
+                    <div class="flow-branch" data-i18n="bs-fb2">Roubo/Furto</div>
+                    <div class="flow-branch" data-i18n="bs-fb3">Alagamento</div>
+                    <div class="flow-branch" data-i18n="bs-fb4">Incêndio</div>
+                  </div>
+                  <div style="margin-top: 24px; padding: 16px; background: rgba(232, 17, 45, 0.05); border: 1px dashed var(--accent); border-radius: 12px; font-size: 0.75rem; text-align: center;">
+                    <strong style="color: var(--accent);">Natureza: Colisão</strong><br>
+                    Usar Seguro → Descrição → Análise → Agendamento
+                  </div>
+                </div>
+                <p class="case-caption" style="margin-top: 32px;"><strong data-i18n="bs-fig2-t">Fluxo de Ramificação:</strong> <span data-i18n="bs-fig2-desc">O novo motor de regras identifica o sinistro logo no início, encurtando o caminho para o agendamento em até 60%.</span></p>
+              </div>
+            <div>
+              <h4 style="font-size: 1.4rem; margin-bottom: 20px;" data-i18n="bs-strat-h4">Linguagem Simples e Identificação</h4>
+              <p class="section-desc" style="font-size: 1.1rem;" data-i18n="bs-strat-desc">
+                Migramos de formulários densos para uma interface conversacional. Com o perfil identificado, pedimos apenas o essencial para cada natureza de sinistro.
+              </p>
+              <div class="visual-component" style="margin-top: 32px; padding: 40px 20px;">
+                <div class="mobile-frame">
+                  <div class="mobile-header">
+                    <div class="bar"></div>
+                    <h5 data-i18n="bs-wf-h5">Aviso de Sinistro</h5>
+                    <p data-i18n="bs-wf-p">O que aconteceu?</p>
+                  </div>
+                  <div class="wireframe-grid">
+                    <div class="wf-card">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-1.1 0-2 .9-2 2v7c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle></svg>
+                      <p data-i18n="bs-wf1">Colisão</p>
+                    </div>
+                    <div class="wf-card">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"></path></svg>
+                      <p data-i18n="bs-wf2">Roubo</p>
+                    </div>
+                    <div class="wf-card">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                      <p data-i18n="bs-wf3">Vidros</p>
+                    </div>
+                    <div class="wf-card">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+                      <p data-i18n="bs-wf4">Danos</p>
+                    </div>
+                  </div>
+                </div>
+                <p class="case-caption" style="margin-top: 24px;"><strong data-i18n="bs-fig-wire-t">Interface Conversacional:</strong> <span data-i18n="bs-fig-wire-desc">Protótipo de baixa fidelidade validando a seleção por cards em dispositivos móveis.</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 - RESULTADOS -->
+    <section id="resultados">
+      <div class="wrap">
+        <button class="section-toggle" aria-expanded="true" aria-controls="body-resultados">
+          <div class="section-toggle-text">
+            <p class="section-label" data-i18n="bs-04-label">04 Resultados</p>
+            <h2 class="section-title" data-i18n="bs-04-title">Impacto em números reais</h2>
+          </div>
+          <svg class="toggle-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="section-body" id="body-resultados">
+          
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 80px;">
+            <div class="hero-stat" style="border: none; padding: 0;">
+              <div class="hero-stat-number">75k</div>
+              <div class="hero-stat-label" data-i18n="bs-stat1">Pageviews / dia</div>
+            </div>
+            <div class="hero-stat" style="border: none; padding: 0;">
+              <div class="hero-stat-number">19</div>
+              <div class="hero-stat-label" data-i18n="bs-stat2">Protótipos criados</div>
+            </div>
+            <div class="hero-stat" style="border: none; padding: 0;">
+              <div class="hero-stat-number">52</div>
+              <div class="hero-stat-label" data-i18n="bs-stat3">Testes de usabilidade</div>
+            </div>
+            <div class="hero-stat" style="border: none; padding: 0;">
+              <div class="hero-stat-number">78</div>
+              <div class="hero-stat-label" data-i18n="bs-stat4">Entrevistas com segurados</div>
+            </div>
+            <div class="hero-stat" style="border: none; padding: 0;">
+              <div class="hero-stat-number">+30</div>
+              <div class="hero-stat-label" data-i18n="bs-stat5">Pontos no NPS</div>
+            </div>
+            <div class="hero-stat" style="border: none; padding: 0;">
+              <div class="hero-stat-number">15.000</div>
+              <div class="hero-stat-label" data-i18n="bs-stat6">Corretores ativos</div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <p class="callout-label" data-i18n="bs-r1-t">Métricas de Sucesso</p>
+            <p class="callout-text" data-i18n="bs-r1-desc">
+              Após 20 meses de rollout, alcançamos metas trimestrais agressivas de migração de canal e satisfação do usuário. O projeto serviu de base para a nova linguagem de design da seguradora.
+            </p>
+          </div>
+
+          <span class="sub-label" data-i18n="bs-mvp-label">Interface do MVP Final</span>
+          <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; margin-top: 32px; align-items: start;">
+            <div class="case-figure">
+              <div class="case-image-wrap">
+                <img src="https://herllon.com/assets/images/bradesco_pdf/bradesco-page-20.png" alt="Central Dashboard" style="width: 100%; height: auto; object-fit: contain;">
+              </div>
+              <p class="case-caption" style="margin-top: 16px;"><strong data-i18n="bs-fig3-t">Central de Sinistro:</strong> <span data-i18n="bs-fig3-desc">Interface amigável com agendamento de reparo integrado e status claro.</span></p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 32px;">
+              <div class="case-figure">
+                <div class="case-image-wrap">
+                  <img src="https://herllon.com/assets/images/bradesco_pdf/bradesco-page-36.png" alt="Status Tracking" style="width: 100%; height: auto; object-fit: contain;">
+                </div>
+                <p class="case-caption" style="margin-top: 16px;"><strong data-i18n="bs-fig4-t">Acompanhamento:</strong> <span data-i18n="bs-fig4-desc">Transparência total sobre o status e orçamentos em tempo real.</span></p>
+              </div>
+              <div class="case-figure">
+                <div class="case-image-wrap">
+                  <img src="https://herllon.com/assets/images/bradesco_pdf/bradesco-page-27.png" alt="Digital Flow" style="width: 100%; height: auto; object-fit: contain;">
+                </div>
+                <p class="case-caption" style="margin-top: 16px;"><strong data-i18n="bs-fig5-t">Envio Digital:</strong> <span data-i18n="bs-fig5-desc">Fluxo simplificado de coleta de dados e documentos do segurado.</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="case-cta-section" id="contact">
+      <div class="wrap">
+        <h2 class="cta-headline">
+          <span data-i18n="cta-headline-line1">Vamos fazer algo</span>
+          <span class="cta-headline-accent" data-i18n="cta-headline-accent">incrível juntos?</span>
+        </h2>
+        <a class="cta-say-hi" href="https://www.linkedin.com/in/herllon-alves/" target="_blank" rel="noopener">
+          <span data-i18n="cta-say-hi">Comece dizendo oi.</span>
+          <span class="cta-arrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span>
+        </a>
+        <div class="cta-side-links">
+          <button class="cta-link" id="cta-email-btn">herllon.alves@gmail.com</button>
+          <span class="cta-link-sep"></span>
+          <a class="cta-link" href="cases.html" data-i18n="cta-home">Voltar para Home</a>
+        </div>
+        <div class="footer-grid"></div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <div class="toast-dot"></div>
+      <span data-i18n="toast-text">Email copiado</span>
+    </div>
+
+    <script>
+      window.translations = {
+        pt: {
+          'nav-back': 'Voltar', 'nav-work': 'Trabalho', 'nav-testimonials': 'Depoimentos', 'nav-contact': 'Contato', 'nav-cta': 'Diga oi',
+          'bs-toc-1': 'Contexto', 'bs-toc-2': 'Diagnóstico', 'bs-toc-3': 'Estratégia', 'bs-toc-4': 'Resultados',
+          'tag-pd': 'Product Design', 'tag-ins': 'Insurtech', 'tag-scale': 'Alta Escala',
+          'bs-h-label': 'Maior Seguradora da América Latina',
+          'bs-title': 'Seguro de Automóvel sem Burocracia',
+          'bs-h-lead': 'Liderei a transformação digital do fluxo de aviso de sinistro auto, reduzindo o esforço cognitivo e etapas em 40% para impactar milhares de usuários em momentos críticos.',
+          'bs-s1': 'pageviews / dia', 'bs-s2': 'segurados ativos', 'bs-s3': 'pontos no NPS',
+          'bs-01-label': '01 Contexto', 'bs-01-title': 'O desafio da escala legada',
+          'bs-01-desc': 'Em 2019, o Aviso de Sinistro era o principal gargalo de suporte da Bradesco Seguros. O processo era lento, confuso e gerava alto abandono, forçando usuários em momentos de estresse a recorrerem ao call center.',
+          'bs-01-role': 'Meu papel', 'bs-01-role-desc': 'Atuei como Product Designer em um squad multidisciplinar, liderando o discovery, arquitetura de informação e o design do novo fluxo end-to-end.',
+          'bs-map1': 'Site Bradesco', 'bs-map2': 'Site do Corretor', 'bs-map3': 'Site do Segurado', 'bs-map-c': 'AUTO',
+          'bs-map4': 'Oficinas', 'bs-map5': 'Peritos', 'bs-map6': 'Segurado',
+          'bs-fig1-t': 'Ecossistema Conectado:', 'bs-fig1-desc': 'Centralização de múltiplos canais de entrada em um único motor de regras para garantir consistência de dados.',
+          'bs-squad-badge': 'Squad Multidisciplinar', 'bs-team-title': 'Composição do Time',
+          'bs-team-desc': 'Atuamos em modelo Ágil (Scrum), com ciclos quinzenais de entrega e validação constante com stakeholders de negócios e operações.',
+          'bs-role1': 'Product Owner', 'bs-role2': 'Scrum Master', 'bs-role3': 'Product Designers', 'bs-role4': 'Devs Front/Back', 'bs-role5': 'Analista de QA', 'bs-role6': 'COBOL Expert',
+          'bs-02-label': '02 Discovery & Diagnóstico', 'bs-02-title': 'Mapeando a dor e a jornada',
+          'bs-02-desc': 'Realizamos um mergulho profundo nos canais de atendimento para entender onde a experiência quebrava e como o segurado se sentia em cada etapa do processo.',
+          'bs-ch-t': 'Ecossistema de Entrada', 'bs-ch-desc': 'Fluxos de segurados, terceiros e corretores se encontram no aviso de sinistro, mas com experiências fragmentadas.',
+          'bs-ch1-t': 'Site Bradesco', 'bs-ch1-d': 'Portal institucional',
+          'bs-ch2-t': 'Site do Corretor', 'bs-ch2-d': 'Ferramenta operacional',
+          'bs-ch3-t': 'Site do Segurado', 'bs-ch3-d': 'Área logada limitada',
+          'bs-jt-t': 'Análise Crítica do Fluxo', 'bs-jt1': 'Ações', 'bs-jt2': 'Dores e Ganhos', 'bs-jt3': 'Análise Crítica',
+          'bs-j-t': 'Jornada do Usuário (As-Is)',
+          'bs-leg-ag': 'Agilidade', 'bs-leg-rl': 'Relevância', 'bs-leg-ut': 'Utilidade',
+          'bs-step': 'Passo',
+          'bs-j1-t': 'Compra Carro', 'bs-j1-a': 'Pesquisa e planejamento', 'bs-j1-th': 'Não posso errar na escolha!',
+          'bs-j2-t': 'Consulta Corretor', 'bs-j2-a': 'Avalia custo/benefício', 'bs-j2-th': 'Qual o melhor seguro?',
+          'bs-j3-t': 'Contrata Seguro', 'bs-j3-a': 'Assina o contrato', 'bs-j3-th': 'Ainda bem que estou seguro.',
+          'bs-j4-t': 'Sofre Sinistro', 'bs-j4-a': 'Solicita guincho/auxílio', 'bs-j4-th': 'E agora? O que eu faço?',
+          'bs-j5-t': 'Aviso de Sinistro', 'bs-j5-a': 'Tenta comunicar pelo site/app', 'bs-j5-th': 'Quanto tempo isso vai demorar?',
+          'bs-j6-t': 'Leva Oficina', 'bs-j6-a': 'Vai até a oficina credenciada', 'bs-j6-th': 'Posso confiar nessa oficina?',
+          'bs-j7-t': 'Carro Reserva', 'bs-j7-a': 'Vai até a locadora', 'bs-j7-th': 'Espero que o meu fique pronto logo.',
+          'bs-j8-t': 'Aguardando', 'bs-j8-a': 'Acompanha o processo', 'bs-j8-th': 'Que demora para responderem!',
+          'bs-j9-t': 'Recebimento', 'bs-j9-a': 'Verifica conta/conserto', 'bs-j9-th': 'Finalmente resolvido!',
+          'bs-pains-title': 'Maiores dores encontradas', 'bs-dp1': '1. Mau atendimento', 'bs-dp2': '2. Demora na execução', 'bs-dp3': '3. Cobranças indevidas', 'bs-dp4': '4. Demora no andamento',
+          'bs-sv1': 'Alta', 'bs-sv2': 'Média',
+          'bs-j1': 'Sinistro', 'bs-j2': 'Canal', 'bs-j3': 'Formulário', 'bs-j4': 'Análise', 'bs-j5': 'Oficina', 'bs-j6': 'Aprovação', 'bs-j7': 'Pós-atendimento',
+          'bs-fig-journey-t': 'Mapeamento de dor:', 'bs-fig-journey-desc': 'A jornada original era estritamente linear de 7 etapas, ignorando as nuances de cada caso e gerando abandono no passo 03.',
+          'bs-p1-t': 'Formulário Extenso', 'bs-p1-d': 'Excesso de dados repetidos e perguntas que aumentavam o tempo de execução sem agregar valor.',
+          'bs-p2-t': 'Linguagem Técnica', 'bs-p2-d': 'Termos de seguradora que dificultavam o entendimento do segurado em um momento de estresse.',
+          'bs-p3-t': 'Fluxo sem Login', 'bs-p3-d': 'Dificuldade de salvar progresso e risco de perda de dados por timeout da sessão.',
+          'bs-p4-t': 'Falta de Hierarquia', 'bs-p4-d': 'Informações densas sem clareza sobre onde o usuário está e para onde ele vai no fluxo.',
+          'bs-p5-t': 'Excesso de Opcionais', 'bs-p5-d': 'Perguntas desnecessárias para o andamento do processo que geravam atrito e abandono.',
+          'bs-03-label': '03 Estratégia de Produto', 'bs-03-title': 'Reduzindo o "Custo de Servir"',
+          'bs-board-label': 'Insights e Oportunidades', 'bs-board-title': 'Pilares da Reformulação',
+          'bs-pil-1-t': 'Sistema de diálogo claro:', 'bs-pil-1-d': 'Usuários precisam saber o que estão fazendo e os próximos passos a serem seguidos.',
+          'bs-pil-2-t': 'Menos etapas, mais agilidade:', 'bs-pil-2-d': 'Processos simples e sem burocracia focados na velocidade da comunicação.',
+          'bs-pil-3-t': 'Perfil do usuário na plataforma:', 'bs-pil-3-d': 'Dados pré-atrelados para evitar repetição de inputs e perda de dados por timeout.',
+          'bs-pil-4-t': 'Orientações claras:', 'bs-pil-4-d': 'Alinhar expectativas para que o usuário saiba como proceder após o aviso.',
+          'bs-f1': 'Acesso Digital', 'bs-f2': 'Identificação via Perfil', 'bs-f3': 'Seleção de Natureza',
+          'bs-fb1': 'Colisão', 'bs-fb2': 'Roubo/Furto', 'bs-fb3': 'Alagamento', 'bs-fb4': 'Incêndio',
+          'bs-fig2-t': 'Fluxo de Ramificação:', 'bs-fig2-desc': 'O novo motor de regras identifica o sinistro logo no início, encurtando o caminho para o agendamento em até 60%.',
+          'bs-strat-h4': 'Linguagem Simples e Identificação', 'bs-strat-desc': 'Migramos de formulários densos para uma interface conversacional. Com o perfil identificado, pedimos apenas o essencial para cada natureza de sinistro.',
+          'bs-wf-h5': 'Aviso de Sinistro', 'bs-wf-p': 'O que aconteceu?',
+          'bs-wf1': 'Colisão', 'bs-wf2': 'Roubo', 'bs-wf3': 'Vidros', 'bs-wf4': 'Danos',
+          'bs-fig-wire-t': 'Interface Conversacional:', 'bs-fig-wire-desc': 'Protótipo de baixa fidelidade validando a seleção por cards em dispositivos móveis.',
+          'bs-04-label': '04 Resultados', 'bs-04-title': 'Impacto em números reais',
+          'bs-stat1': 'Pageviews / dia', 'bs-stat2': 'Protótipos criados', 'bs-stat3': 'Testes de usabilidade', 'bs-stat4': 'Entrevistas com segurados', 'bs-stat5': 'Pontos no NPS', 'bs-stat6': 'Segurados ativos',
+          'bs-r1-t': 'Métricas de Sucesso', 'bs-r1-desc': 'Após 20 meses de rollout, alcançamos metas trimestrais agressivas de migração de canal e satisfação do usuário. O projeto serviu de base para a nova linguagem de design da seguradora.',
+          'bs-mvp-label': 'Interface do MVP Final',
+          'bs-fig3-t': 'Central de Sinistro:', 'bs-fig3-desc': 'Interface amigável com agendamento de reparo integrado e status claro.',
+          'bs-fig4-t': 'Acompanhamento:', 'bs-fig4-desc': 'Transparência total sobre o status e orçamentos em tempo real.',
+          'bs-fig5-t': 'Envio Digital:', 'bs-fig5-desc': 'Fluxo simplificado de coleta de dados e documentos do segurado.',
+          'cta-label': 'Contato', 'cta-title': 'Quer conversar sobre esse case?', 'cta-home': 'Voltar para Home', 'cta-headline-line1': 'Vamos fazer algo', 'cta-headline-accent': 'incrível juntos?', 'cta-say-hi': 'Comece dizendo oi.', 'footer-note': 'Disponível para conversar sobre produto, design e as intersecções entre os dois.', 'toast-text': 'Email copiado'
+        },
+        en: {
+          'nav-back': 'Back', 'nav-work': 'Work', 'nav-testimonials': 'Testimonials', 'nav-contact': 'Contact', 'nav-cta': 'Say hi',
+          'bs-toc-1': 'Context', 'bs-toc-2': 'Diagnosis', 'bs-toc-3': 'Strategy', 'bs-toc-4': 'Results',
+          'tag-pd': 'Product Design', 'tag-ins': 'Insurtech', 'tag-scale': 'High Scale',
+          'bs-h-label': "LatAm's Largest Insurer",
+          'bs-title': 'Seguro de Automóvel sem Burocracia',
+          'bs-h-lead': 'I led the digital transformation of the auto claim report flow, reducing cognitive load and steps by 40% to impact thousands of users in critical moments.',
+          'bs-s1': 'daily pageviews', 'bs-s2': 'active policyholders', 'bs-s3': 'NPS points',
+          'bs-01-label': '01 Context', 'bs-01-title': 'The challenge of legacy scale',
+          'bs-01-desc': "In 2019, the Claim Report was Bradesco Seguros' main support bottleneck. The process was slow, confusing, and generated high drop-off rates, forcing users in stressful moments to resort to the call center.",
+          'bs-01-role': 'My role', 'bs-01-role-desc': 'I acted as Product Designer in a multidisciplinary squad, leading discovery, information architecture, and the design of the new end-to-end flow.',
+          'bs-map1': 'Bradesco Website', 'bs-map2': 'Broker Website', 'bs-map3': 'Insured Website', 'bs-map-c': 'AUTO',
+          'bs-map4': 'Workshops', 'bs-map5': 'Experts', 'bs-map6': 'Insured',
+          'bs-fig1-t': 'Connected Ecosystem:', 'bs-fig1-desc': 'Centralization of multiple entry channels in a single rules engine to ensure data consistency.',
+          'bs-squad-badge': 'Multidisciplinary Squad', 'bs-team-title': 'Team Composition',
+          'bs-team-desc': 'We operated in an Agile (Scrum) model, with bi-weekly delivery cycles and constant validation with business and operations stakeholders.',
+          'bs-role1': 'Product Owner', 'bs-role2': 'Scrum Master', 'bs-role3': 'Product Designers', 'bs-role4': 'Devs Front/Back', 'bs-role5': 'QA Analyst', 'bs-role6': 'COBOL Expert',
+          'bs-02-label': '02 Discovery & Diagnosis', 'bs-02-title': 'Mapping pain and journey',
+          'bs-02-desc': 'We took a deep dive into support channels to understand where the experience broke and how the insured felt at each stage of the process.',
+          'bs-ch-t': 'Entry Ecosystem', 'bs-ch-desc': 'Insured, third-party, and broker flows meet at the claim report, but with fragmented experiences.',
+          'bs-ch1-t': 'Bradesco Website', 'bs-ch1-d': 'Institutional portal',
+          'bs-ch2-t': 'Broker Website', 'bs-ch2-d': 'Operational tool',
+          'bs-ch3-t': 'Insured Website', 'bs-ch3-d': 'Limited logged area',
+          'bs-jt-t': 'Critical Flow Analysis', 'bs-jt1': 'Actions', 'bs-jt2': 'Pains & Gains', 'bs-jt3': 'Critical Analysis',
+          'bs-j-t': 'User Journey (As-Is)',
+          'bs-leg-ag': 'Agility', 'bs-leg-rl': 'Relevance', 'bs-leg-ut': 'Utility',
+          'bs-step': 'Step',
+          'bs-j1-t': 'Car Purchase', 'bs-j1-a': 'Research & planning', 'bs-j1-th': "Can't make the wrong choice!",
+          'bs-j2-t': 'Consult Broker', 'bs-j2-a': 'Evaluates cost/benefit', 'bs-j2-th': 'Which insurance is best?',
+          'bs-j3-t': 'Sign Insurance', 'bs-j3-a': 'Signs the contract', 'bs-j3-th': 'Glad I am secured.',
+          'bs-j4-t': 'Suffers Claim', 'bs-j4-a': 'Requests tow/help', 'bs-j4-th': 'Now what? What do I do?',
+          'bs-j5-t': 'Claim Report', 'bs-j5-a': 'Tries site/app report', 'bs-j5-th': 'How long will this take?',
+          'bs-j6-t': 'To Workshop', 'bs-j6-a': 'Goes to accredited shop', 'bs-j6-th': 'Can I trust this shop?',
+          'bs-j7-t': 'Rental Car', 'bs-j7-a': 'Goes to rental agency', 'bs-j7-th': 'Hope mine is ready soon.',
+          'bs-j8-t': 'Waiting', 'bs-j8-a': 'Follows the process', 'bs-j8-th': 'So slow to respond!',
+          'bs-j9-t': 'Resolution', 'bs-j9-a': 'Checks account/repair', 'bs-j9-th': 'Finally resolved!',
+          'bs-pains-title': 'Top Pains Found', 'bs-dp1': '1. Bad service', 'bs-dp2': '2. Slow execution', 'bs-dp3': '3. Undue charges', 'bs-dp4': '4. Slow progress',
+          'bs-sv1': 'High', 'bs-sv2': 'Medium',
+          'bs-j1': 'Claim', 'bs-j2': 'Channel', 'bs-j3': 'Form', 'bs-j4': 'Analysis', 'bs-j5': 'Workshop', 'bs-j6': 'Approval', 'bs-j7': 'After-sales',
+          'bs-fig-journey-t': 'Pain Mapping:', 'bs-fig-journey-desc': 'The original journey was strictly linear with 7 steps, ignoring the nuances of each case and generating drop-offs at step 03.',
+          'bs-p1-t': 'Extensive Form', 'bs-p1-d': 'Excess of repeated data and questions that increased execution time without adding value.',
+          'bs-p2-t': 'Technical Language', 'bs-p2-d': 'Insurance terms that made it difficult for the insured to understand in a stressful moment.',
+          'bs-p3-t': 'No Login Flow', 'bs-p3-d': 'Difficulty saving progress and risk of data loss due to session timeout.',
+          'bs-p4-t': 'Lack of Hierarchy', 'bs-p4-d': 'Dense information without clarity on where the user is and where they are going.',
+          'bs-p5-t': 'Excess Optionals', 'bs-p5-d': 'Unnecessary questions for process progress that generated friction and drop-off.',
+          'bs-03-label': '03 Product Strategy', 'bs-03-title': 'Reducing "Cost to Serve"',
+          'bs-board-label': 'Insights and Opportunities', 'bs-board-title': 'Pillars of Redesign',
+          'bs-pil-1-t': 'Clear dialogue system:', 'bs-pil-1-d': 'Users need to know what they are doing and the next steps to follow.',
+          'bs-pil-2-t': 'Fewer steps, more agility:', 'bs-pil-2-d': 'Simple, bureaucracy-free processes focused on communication speed.',
+          'bs-pil-3-t': 'User profile on platform:', 'bs-pil-3-d': 'Pre-linked data to avoid repeated inputs and data loss via timeout.',
+          'bs-pil-4-t': 'Clear guidance:', 'bs-pil-4-d': 'Align expectations so the user knows how to proceed after reporting.',
+          'bs-f1': 'Digital Access', 'bs-f2': 'Profile ID', 'bs-f3': 'Nature Selection',
+          'bs-fb1': 'Collision', 'bs-fb2': 'Theft/Larceny', 'bs-fb3': 'Flood', 'bs-fb4': 'Fire',
+          'bs-fig2-t': 'Branching Flow:', 'bs-fig2-desc': 'The new rules engine identifies the claim early, shortening the path to scheduling by up to 60%.',
+          'bs-strat-h4': 'Simple Language and Identification', 'bs-strat-desc': 'We migrated from dense forms to a conversational interface. With the profile identified, we ask only for the essential for each nature of claim.',
+          'bs-wf-h5': 'Claim Report', 'bs-wf-p': 'What happened?',
+          'bs-wf1': 'Collision', 'bs-wf2': 'Theft', 'bs-wf3': 'Glass', 'bs-wf4': 'Damage',
+          'bs-fig-wire-t': 'Conversational Interface:', 'bs-fig-wire-desc': 'Low-fidelity prototype validating card selection on mobile devices.',
+          'bs-04-label': '04 Results', 'bs-04-title': 'Impact in real numbers',
+          'bs-stat1': 'Daily Pageviews', 'bs-stat2': 'Prototypes created', 'bs-stat3': 'Usability tests', 'bs-stat4': 'Policyholder interviews', 'bs-stat5': 'NPS points', 'bs-stat6': 'Active policyholders',
+          'bs-r1-t': 'Success Metrics', 'bs-r1-desc': 'After 20 months of rollout, we achieved aggressive quarterly migration and satisfaction targets. The project served as a base for the insurer\'s new design language.',
+          'bs-mvp-label': 'Final MVP Interface',
+          'bs-fig3-t': 'Claim Center:', 'bs-fig3-desc': 'User-friendly interface with integrated repair scheduling and clear status.',
+          'bs-fig4-t': 'Tracking:', 'bs-fig4-desc': 'Full transparency on status and real-time quotes.',
+          'bs-fig5-t': 'Digital Submission:', 'bs-fig5-desc': 'Simplified data and document collection flow from the insured.',
+          'cta-label': 'Contact', 'cta-title': 'Want to talk about this case?', 'cta-home': 'Back to Home', 'cta-headline-line1': "Let's make something", 'cta-headline-accent': 'amazing together?', 'cta-say-hi': 'Start by saying hi.', 'footer-note': 'Available to chat about product, design, and the intersections between the two.', 'toast-text': 'Email copied'
+        }
+      };
+
+      // Hero Carousel Rotation
+      function rotateScreens() {
+        const screens = document.querySelectorAll('.mock-screen');
+        if (screens.length === 0) return;
+        let currentPos = [];
+        screens.forEach((s, i) => currentPos[i] = parseInt(s.getAttribute('data-pos')));
+        screens.forEach((s, i) => s.setAttribute('data-pos', (currentPos[i] + 1) % screens.length));
+      }
+      setInterval(rotateScreens, 4000);
+
+      // Email Clipboard & Toast
+      const copyEmail = () => {
+        navigator.clipboard.writeText('herllon.alves@gmail.com').then(() => {
+          const toast = document.getElementById('toast');
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 2500);
+        });
+      };
+
+      const emailBtn = document.getElementById('cta-email-btn');
+      const footerEmailBtn = document.getElementById('footer-email-btn');
+      if (emailBtn) emailBtn.addEventListener('click', copyEmail);
+      if (footerEmailBtn) footerEmailBtn.addEventListener('click', copyEmail);
+    </script>
+
+    <script src="assets/js/case.js"></script>
+    <script src="assets/js/case-suggester.js"></script>
+    <script>
+      (function () {
+        const map = document.getElementById('journeyMap');
+        const btnPrev = document.querySelector('.jnav-prev');
+        const btnNext = document.querySelector('.jnav-next');
+        if (!map || !btnPrev || !btnNext) return;
+
+        const STEP = 240;
+
+        function updateBtns() {
+          btnPrev.disabled = map.scrollLeft <= 4;
+          btnNext.disabled = map.scrollLeft >= map.scrollWidth - map.clientWidth - 4;
+        }
+
+        btnPrev.addEventListener('click', () => { map.scrollBy({ left: -STEP, behavior: 'smooth' }); });
+        btnNext.addEventListener('click', () => { map.scrollBy({ left: STEP, behavior: 'smooth' }); });
+        map.addEventListener('scroll', updateBtns, { passive: true });
+        updateBtns();
+
+        let dragging = false, startX = 0, scrollLeft = 0;
+        map.addEventListener('mousedown', e => {
+          dragging = true;
+          map.classList.add('is-dragging');
+          startX = e.pageX - map.offsetLeft;
+          scrollLeft = map.scrollLeft;
+        });
+        document.addEventListener('mouseup', () => {
+          dragging = false;
+          map.classList.remove('is-dragging');
+        });
+        map.addEventListener('mousemove', e => {
+          if (!dragging) return;
+          e.preventDefault();
+          map.scrollLeft = scrollLeft - (e.pageX - map.offsetLeft - startX);
+        });
+        map.addEventListener('mouseleave', () => {
+          dragging = false;
+          map.classList.remove('is-dragging');
+        });
+      })();
+    </script>
+</body></html>

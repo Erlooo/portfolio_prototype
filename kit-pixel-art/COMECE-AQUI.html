@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit de pixel art da Esquina</title>
+<style>
+  :root { --tinta: #1A1426; --papel: #F6F1E7; --choque: #FF3D8B; --sinal: #FFD23F; --ciano: #2EE6D6; --cinza: #6A6378; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papel); color: var(--tinta); font: 16px/1.55 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 2rem; margin: 0 0 8px; }
+  h2 { margin: 40px 0 12px; padding-top: 12px; border-top: 3px solid var(--tinta); }
+  h3 { margin: 0 0 4px; font-size: 1rem; }
+  code { background: #fff; border: 1px solid #d9d2e3; padding: 1px 5px; border-radius: 4px; font-size: .92em; overflow-wrap: anywhere; }
+  .lead { font-size: 1.1rem; max-width: 70ch; }
+  ol, ul { padding-left: 1.3em; max-width: 75ch; }
+  li { margin: 6px 0; }
+  .aviso { background: #fff; border-left: 6px solid var(--choque); padding: 10px 14px; max-width: 75ch; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+  .vaga { background: #fff; border: 2px solid var(--tinta); border-radius: 8px; padding: 14px; }
+  .vaga p { margin: 4px 0; }
+  .medidas, .arq { color: var(--cinza); font-size: .9rem; }
+  .imgs { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; margin: 10px 0; }
+  .ref { image-rendering: pixelated; max-width: 100%; height: auto; border: 1px solid #d9d2e3; }
+  .foto { width: 100%; max-width: 400px; height: auto; border-radius: 4px; }
+  .npc { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  .npc img { image-rendering: pixelated; border: 1px solid #d9d2e3; background: #fff; max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<main>
+<h1>Kit de pixel art da Esquina</h1>
+<p class="lead">A Esquina é o portfólio do Herllon em forma de jogo: uma rua 3D em que paredes, grafites, cartazes, letreiros e revistas são texturas em pixel art. Com este kit você redesenha essas texturas no Aseprite e cria um personagem seu, que fica no beco do grafite com um link para o seu portfólio.</p>
+
+<h2>Em 4 passos</h2>
+<ol>
+  <li>Abra o modelo da vaga em <code>vagas/</code> (por exemplo <code>vagas/beco-grafite-letreiro.aseprite</code>). A tela já vem no tamanho certo e com a paleta do jogo.</li>
+  <li>Desenhe na camada <b>sua arte</b>. A camada de referência mostra a arte atual do jogo e não sai no PNG. Se quiser partir dela, selecione tudo nela, copie e cole na sua camada.</li>
+  <li>Exporte em PNG com o nome exato da vaga: <code>Arquivo &gt; Exportar como</code> (<i>File &gt; Export As</i>), escala 100%.</li>
+  <li>Mande o PNG e o <code>.aseprite</code> para o Herllon num zip.</li>
+</ol>
+<p class="aviso">Pelo WhatsApp, mande como <b>Documento</b>. Como foto, o WhatsApp comprime a imagem e borra os pixels. Google Drive também serve.</p>
+
+<h2>Como desenhar</h2>
+<ul>
+  <li><b>Tamanho:</b> mantenha o tamanho da tela. Se quiser mais detalhe, use o dobro exato (192 x 96 vira 384 x 192); a peça no jogo continua do mesmo tamanho físico.</li>
+  <li><b>Pixel cheio ou vazio:</b> nada de semitransparência nem antisserrilhado. Nas vagas, pinte a tela inteira: são paredes e placas.</li>
+  <li><b>Paleta:</b> <code>paleta-esquina.gpl</code> tem as cores do jogo e já vem carregada nos modelos. É ponto de partida, não regra.</li>
+  <li><b>Estilo do jogo:</b> rua brasileira com neon de Tóquio. Contorno em tinta escura (#1A1426) em vez de preto puro, sombra pintada em 2 ou 3 tons, detalhe desenhado e sem ruído aleatório.</li>
+  <li><b>Densidade:</b> cada vaga diz quantos pixels cabem em 1 metro no jogo. As paredes do fundo dos becos têm cerca de 25 px por metro; grafite e cartazes, cerca de 45.</li>
+</ul>
+
+<h2>Seu personagem (NPC)</h2>
+<div class="npc">
+  <img src="_imagens/guia-npc.png" width="144" height="288" alt="Guia do quadro do NPC: chão, linha de 1,70 m e centro">
+  <img src="_imagens/esquema-folha-npc.png" width="386" height="386" alt="Esquema da folha exportada: linha de cima parado, linha de baixo fala">
+</div>
+<ul>
+  <li>Abra <code>npc/npc.aseprite</code>: quadros de 48 x 96 px, com 50 px = 1 metro. Uma pessoa de 1,70 m tem uns 85 px; a guia marca o chão, a linha de 1,70 m e o centro.</li>
+  <li>Desenhe de frente: o sprite sempre vira para a câmera, como as árvores do jogo. Pés na última linha de pixels e fundo transparente.</li>
+  <li>Etiqueta <b>parado</b>: 2 a 4 quadros (respiração, piscada), a 4 quadros por segundo. Etiqueta <b>fala</b>: 2 quadros de boca, a 8 por segundo. Pode mudar a quantidade de quadros dentro de cada etiqueta.</li>
+  <li>Exporte em <code>Arquivo &gt; Exportar folha de sprites</code> (<i>File &gt; Export Sprite Sheet</i>): tipo de folha <b>Por linhas</b> (<i>By Rows</i>), marque <b>Separar etiquetas</b> (<i>Split Tags</i>), camadas visíveis, sem borda e sem recorte, e salve como <code>npc.png</code>. Sai uma linha por etiqueta, como no esquema acima.</li>
+  <li>Mande junto: o nome que deve aparecer, 2 ou 3 falas curtas e o link do seu portfólio.</li>
+</ul>
+
+<h2>Testar antes de mandar</h2>
+<p>Abra o jogo no navegador (o Herllon te passa o link) e arraste o PNG para cima da página. A arte aparece no lugar na hora, só no seu navegador; recarregar a página desfaz. O nome do arquivo diz onde ela entra. Para o NPC, arraste o <code>npc.png</code> e vá até o beco do grafite, na rua do lado leste.</p>
+
+<h2>Vagas</h2>
+<div class="grade">
+<article class="vaga">
+  <h3><code>beco-cozinha-fundo</code></h3>
+  <p>Parede do fundo do beco da cozinha</p>
+  <p class="medidas">64 x 104 px &middot; 2,60 x 4,20 m &middot; 25 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/beco-cozinha-fundo-referencia.png" width="256" height="416" alt="Arte atual da vaga beco-cozinha-fundo"><img class="foto" src="_imagens/beco-cozinha-fundo-no-jogo.jpg" alt="Onde aparece no jogo: Parede do fundo do beco da cozinha"></div>
+  <p class="arq">Modelo: <code>vagas/beco-cozinha-fundo.aseprite</code> &middot; exporte como <code>beco-cozinha-fundo.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>beco-grafite-fundo</code></h3>
+  <p>Mural do fundo do beco do grafite</p>
+  <p class="medidas">64 x 104 px &middot; 2,60 x 4,20 m &middot; 25 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/beco-grafite-fundo-referencia.png" width="256" height="416" alt="Arte atual da vaga beco-grafite-fundo"><img class="foto" src="_imagens/beco-grafite-fundo-no-jogo.jpg" alt="Onde aparece no jogo: Mural do fundo do beco do grafite"></div>
+  <p class="arq">Modelo: <code>vagas/beco-grafite-fundo.aseprite</code> &middot; exporte como <code>beco-grafite-fundo.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>beco-entregas-fundo</code></h3>
+  <p>Parede do fundo do beco das entregas, com a porta de enrolar</p>
+  <p class="medidas">64 x 104 px &middot; 2,60 x 4,20 m &middot; 25 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/beco-entregas-fundo-referencia.png" width="256" height="416" alt="Arte atual da vaga beco-entregas-fundo"><img class="foto" src="_imagens/beco-entregas-fundo-no-jogo.jpg" alt="Onde aparece no jogo: Parede do fundo do beco das entregas, com a porta de enrolar"></div>
+  <p class="arq">Modelo: <code>vagas/beco-entregas-fundo.aseprite</code> &middot; exporte como <code>beco-entregas-fundo.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>beco-quintal-fundo</code></h3>
+  <p>Parede do fundo do beco do quintal, com janela e porta</p>
+  <p class="medidas">64 x 104 px &middot; 2,60 x 4,20 m &middot; 25 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/beco-quintal-fundo-referencia.png" width="256" height="416" alt="Arte atual da vaga beco-quintal-fundo"><img class="foto" src="_imagens/beco-quintal-fundo-no-jogo.jpg" alt="Onde aparece no jogo: Parede do fundo do beco do quintal, com janela e porta"></div>
+  <p class="arq">Modelo: <code>vagas/beco-quintal-fundo.aseprite</code> &middot; exporte como <code>beco-quintal-fundo.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>beco-grafite-letreiro</code></h3>
+  <p>Grafite grande na parede lateral do beco do grafite</p>
+  <p class="medidas">192 x 96 px &middot; 4,00 x 2,00 m &middot; 48 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/beco-grafite-letreiro-referencia.png" width="192" height="96" alt="Arte atual da vaga beco-grafite-letreiro"><img class="foto" src="_imagens/beco-grafite-letreiro-no-jogo.jpg" alt="Onde aparece no jogo: Grafite grande na parede lateral do beco do grafite"></div>
+  <p class="arq">Modelo: <code>vagas/beco-grafite-letreiro.aseprite</code> &middot; exporte como <code>beco-grafite-letreiro.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>beco-grafite-cartazes</code></h3>
+  <p>Muro de lambe-lambes no beco do grafite</p>
+  <p class="medidas">128 x 64 px &middot; 3,00 x 1,50 m &middot; 43 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/beco-grafite-cartazes-referencia.png" width="256" height="128" alt="Arte atual da vaga beco-grafite-cartazes"><img class="foto" src="_imagens/beco-grafite-cartazes-no-jogo.jpg" alt="Onde aparece no jogo: Muro de lambe-lambes no beco do grafite"></div>
+  <p class="arq">Modelo: <code>vagas/beco-grafite-cartazes.aseprite</code> &middot; exporte como <code>beco-grafite-cartazes.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>loja-sorvete</code></h3>
+  <p>Letreiro da loja SORVETE</p>
+  <p class="medidas">134 x 62 px &middot; 2,70 x 1,25 m &middot; 50 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/loja-sorvete-referencia.png" width="134" height="62" alt="Arte atual da vaga loja-sorvete"><img class="foto" src="_imagens/loja-sorvete-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da loja SORVETE"></div>
+  <p class="arq">Modelo: <code>vagas/loja-sorvete.aseprite</code> &middot; exporte como <code>loja-sorvete.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>loja-sushi</code></h3>
+  <p>Letreiro da loja SUSHI</p>
+  <p class="medidas">150 x 62 px &middot; 3,02 x 1,25 m &middot; 50 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/loja-sushi-referencia.png" width="150" height="62" alt="Arte atual da vaga loja-sushi"><img class="foto" src="_imagens/loja-sushi-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da loja SUSHI"></div>
+  <p class="arq">Modelo: <code>vagas/loja-sushi.aseprite</code> &middot; exporte como <code>loja-sushi.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>loja-padaria</code></h3>
+  <p>Letreiro da loja PADARIA</p>
+  <p class="medidas">134 x 62 px &middot; 2,70 x 1,25 m &middot; 50 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/loja-padaria-referencia.png" width="134" height="62" alt="Arte atual da vaga loja-padaria"><img class="foto" src="_imagens/loja-padaria-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da loja PADARIA"></div>
+  <p class="arq">Modelo: <code>vagas/loja-padaria.aseprite</code> &middot; exporte como <code>loja-padaria.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>loja-cafe-2000</code></h3>
+  <p>Letreiro da loja CAFÉ 2000</p>
+  <p class="medidas">166 x 62 px &middot; 3,35 x 1,25 m &middot; 50 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/loja-cafe-2000-referencia.png" width="166" height="62" alt="Arte atual da vaga loja-cafe-2000"><img class="foto" src="_imagens/loja-cafe-2000-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da loja CAFÉ 2000"></div>
+  <p class="arq">Modelo: <code>vagas/loja-cafe-2000.aseprite</code> &middot; exporte como <code>loja-cafe-2000.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>loja-records</code></h3>
+  <p>Letreiro da loja RECORDS</p>
+  <p class="medidas">134 x 62 px &middot; 2,70 x 1,25 m &middot; 50 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/loja-records-referencia.png" width="134" height="62" alt="Arte atual da vaga loja-records"><img class="foto" src="_imagens/loja-records-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da loja RECORDS"></div>
+  <p class="arq">Modelo: <code>vagas/loja-records.aseprite</code> &middot; exporte como <code>loja-records.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>loja-mercado</code></h3>
+  <p>Letreiro da loja MERCADO</p>
+  <p class="medidas">134 x 62 px &middot; 2,70 x 1,25 m &middot; 50 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/loja-mercado-referencia.png" width="134" height="62" alt="Arte atual da vaga loja-mercado"><img class="foto" src="_imagens/loja-mercado-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da loja MERCADO"></div>
+  <p class="arq">Modelo: <code>vagas/loja-mercado.aseprite</code> &middot; exporte como <code>loja-mercado.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>loja-flores</code></h3>
+  <p>Letreiro da loja FLORES</p>
+  <p class="medidas">134 x 62 px &middot; 2,70 x 1,25 m &middot; 50 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/loja-flores-referencia.png" width="134" height="62" alt="Arte atual da vaga loja-flores"><img class="foto" src="_imagens/loja-flores-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da loja FLORES"></div>
+  <p class="arq">Modelo: <code>vagas/loja-flores.aseprite</code> &middot; exporte como <code>loja-flores.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>loja-oficina</code></h3>
+  <p>Letreiro da loja OFICINA</p>
+  <p class="medidas">134 x 62 px &middot; 2,70 x 1,25 m &middot; 50 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/loja-oficina-referencia.png" width="134" height="62" alt="Arte atual da vaga loja-oficina"><img class="foto" src="_imagens/loja-oficina-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da loja OFICINA"></div>
+  <p class="arq">Modelo: <code>vagas/loja-oficina.aseprite</code> &middot; exporte como <code>loja-oficina.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>loja-game-center</code></h3>
+  <p>Letreiro da loja GAME CENTER</p>
+  <p class="medidas">198 x 62 px &middot; 3,99 x 1,25 m &middot; 50 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/loja-game-center-referencia.png" width="198" height="62" alt="Arte atual da vaga loja-game-center"><img class="foto" src="_imagens/loja-game-center-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da loja GAME CENTER"></div>
+  <p class="arq">Modelo: <code>vagas/loja-game-center.aseprite</code> &middot; exporte como <code>loja-game-center.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>loja-ramen</code></h3>
+  <p>Letreiro da loja RAMEN</p>
+  <p class="medidas">158 x 62 px &middot; 3,19 x 1,25 m &middot; 50 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/loja-ramen-referencia.png" width="158" height="62" alt="Arte atual da vaga loja-ramen"><img class="foto" src="_imagens/loja-ramen-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da loja RAMEN"></div>
+  <p class="arq">Modelo: <code>vagas/loja-ramen.aseprite</code> &middot; exporte como <code>loja-ramen.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>loja-konbini</code></h3>
+  <p>Letreiro da loja KONBINI</p>
+  <p class="medidas">142 x 62 px &middot; 2,86 x 1,25 m &middot; 50 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/loja-konbini-referencia.png" width="142" height="62" alt="Arte atual da vaga loja-konbini"><img class="foto" src="_imagens/loja-konbini-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da loja KONBINI"></div>
+  <p class="arq">Modelo: <code>vagas/loja-konbini.aseprite</code> &middot; exporte como <code>loja-konbini.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>loja-livros</code></h3>
+  <p>Letreiro da loja LIVROS</p>
+  <p class="medidas">150 x 62 px &middot; 3,02 x 1,25 m &middot; 50 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/loja-livros-referencia.png" width="150" height="62" alt="Arte atual da vaga loja-livros"><img class="foto" src="_imagens/loja-livros-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da loja LIVROS"></div>
+  <p class="arq">Modelo: <code>vagas/loja-livros.aseprite</code> &middot; exporte como <code>loja-livros.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>loja-banco-24h</code></h3>
+  <p>Letreiro da loja BANCO 24H</p>
+  <p class="medidas">166 x 62 px &middot; 3,35 x 1,25 m &middot; 50 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/loja-banco-24h-referencia.png" width="166" height="62" alt="Arte atual da vaga loja-banco-24h"><img class="foto" src="_imagens/loja-banco-24h-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da loja BANCO 24H"></div>
+  <p class="arq">Modelo: <code>vagas/loja-banco-24h.aseprite</code> &middot; exporte como <code>loja-banco-24h.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>loja-karaoke</code></h3>
+  <p>Letreiro da loja KARAOKE</p>
+  <p class="medidas">134 x 62 px &middot; 2,70 x 1,25 m &middot; 50 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/loja-karaoke-referencia.png" width="134" height="62" alt="Arte atual da vaga loja-karaoke"><img class="foto" src="_imagens/loja-karaoke-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da loja KARAOKE"></div>
+  <p class="arq">Modelo: <code>vagas/loja-karaoke.aseprite</code> &middot; exporte como <code>loja-karaoke.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>loja-hobby</code></h3>
+  <p>Letreiro da loja HOBBY</p>
+  <p class="medidas">166 x 62 px &middot; 3,35 x 1,25 m &middot; 50 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/loja-hobby-referencia.png" width="166" height="62" alt="Arte atual da vaga loja-hobby"><img class="foto" src="_imagens/loja-hobby-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da loja HOBBY"></div>
+  <p class="arq">Modelo: <code>vagas/loja-hobby.aseprite</code> &middot; exporte como <code>loja-hobby.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>loja-barbearia</code></h3>
+  <p>Letreiro da loja BARBEARIA</p>
+  <p class="medidas">166 x 62 px &middot; 3,35 x 1,25 m &middot; 50 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/loja-barbearia-referencia.png" width="166" height="62" alt="Arte atual da vaga loja-barbearia"><img class="foto" src="_imagens/loja-barbearia-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da loja BARBEARIA"></div>
+  <p class="arq">Modelo: <code>vagas/loja-barbearia.aseprite</code> &middot; exporte como <code>loja-barbearia.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>loja-arcade</code></h3>
+  <p>Letreiro da loja ARCADE</p>
+  <p class="medidas">118 x 62 px &middot; 2,38 x 1,25 m &middot; 50 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/loja-arcade-referencia.png" width="236" height="124" alt="Arte atual da vaga loja-arcade"><img class="foto" src="_imagens/loja-arcade-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da loja ARCADE"></div>
+  <p class="arq">Modelo: <code>vagas/loja-arcade.aseprite</code> &middot; exporte como <code>loja-arcade.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>calcadao-letreiro</code></h3>
+  <p>Letreiro CALÇADÃO na marquise do portal</p>
+  <p class="medidas">196 x 50 px &middot; 6,20 x 1,56 m &middot; 32 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/calcadao-letreiro-referencia.png" width="196" height="50" alt="Arte atual da vaga calcadao-letreiro"><img class="foto" src="_imagens/calcadao-letreiro-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro CALÇADÃO na marquise do portal"></div>
+  <p class="arq">Modelo: <code>vagas/calcadao-letreiro.aseprite</code> &middot; exporte como <code>calcadao-letreiro.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>calcadao-boas-vindas</code></h3>
+  <p>Placa acesa de boas-vindas em cima do portal</p>
+  <p class="medidas">160 x 24 px &middot; 5,00 x 0,75 m &middot; 32 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/calcadao-boas-vindas-referencia.png" width="160" height="24" alt="Arte atual da vaga calcadao-boas-vindas"><img class="foto" src="_imagens/calcadao-boas-vindas-no-jogo.jpg" alt="Onde aparece no jogo: Placa acesa de boas-vindas em cima do portal"></div>
+  <p class="arq">Modelo: <code>vagas/calcadao-boas-vindas.aseprite</code> &middot; exporte como <code>calcadao-boas-vindas.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>calcadao-cartaz</code></h3>
+  <p>Lambe-lambe colado no pilar oeste do portal</p>
+  <p class="medidas">24 x 32 px &middot; 0,42 x 0,56 m &middot; 57 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/calcadao-cartaz-referencia.png" width="96" height="128" alt="Arte atual da vaga calcadao-cartaz"><img class="foto" src="_imagens/calcadao-cartaz-no-jogo.jpg" alt="Onde aparece no jogo: Lambe-lambe colado no pilar oeste do portal"></div>
+  <p class="arq">Modelo: <code>vagas/calcadao-cartaz.aseprite</code> &middot; exporte como <code>calcadao-cartaz.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>calcadao-mapa</code></h3>
+  <p>Mapa do calçadão no pilar leste do portal</p>
+  <p class="medidas">24 x 32 px &middot; 0,42 x 0,56 m &middot; 57 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/calcadao-mapa-referencia.png" width="96" height="128" alt="Arte atual da vaga calcadao-mapa"><img class="foto" src="_imagens/calcadao-mapa-no-jogo.jpg" alt="Onde aparece no jogo: Mapa do calçadão no pilar leste do portal"></div>
+  <p class="arq">Modelo: <code>vagas/calcadao-mapa.aseprite</code> &middot; exporte como <code>calcadao-mapa.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>banca-capas</code></h3>
+  <p>Capas das revistas da banca: 8 x 3 capas de 16 x 20 px (a 23 é papel liso, a 24 é o jornal dobrado)</p>
+  <p class="medidas">128 x 64 px &middot;  &middot; ? px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/banca-capas-referencia.png" width="256" height="128" alt="Arte atual da vaga banca-capas"><img class="foto" src="_imagens/banca-capas-no-jogo.jpg" alt="Onde aparece no jogo: Capas das revistas da banca: 8 x 3 capas de 16 x 20 px (a 23 é papel liso, a 24 é o jornal dobrado)"></div>
+  <p class="arq">Modelo: <code>vagas/banca-capas.aseprite</code> &middot; exporte como <code>banca-capas.png</code></p>
+</article>
+<article class="vaga">
+  <h3><code>banca-letreiro</code></h3>
+  <p>Letreiro da banca de jornal</p>
+  <p class="medidas">142 x 24 px &middot; 2,20 x 0,36 m &middot; 65 px por metro</p>
+  <div class="imgs"><img class="ref" src="_imagens/banca-letreiro-referencia.png" width="142" height="24" alt="Arte atual da vaga banca-letreiro"><img class="foto" src="_imagens/banca-letreiro-no-jogo.jpg" alt="Onde aparece no jogo: Letreiro da banca de jornal"></div>
+  <p class="arq">Modelo: <code>vagas/banca-letreiro.aseprite</code> &middot; exporte como <code>banca-letreiro.png</code></p>
+</article>
+</div>
+
+<h2>Para o Herllon: pôr a arte no jogo</h2>
+<ol>
+  <li>Copie os PNGs para a pasta <code>arte/</code> do projeto, com o nome da vaga.</li>
+  <li>Liste os nomes em <code>arte/arte.json</code>, em <code>"vagas"</code>: por exemplo <code>"vagas": ["beco-grafite-letreiro", "banca-revistas"]</code>.</li>
+  <li>NPC: <code>"npc": { "arquivo": "npc.png", "nome": "Nome, artista do beco", "falas": ["Primeira fala.", "Segunda fala."], "link": "https://portfolio-dele", "rotuloLink": "Ver portfólio" }</code>. Opcionais: <code>"pos": [x, z]</code> para mudar o lugar; <code>"quadro": [48, 96]</code> e <code>"pxPorMetro": 50</code> se ele mudar o tamanho do quadro.</li>
+  <li>Para refazer este kit depois de criar vagas novas, rode o gerador de novo (o roteiro está descrito no README do projeto).</li>
+</ol>
+</main>
+</body>
+</html>

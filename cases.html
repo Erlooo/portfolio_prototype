@@ -1,203 +1,2354 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Herllon Alves: Cases</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
-<style>
-  :root { --tinta:#1A1426; --papel:#F6F1E7; --choque:#FF3D8B; --choque-texto:#C2185B; --ciano:#2EE6D6; --sinal:#FFD23F; --lilas:#D6C9F2; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--papel); color:var(--tinta); font:17px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; }
-  main { max-width:960px; margin:0 auto; padding:28px 16px 64px; }
-  h1, h2, h3, .num { font-family:'DotGothic16', ui-monospace, monospace; font-weight:400; }
-  a { color:var(--choque-texto); }
-  a:focus-visible, .btn:focus-visible { outline:3px solid var(--choque); outline-offset:3px; }
-  .btn { display:inline-block; background:var(--papel); color:var(--tinta); text-decoration:none; border:3px solid var(--tinta);
-    border-radius:6px; padding:8px 14px; box-shadow:4px 4px 0 var(--tinta); font-family:'DotGothic16', monospace; }
-  .btn.cta { background:var(--choque); }
-  .topo { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:28px; }
-  .hero h1 { font-size:clamp(30px, 6vw, 46px); line-height:1.1; margin:0 0 8px; }
-  .hero .linha { font-family:'DotGothic16', monospace; color:var(--choque-texto); margin:0 0 16px; }
-  .hero p { max-width:70ch; margin:0 0 12px; }
-  .tags { display:flex; flex-wrap:wrap; gap:6px; padding:0; margin:16px 0 0; list-style:none; }
-  .tags li { border:2px solid var(--tinta); border-radius:999px; padding:2px 10px; font-size:14px; background:#fff; }
-  .manifesto { margin:36px 0; padding:20px; border-left:6px solid var(--choque); background:#fff; }
-  .manifesto p { margin:0 0 8px; max-width:70ch; }
-  .manifesto .grande { font-family:'DotGothic16', monospace; font-size:22px; line-height:1.35; }
-  h2.secao { font-size:28px; margin:40px 0 4px; }
-  article { border:3px solid var(--tinta); border-radius:12px; box-shadow:6px 6px 0 var(--tinta); background:#fff;
-    padding:20px; margin:24px 0; scroll-margin-top:24px; }
-  article:target { box-shadow:6px 6px 0 var(--choque); }
-  .rotulo { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--choque-texto); margin:0 0 2px; }
-  article h3 { font-size:26px; margin:0 0 4px; line-height:1.2; }
-  article .sub { margin:0 0 16px; }
-  .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin:0 0 16px; }
-  .stat { background:var(--papel); border:2px solid var(--tinta); border-radius:8px; padding:10px 12px; }
-  .stat .num { font-size:28px; line-height:1.1; display:block; }
-  .stat span:last-child { font-size:14px; }
-  .imagens { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:0 0 16px; }
-  .imagens img { width:100%; height:180px; object-fit:cover; object-position:top; border:2px solid var(--tinta); border-radius:8px; background:var(--lilas); }
-  .quem { font-size:14px; margin:12px 0 0; opacity:.8; }
-  .depo { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
-  blockquote { margin:0; background:#fff; border:2px solid var(--tinta); border-radius:10px; padding:16px; }
-  blockquote p { margin:0 0 10px; }
-  blockquote footer { font-size:14px; }
-  .contato { margin-top:40px; text-align:center; }
-  @media (max-width:640px) { .imagens { grid-template-columns:1fr; } .imagens img { height:220px; } }
-</style>
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="site-title">Herllon Alves Portfolio</title>
+  <link rel="icon" type="image/png" href="https://herllon.com/favicon.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+  <meta name="description" content="Product Builder que lidera com visão de design · 10+ anos em produtos.">
+  <meta property="og:title" content="Herllon Alves Portfolio">
+  <meta property="og:description" content="Product Builder que lidera com visão de design · 10+ anos em produtos.">
+  <meta property="og:image" content="https://herllon.com/assets/images/og-v8.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://herllon.com">
+  <meta property="og:type" content="website">
+  <meta name="twitter:image" content="https://herllon.com/assets/images/og-v8.png">
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "wljl2zkhhn");
+  </script>
+  <script src="assets/js/analytics.js" defer></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #f5f1ea;
+    --surface:   #ffffff;
+    --surface2:  #ece8df;
+    --border:    rgba(0, 0, 0, 0.09);
+    --text:      #1a1a1a;
+    --muted:     #9a9a9a;
+    --soft:      #666666;
+    --accent:    #ffb400;
+    --accent-bg: rgba(255, 180, 0, 0.12);
+    --green:     #2a9d5c;
+    --radius:    12px;
+    --max:       1160px;
+    
+    /* Whitelabel Typography */
+    --font-display: 'Outfit', sans-serif;
+    --font-body:    'Outfit', sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+    
+    --display: var(--font-display);
+    --mono:    var(--font-mono);
+  }
+
+  html { scroll-behavior: auto; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+
+    /* ── NAV ── */
+    .main-nav {
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+      z-index: 200;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo {
+      font-family: var(--display); font-size: .88rem; font-weight: 800;
+      color: var(--text); text-decoration: none; letter-spacing: -.02em;
+      white-space: nowrap;
+      padding: 8px 14px; border-radius: 100px;
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: background .2s;
+    }
+    .nav-logo:hover { background: rgba(255,255,255,0.9); }
+    .nav-links {
+      display: flex; align-items: center; gap: 4px;
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 100px;
+      padding: 4px;
+    }
+    .nav-link {
+      font-size: .68rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--soft);
+      text-decoration: none; padding: 7px 14px; border-radius: 100px;
+      transition: color .2s, background .2s;
+    }
+    .nav-link:hover { color: var(--text); background: rgba(0,0,0,0.05); }
+    .nav-link.active { color: var(--text); background: rgba(0,0,0,0.06); }
+    .nav-cta {
+      font-size: .68rem; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase;
+      background: var(--accent); color: #1a1a1a;
+      padding: 8px 18px; border-radius: 100px;
+      text-decoration: none;
+      transition: background .2s, transform .15s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: #ffc733; transform: scale(1.03); }
+
+    /* ── LANG SWITCHER ── */
+    .lang-switcher {
+      display: flex; align-items: center;
+      font-size: .65rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .lang-btn {
+      background: none; border: none; cursor: pointer;
+      font-family: inherit; font-size: inherit; font-weight: inherit;
+      letter-spacing: inherit; text-transform: inherit;
+      color: var(--muted); padding: 4px 7px;
+      transition: color .2s;
+    }
+    .lang-btn.active { color: var(--accent); }
+    .lang-btn:hover:not(.active) { color: var(--soft); }
+    .lang-sep { color: var(--border); }
+
+    /* ── HERO ── */
+    .hero-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .bio-section {
+      position: relative;
+    }
+    #bioCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+    }
+    .bio {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 0 120px;
+      position: relative;
+    }
+    .bio-inner { position: relative; z-index: 1; }
+
+    .scroll-cue {
+      position: absolute; bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+      gap: 8px; color: var(--accent);
+      cursor: pointer;
+      text-decoration: none;
+      z-index: 10;
+    }
+    .scroll-cue-line {
+      width: 2px; height: 56px;
+      background: var(--accent);
+      opacity: 1;
+    }
+    .scroll-cue-arrow {
+      animation: cueBounce 1.4s ease-in-out infinite;
+    }
+    @keyframes cueBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50%       { transform: translateY(10px); opacity: 1; }
+    }
+
+    .bio-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) 410px;
+      gap: 48px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .bio-label {
+      font-size: .68rem; font-weight: 600; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 20px; display: block;
+    }
+    .bio-name {
+      font-family: var(--display);
+      font-size: clamp(3.4rem, 7.2vw, 6.1rem);
+      font-weight: 800; line-height: 1.0;
+      letter-spacing: -.04em; margin-bottom: 14px;
+    }
+    .bio-name .bio-name-hello {
+      display: block;
+      font-size: .40em; font-weight: 400;
+      letter-spacing: .01em; color: var(--soft);
+      margin-bottom: 4px;
+    }
+    .bio-role {
+      font-size: .92rem; color: var(--soft);
+      font-weight: 500; margin-bottom: 28px;
+      display: flex; align-items: center; gap: 10px;
+      flex-wrap: wrap;
+    }
+    .bio-role::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 2px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ── GAME CHAT BUBBLE (editorial harmony with site) ── */
+    .bio-dialogue {
+      position: relative;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(26, 26, 26, 0.11);
+      border-radius: 20px;
+      padding: 20px 24px 18px;
+      margin-bottom: 28px;
+      box-shadow: 0 6px 0 rgba(26, 26, 26, 0.055), 0 18px 40px rgba(92, 68, 18, 0.085);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .bio-dialogue:hover {
+      border-color: rgba(26, 26, 26, 0.18);
+      box-shadow: 0 7px 0 rgba(26, 26, 26, 0.07), 0 22px 46px rgba(92, 68, 18, 0.11);
+    }
+    /* Speech tail pointing right to the 3D head */
+    .bio-dialogue::after {
+      content: '';
+      position: absolute;
+      right: -10px;
+      top: 108px;
+      width: 18px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      border-top: 1.5px solid rgba(26, 26, 26, 0.12);
+      border-right: 1.5px solid rgba(26, 26, 26, 0.12);
+      transform: translateY(-50%) rotate(45deg);
+      border-top-right-radius: 3px;
+      pointer-events: none;
+    }
+    .bio-dialogue-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 13px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(26, 26, 26, 0.07);
+    }
+    .bio-dialogue-speaker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .bio-dialogue-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 180, 0, 0.22);
+      flex-shrink: 0;
+    }
+    .bio-dialogue-topic {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .bio-dialogue-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .bio-dialogue-step {
+      font-family: var(--mono);
+      font-size: .66rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      color: var(--muted);
+    }
+    .bio-dialogue-toggle {
+      font-family: var(--body);
+      font-size: .68rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: var(--soft);
+      background: rgba(0, 0, 0, 0.045);
+      border: 1px solid rgba(0, 0, 0, 0.07);
+      border-radius: 100px;
+      padding: 4px 11px;
+      cursor: pointer;
+      transition: background .18s, color .18s, border-color .18s;
+    }
+    .bio-dialogue-toggle:hover {
+      background: rgba(255, 180, 0, 0.18);
+      border-color: rgba(255, 180, 0, 0.45);
+      color: var(--text);
+    }
+    .bio-dialogue-body {
+      min-height: 112px;
+      cursor: pointer;
+      user-select: text;
+    }
+    .bio-dialogue.is-expanded .bio-dialogue-body {
+      min-height: 0;
+      cursor: default;
+    }
+    .bio-dialogue-line {
+      font-size: 1.02rem;
+      color: #36332e;
+      line-height: 1.72;
+      font-weight: 400;
+      margin: 0;
+    }
+    .bio-dialogue-line.is-lead {
+      font-size: 1.22rem;
+      line-height: 1.52;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -.015em;
+    }
+    .bio-dialogue-all {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bio-dialogue-all p {
+      font-size: .95rem;
+      color: var(--soft);
+      line-height: 1.72;
+      margin: 0;
+    }
+    .bio-dialogue-all p:first-child {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .bio-dialogue-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: var(--accent);
+      margin-left: 3px;
+      vertical-align: -0.14em;
+      border-radius: 1px;
+      animation: dlgBlink .7s steps(2, start) infinite;
+    }
+    @keyframes dlgBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    .bio-dialogue-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(26, 26, 26, 0.1);
+    }
+    .bio-dialogue.is-expanded .bio-dialogue-foot {
+      display: none;
+    }
+    .bio-dialogue-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bio-dialogue-dotbtn {
+      width: 10px;
+      height: 8px;
+      border-radius: 100px;
+      border: none;
+      background: rgba(26, 26, 26, 0.14);
+      cursor: pointer;
+      padding: 0;
+      transition: width .22s ease, background .22s ease;
+    }
+    .bio-dialogue-dotbtn:hover {
+      background: rgba(26, 26, 26, 0.28);
+    }
+    .bio-dialogue-dotbtn.is-active {
+      width: 28px;
+      background: var(--accent);
+    }
+    .bio-dialogue-next {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #1a1a1a;
+      background: var(--accent);
+      border: none;
+      border-radius: 100px;
+      padding: 7px 16px;
+      cursor: pointer;
+      box-shadow: 0 2px 0 rgba(26, 26, 26, 0.12);
+      transition: transform .15s ease, background .18s ease, box-shadow .15s ease;
+    }
+    .bio-dialogue-next:hover {
+      background: #ffc733;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 0 rgba(26, 26, 26, 0.14);
+    }
+    .bio-dialogue-next:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 rgba(26, 26, 26, 0.12);
+    }
+    .bio-dialogue-tri {
+      display: inline-block;
+      animation: dlgNudge 1.15s ease-in-out infinite;
+    }
+    @keyframes dlgNudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(3px); }
+    }
+
+    .bio-skills {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .skill-tag {
+      font-size: .7rem; font-weight: 600; letter-spacing: .05em;
+      text-transform: uppercase;
+      padding: 6px 14px; border-radius: 100px;
+      background: rgba(0,0,0,0.05);
+      color: var(--soft);
+      transition: color .2s, background .2s;
+    }
+    .skill-tag:hover { color: var(--text); background: rgba(0,0,0,0.09); }
+
+    .bio-avatar-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .bio-avatar-wrap::before {
+      content: '';
+      position: absolute;
+      width: 96%;
+      height: 96%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 180, 0, 0.24) 0%, rgba(255, 180, 0, 0.07) 48%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bio-avatar {
+      width: 410px;
+      max-width: 100%;
+      aspect-ratio: 1;
+      overflow: visible;
+      position: relative;
+      z-index: 1;
+    }
+    .bio-avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 10%;
+      transform: scale(1.35);
+      display: block;
+    }
+    .bio-avatar-hint {
+      position: relative;
+      z-index: 1;
+      margin-top: -18px;
+      font-family: var(--mono);
+      font-size: .64rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(74, 60, 32, 0.56);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ── CASES SECTION ── */
+    /* ── MANIFESTO ── */
+    .manifesto-section {
+      padding: 120px 0;
+      position: relative;
+    }
+    .manifesto-inner {
+      max-width: 680px;
+    }
+    .manifesto-label {
+      font-size: .68rem; font-weight: 600; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--accent);
+      display: block; margin-bottom: 40px;
+    }
+    .manifesto-body p {
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      line-height: 1.75;
+      color: var(--soft);
+      margin-bottom: 28px;
+    }
+    .manifesto-body p:last-child { margin-bottom: 0; }
+    .manifesto-body strong { color: var(--text); font-weight: 600; }
+
+    .cases-section {
+      padding: 0;
+    }
+    .cases-section .wrap { overflow: visible; }
+    .cases-header {
+      margin-bottom: 48px;
+    }
+    .cases-label {
+      font-size: .68rem; font-weight: 600; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--accent);
+      display: block; margin-bottom: 12px;
+    }
+    .cases-title {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; letter-spacing: -.04em;
+      color: var(--text); line-height: 1.05;
+    }
+    .cases-count {
+      font-size: .75rem; color: var(--muted);
+    }
+    .cases-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* ── CASE CARD (FULL-VIEWPORT STACK) ── */
+    .case-card {
+      text-decoration: none; color: #ffffff;
+      display: block; border-radius: 0; overflow: hidden;
+      position: relative;
+      flex: none;
+      width: 100%;
+      min-height: 100vh;
+    }
+    .case-card:hover {
+      z-index: 1;
+    }
+    .case-card::before {
+      content: ''; position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+      opacity: 0; pointer-events: none; transition: opacity .4s ease;
+    }
+    .case-card:hover::before { opacity: 1; }
+    .case-card::after { display: none; }
+
+    .case-card--indigo  { background: #1e3570; --card-bg: #1e3570; }
+    .case-card--teal    { background: #0b3d3d; --card-bg: #0b3d3d; }
+    .case-card--red     { background: #7a1818; --card-bg: #7a1818; }
+    .case-card--cyan    { background: #083d58; --card-bg: #083d58; }
+    .case-card--orange  { background: #6b3200; --card-bg: #6b3200; }
+    .case-card--purple  { background: #2a1665; --card-bg: #2a1665; }
+    .case-card--emerald { background: #0a3d2a; --card-bg: #0a3d2a; }
+    .case-card--pink    { background: #7a0a4a; --card-bg: #7a0a4a; }
+
+    .card-info {
+      position: absolute;
+      top: clamp(48px, 8vh, 96px);
+      left: clamp(40px, 6vw, 120px);
+      z-index: 4;
+      max-width: min(52%, 640px);
+    }
+    .card-meta {
+      font-size: .68rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: rgba(255,255,255,0.45);
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-family: var(--display);
+      font-size: clamp(2rem, 3.5vw, 4.2rem);
+      font-weight: 800; letter-spacing: -.04em;
+      color: #ffffff; line-height: 1.1; margin-bottom: 12px;
+    }
+    .card-subtitle {
+      font-size: clamp(.9rem, 1.1vw, 1.1rem);
+      color: rgba(255,255,255,0.62);
+      line-height: 1.5;
+    }
+    .card-stats {
+      position: absolute;
+      bottom: clamp(40px, 7vh, 80px);
+      left: clamp(40px, 6vw, 120px);
+      display: flex; flex-direction: column; gap: 20px; z-index: 4;
+    }
+    .card-stat-num {
+      font-family: var(--display);
+      font-size: clamp(2.8rem, 4.2vw, 5rem);
+      font-weight: 800; letter-spacing: -.04em;
+      color: #fff; line-height: 1;
+    }
+    .card-stat-lbl {
+      font-size: .68rem; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(255,255,255,0.45); margin-top: 10px;
+      max-width: 120px;
+    }
+
+    .card-arrow {
+      position: absolute; bottom: 28px; right: 28px; z-index: 4;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.8);
+      transition: background .2s, transform .35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .case-card:hover .card-arrow {
+      background: rgba(255,255,255,0.2);
+      transform: rotate(-45deg);
+    }
+
+    .card-visual {
+      position: absolute; inset: 0; z-index: 1; overflow: hidden;
+    }
+    .card-visual::before {
+      content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 80% 50%, rgba(255,255,255,0.10) 0%, transparent 60%);
+    }
+    /* Subtle fade at left edge of screen area — blends first screen into card color */
+    .card-visual::after {
+      content: ''; position: absolute; top: 0; left: 0; bottom: 0;
+      width: 46%; z-index: 4; pointer-events: none;
+      background: linear-gradient(to right, var(--card-bg, #111) 50%, transparent 100%);
+    }
+    /* Container fills entire card — screens positioned relative to card center */
+    .card-visual .case-montage {
+      position: absolute; inset: 0;
+      perspective: 620px;
+      pointer-events: none;
+    }
+
+    /* ── MONTAGE ── */
+    .montage-screen {
+      position: absolute;
+      top: 50%; left: 50%;
+      transition: transform 0.85s cubic-bezier(0.23, 1, 0.32, 1),
+                  opacity   0.85s cubic-bezier(0.23, 1, 0.32, 1);
+      will-change: transform, opacity;
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      0%   { margin-top: 0; margin-left: 0; }
+      50%  { margin-top: -8px; margin-left: 5px; }
+      100% { margin-top: 5px; margin-left: -3px; }
+    }
+    .montage-screen:nth-child(2) { animation-delay: -2s; animation-duration: 9s; }
+    .montage-screen:nth-child(3) { animation-delay: -4s; animation-duration: 10s; }
+    .montage-screen img {
+      display: block; object-fit: contain;
+      filter: drop-shadow(0 24px 52px rgba(0,0,0,0.62));
+      transition: filter .3s ease;
+    }
+    .case-card:hover .montage-screen img {
+      filter: drop-shadow(0 30px 68px rgba(0,0,0,0.78));
+    }
+
+    /* Screen sizes — scaled to 100vh cards */
+    .screen--vertical   img { max-height: min(88vh, 900px); max-width: min(36vw, 400px); }
+    .screen--horizontal img { max-height: min(52vh, 480px); max-width: min(48vw, 600px); }
+    [data-project="pix"]      .screen--vertical img { max-height: min(92vh, 960px); max-width: min(38vw, 420px); }
+    [data-project="zonasul"]  .screen--vertical img { max-height: min(92vh, 960px); max-width: min(38vw, 420px); }
+    [data-project="checkout"] .screen--vertical img { max-height: min(92vh, 960px); max-width: min(38vw, 420px); }
+    [data-project="checkout"] .screen--horizontal img { max-height: min(46vh, 440px); max-width: min(42vw, 520px); }
+
+    /* Portrait: fan right from card center, overflow bottom */
+    .montage-screen[data-pos="0"] {
+      z-index: 3;
+      transform: translate(calc(-50% + 10vw), calc(-50% + 8vh)) rotateY(-8deg) translateZ(58px);
+      opacity: 1;
+    }
+    .montage-screen[data-pos="1"] {
+      z-index: 2;
+      transform: translate(calc(-50% + 21vw), calc(-50% + 5vh)) rotateY(3deg) translateZ(6px);
+      opacity: 0.90;
+    }
+    .montage-screen[data-pos="2"] {
+      z-index: 1;
+      transform: translate(calc(-50% + 29vw), calc(-50% + 2vh)) rotateY(7deg) translateZ(-52px);
+      opacity: 0.72;
+    }
+
+    /* Landscape: document-pile, cascade down-right */
+    [data-project="bradesco"] .montage-screen[data-pos="0"],
+    [data-project="wartable"]  .montage-screen[data-pos="0"] {
+      transform: translate(calc(-50% + 8vw), calc(-50% - 4vh)) rotateX(-2deg) rotateY(-5deg) translateZ(55px);
+      opacity: 1;
+    }
+    [data-project="bradesco"] .montage-screen[data-pos="1"],
+    [data-project="wartable"]  .montage-screen[data-pos="1"] {
+      transform: translate(calc(-50% + 15vw), calc(-50% + 6vh)) rotateX(-1deg) rotateY(3deg) translateZ(-8px);
+      opacity: 0.90;
+    }
+    [data-project="bradesco"] .montage-screen[data-pos="2"],
+    [data-project="wartable"]  .montage-screen[data-pos="2"] {
+      transform: translate(calc(-50% + 21vw), calc(-50% + 14vh)) rotateX(0deg) rotateY(6deg) translateZ(-62px);
+      opacity: 0.72;
+    }
+
+    /* Hover — screens pull forward */
+    .case-card:hover .montage-screen[data-pos="0"] {
+      transform: translate(calc(-50% + 10vw), calc(-50% + 7vh)) rotateY(-12deg) translateZ(110px);
+      opacity: 1;
+    }
+    .case-card:hover .montage-screen[data-pos="1"] {
+      transform: translate(calc(-50% + 22vw), calc(-50% + 4vh)) rotateY(4deg) translateZ(55px);
+      opacity: 0.95;
+    }
+    .case-card:hover .montage-screen[data-pos="2"] {
+      transform: translate(calc(-50% + 31vw), calc(-50% + 1vh)) rotateY(8deg) translateZ(0px);
+      opacity: 0.82;
+    }
+    .case-card:hover [data-project="bradesco"] .montage-screen[data-pos="0"],
+    .case-card:hover [data-project="wartable"]  .montage-screen[data-pos="0"] {
+      transform: translate(calc(-50% + 8vw), calc(-50% - 5vh)) rotateX(-4deg) rotateY(-8deg) translateZ(108px);
+    }
+    .case-card:hover [data-project="bradesco"] .montage-screen[data-pos="1"],
+    .case-card:hover [data-project="wartable"]  .montage-screen[data-pos="1"] {
+      transform: translate(calc(-50% + 16vw), calc(-50% + 5vh)) rotateX(-2deg) rotateY(4deg) translateZ(52px);
+      opacity: 0.90;
+    }
+    .case-card:hover [data-project="bradesco"] .montage-screen[data-pos="2"],
+    .case-card:hover [data-project="wartable"]  .montage-screen[data-pos="2"] {
+      transform: translate(calc(-50% + 23vw), calc(-50% + 13vh)) rotateX(0deg) rotateY(7deg) translateZ(-18px);
+      opacity: 0.70;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 0 64px;
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; flex-wrap: wrap; gap: 24px;
+    }
+    .footer-name { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .footer-contact {
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .footer-contact button,
+    .footer-contact a {
+      font-size: .83rem; color: var(--muted);
+      background: none; border: none; cursor: pointer;
+      font-family: inherit; text-decoration: none;
+      transition: color .2s; padding: 0; text-align: left;
+    }
+    .footer-contact button:hover,
+    .footer-contact a:hover { color: var(--accent); }
+    .footer-note {
+      font-size: .78rem; color: var(--muted); text-align: right;
+      line-height: 1.7; max-width: 280px;
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 28px; left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 18px;
+      font-size: .8rem; color: var(--text); font-family: inherit;
+      display: flex; align-items: center; gap: 8px;
+      opacity: 0; pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+      white-space: nowrap; z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .bio-inner { grid-template-columns: minmax(0, 1fr) 330px; gap: 36px; }
+      .bio-avatar { width: 330px; }
+    }
+
+    @media (max-width: 900px) {
+      .wrap { padding: 0 28px; }
+      .bio { padding: 100px 0 92px; }
+      .bio-inner { grid-template-columns: 1fr; gap: 18px; }
+      .bio-avatar-wrap { order: -1; }
+      .bio-avatar { width: 250px; }
+      .bio-avatar-hint { margin-top: -12px; }
+      .bio-dialogue::after {
+        right: auto;
+        left: 50%;
+        top: -10px;
+        transform: translateX(-50%) rotate(-45deg);
+      }
+      .case-card { min-height: 80vh; }
+      .card-info { max-width: 72%; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-note { text-align: left; max-width: 100%; }
+      .nav-links { display: none; }
+      .main-nav { gap: 6px; }
+      .card-stat-num { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+      .card-stats { gap: 14px; bottom: clamp(36px, 6vh, 72px); }
+    }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 0 24px; }
+
+      /* Bio */
+      .bio { padding: 84px 0 112px; min-height: 100svh; }
+      .bio-name { font-size: clamp(2.2rem, 9.5vw, 3rem); }
+      .bio-role { font-size: .86rem; margin-bottom: 20px; }
+      .bio-avatar { width: 220px; }
+      .bio-avatar-hint { margin-top: -6px; }
+      .bio-dialogue { padding: 16px 18px 14px; margin-bottom: 22px; }
+      .bio-dialogue-line.is-lead { font-size: 1.06rem; }
+      .bio-dialogue-line { font-size: .92rem; }
+      .bio-dialogue-body { min-height: 96px; }
+      .bio-label { margin-bottom: 14px; }
+      .skill-tag { font-size: .72rem; padding: 5px 10px; }
+
+      /* Scroll cue */
+      .scroll-cue { bottom: 16px; gap: 6px; }
+      .scroll-cue-line { height: 34px; }
+
+      /* Cases */
+      .cases-section { padding: 48px 0 0; }
+      .case-card { min-height: 70vh; }
+      .card-info { top: 24px; left: 24px; max-width: 78%; }
+      .card-title { font-size: 1.3rem; }
+      .card-meta { font-size: .62rem; }
+      .card-arrow { bottom: 18px; right: 18px; width: 38px; height: 38px; }
+
+      /* Mobile: flatten 3D, show only front screen */
+      .card-visual .case-montage { perspective: none; }
+      /* Only one screen shows on mobile — no stack left to blend, so the edge-fade is dropped */
+      .card-visual::after { display: none; }
+      .montage-screen {
+        transition: opacity 0.4s ease;
+        transform: translate(-50%, calc(-50% + 40px)) !important;
+        opacity: 0;
+      }
+      .montage-screen[data-pos="0"] { opacity: 1; }
+      .montage-screen[data-pos="1"],
+      .montage-screen[data-pos="2"],
+      [data-project="bradesco"] .montage-screen[data-pos="1"],
+      [data-project="bradesco"] .montage-screen[data-pos="2"],
+      [data-project="wartable"]  .montage-screen[data-pos="1"],
+      [data-project="wartable"]  .montage-screen[data-pos="2"] { opacity: 0; }
+
+      /* Footer */
+      footer { padding: 36px 0 48px; }
+
+      /* Lang */
+      .lang-btn { padding: 5px 8px; }
+
+      /* Nav — hide CTA pill on small screens to avoid crowding */
+      .nav-cta { display: none; }
+      .card-stats { display: none; }
+    }
+
+    @media (max-width: 420px) {
+      .wrap { padding: 0 16px; }
+      .case-title { font-size: 1.5rem; }
+      .case-body { padding: 20px 16px; }
+      .case-stats { gap: 12px; }
+      .case-stat { min-width: 0; }
+    }
+
+    @media (max-width: 375px) {
+      .bio-name { font-size: clamp(1.8rem, 9vw, 2.4rem); }
+    }
+
+    /* ── SIDE PROJECTS SECTION ── */
+    /* ── CASE TABS ── */
+    .cases-tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: transparent;
+      padding: 20px clamp(40px, 6vw, 120px);
+    }
+    .cases-tabs {
+      display: inline-flex; gap: 8px;
+    }
+    .cases-tab {
+      font-family: var(--font-body);
+      font-size: .78rem; font-weight: 600;
+      letter-spacing: -.01em; text-transform: none;
+      padding: 10px 22px; border-radius: 100px;
+      border: 1px solid rgba(255,255,255,0.22);
+      cursor: pointer; transition: background .18s, color .18s, border-color .18s;
+      background: rgba(255,255,255,0.72); color: rgba(0,0,0,0.45);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .cases-tab.is-active {
+      background: #1a1a1a; color: #fff; border-color: #1a1a1a;
+    }
+    .cases-tab:hover:not(.is-active) {
+      background: rgba(255,255,255,0.9); color: rgba(0,0,0,0.7);
+    }
+    .cases-panel { display: none; }
+    .cases-panel.is-active { display: block; }
+
+    @media (max-width: 600px) {
+      .cases-tabs-bar { top: 70px; padding: 12px 24px; }
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section {
+      padding: 120px 0 80px;
+      border-top: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+    .testimonials-label {
+      font-size: .68rem; font-weight: 600; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--accent);
+      display: block; margin-bottom: 12px;
+    }
+    .testimonials-title {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; letter-spacing: -.04em;
+      color: var(--text); line-height: 1.05;
+    }
+    .testimonials-stage {
+      overflow: hidden;
+      padding: 72px 0 108px;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+    }
+    .testimonials-track {
+      display: flex;
+      gap: 28px;
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.35, 1);
+      will-change: transform;
+    }
+    .testimonial-item {
+      flex-shrink: 0;
+      width: 520px;
+      position: relative;
+      padding-top: 52px;
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.35, 1),
+                  opacity  0.6s ease,
+                  filter   0.6s ease;
+      transform: scale(0.86) translateY(16px);
+      opacity: 0.32;
+      filter: blur(1px);
+      cursor: pointer;
+    }
+    .testimonial-item.is-active {
+      transform: scale(1) translateY(-8px);
+      opacity: 1;
+      filter: blur(0px);
+      cursor: default;
+    }
+    .testimonial-avatar {
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 80px; height: 80px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; font-weight: 700; color: #fff;
+      border: 4px solid var(--bg);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+      z-index: 2;
+      letter-spacing: .04em;
+    }
+    .testimonial-card {
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 24px;
+      padding: 56px 40px 36px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+      transition: box-shadow 0.55s ease;
+      text-align: center;
+    }
+    .testimonial-item.is-active .testimonial-card {
+      box-shadow: 0 20px 56px rgba(0,0,0,0.13), 0 0 0 1px rgba(0,0,0,0.04);
+    }
+    .testimonial-quote {
+      font-size: .96rem; color: var(--soft);
+      line-height: 1.85; margin-bottom: 28px;
+      display: -webkit-box;
+      -webkit-line-clamp: 6;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .testimonial-divider {
+      width: 100%; height: 1px;
+      background: var(--border); margin-bottom: 20px;
+    }
+    .testimonial-name {
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--text); margin-bottom: 5px;
+    }
+    .testimonial-role {
+      font-size: .8rem; color: var(--muted);
+    }
+    .testimonial-relation {
+      font-size: .65rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--accent); opacity: 0.7;
+      margin-top: 6px; display: block;
+    }
+    .testimonials-nav {
+      display: flex; justify-content: center; align-items: center;
+      gap: 12px; margin-top: 40px;
+    }
+    .testimonials-btn {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent; color: var(--soft);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .testimonials-btn:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .testimonials-btn.is-next { background: var(--text); color: var(--bg); border-color: var(--text); }
+    @media (max-width: 900px) {
+      .testimonial-item { width: 400px; }
+    }
+    @media (max-width: 600px) {
+      .testimonials-section { padding: 72px 0 60px; }
+      .testimonial-item { width: calc(100vw - 80px); }
+    }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      padding: 160px 0 200px;
+      border-top: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--accent), transparent);
+      opacity: 0.25;
+    }
+    .cta-headline {
+      font-family: var(--display);
+      font-size: clamp(4rem, 9vw, 8rem);
+      font-weight: 800;
+      letter-spacing: -.05em;
+      line-height: 1.0;
+      margin-bottom: 0;
+    }
+    .cta-headline-accent {
+      display: block;
+      color: var(--accent);
+    }
+    .cta-say-hi {
+      display: inline-flex; align-items: center; gap: 20px;
+      font-family: var(--display);
+      font-size: clamp(2rem, 4.5vw, 3.8rem);
+      font-weight: 700; letter-spacing: -.03em;
+      color: var(--accent);
+      background: none; border: none; cursor: pointer;
+      margin-top: 48px;
+      transition: gap .35s cubic-bezier(0.16, 1, 0.3, 1), opacity .2s;
+      padding: 0;
+      text-decoration: none;
+    }
+    .cta-say-hi:hover { gap: 36px; }
+    .cta-say-hi:hover .cta-arrow { transform: rotate(-45deg); }
+    .cta-arrow {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,180,0,0.35);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: transform .35s cubic-bezier(0.16, 1, 0.3, 1), border-color .2s;
+    }
+    .cta-say-hi:hover .cta-arrow { border-color: var(--accent); }
+    .cta-side-links {
+      margin-top: 64px;
+      display: flex; align-items: center; gap: 32px;
+    }
+    .cta-link {
+      font-size: .78rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--muted);
+      text-decoration: none; transition: color .2s;
+      background: none; border: none; cursor: pointer;
+      font-family: inherit; padding: 0;
+    }
+    .cta-link:hover { color: var(--text); }
+    .cta-link-sep { width: 24px; height: 1px; background: var(--border); }
+
+    @media (max-width: 600px) {
+      .cta-section { padding: 100px 0 140px; }
+      .cta-headline { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.05; }
+      .cta-say-hi { font-size: clamp(1.25rem, 5vw, 1.75rem); margin-top: 28px; gap: 14px; }
+      .cta-arrow { width: 44px; height: 44px; }
+      .cta-side-links { margin-top: 40px; gap: 20px; }
+      .side-projects-section { padding: 60px 0 80px; }
+    }
+  </style>
 </head>
 <body>
-<main>
-  <div class="topo">
-    <a class="btn" href="index.html">Voltar para a rua</a>
-    <a class="btn" href="https://herllon.com">Abrir herllon.com</a>
+
+<!-- NAV -->
+<nav class="main-nav" id="main-nav">
+  <a class="nav-logo" href="index.html" data-i18n="nav-street">&larr; Rua</a>
+  <a class="nav-logo" href="#">Herllon</a>
+  <div class="nav-links">
+    <a class="nav-link" href="#work" data-i18n="nav-work">Trabalho</a>
+    <a class="nav-link" href="#testimonials" data-i18n="nav-testimonials">Depoimentos</a>
+    <a class="nav-link" href="#contact" data-i18n="nav-contact">Contato</a>
+  </div>
+  <div class="lang-switcher">
+    <button class="lang-btn active" data-lang="pt">PT</button>
+    <span class="lang-sep">/</span>
+    <button class="lang-btn" data-lang="en">EN</button>
+  </div>
+  <a class="nav-cta" href="https://www.linkedin.com/in/herllon-alves/" target="_blank" rel="noopener" data-i18n="nav-cta">Diga oi</a>
+</nav>
+
+<!-- BIO + MANIFESTO SHARED BACKGROUND -->
+<div class="hero-wrap">
+<canvas id="bioCanvas" aria-hidden="true"></canvas>
+
+<div class="bio-section">
+<div class="wrap">
+  <div class="bio">
+    <div class="bio-inner">
+      <div>
+        <h1 class="bio-name">
+          <span class="bio-name-hello" data-i18n="bio-hello">Oi, eu sou</span>
+          Herllon Alves.
+        </h1>
+        <p class="bio-role" data-i18n="bio-role">Product Builder que lidera com visão de design · 10+ anos em produtos</p>
+
+        <div class="bio-dialogue" id="bio-dialogue" aria-live="polite">
+          <div class="bio-dialogue-head">
+            <span class="bio-dialogue-speaker">
+              <span class="bio-dialogue-dot" aria-hidden="true"></span>
+              <span>Herllon</span>
+              <span class="bio-dialogue-topic" id="bio-dlg-topic">· Impacto</span>
+            </span>
+            <div class="bio-dialogue-meta">
+              <span class="bio-dialogue-step" id="bio-dlg-step">01 / 03</span>
+              <button type="button" class="bio-dialogue-toggle" id="bio-dlg-toggle">Ler tudo</button>
+            </div>
+          </div>
+
+          <div class="bio-dialogue-body" id="bio-dlg-body" title="Clique para avançar">
+            <p class="bio-dialogue-line is-lead" id="bio-dlg-line">Não só desenho fluxos: defino o problema, estabeleço critérios de sucesso e meço o impacto.</p>
+          </div>
+
+          <div class="bio-dialogue-foot">
+            <div class="bio-dialogue-dots" role="tablist" aria-label="Falas de introdução">
+              <button type="button" class="bio-dialogue-dotbtn is-active" data-step="0" aria-label="Fala 1 de 3"></button>
+              <button type="button" class="bio-dialogue-dotbtn" data-step="1" aria-label="Fala 2 de 3"></button>
+              <button type="button" class="bio-dialogue-dotbtn" data-step="2" aria-label="Fala 3 de 3"></button>
+            </div>
+            <button type="button" class="bio-dialogue-next" id="bio-dlg-next">
+              <span id="bio-dlg-next-lbl">Continuar</span>
+              <span class="bio-dialogue-tri" aria-hidden="true">▸</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bio-skills">
+          <span class="skill-tag" data-i18n="s-pm">Product Management</span>
+          <span class="skill-tag" data-i18n="s-pd">Product Design</span>
+          <span class="skill-tag" data-i18n="s-ft">Fintech</span>
+          <span class="skill-tag" data-i18n="skill-crypto">Cripto e Stablecoins</span>
+          <span class="skill-tag" data-i18n="s-ds">Design System</span>
+          <span class="skill-tag" data-i18n="s-ux">UX Research</span>
+          <span class="skill-tag" data-i18n="s-bx">BACEN / PIX</span>
+        </div>
+      </div>
+      <div class="bio-avatar-wrap">
+        <div class="bio-avatar" id="herllon-head-3d">
+          <img src="https://herllon.com/assets/images/avatar_min.png" alt="Herllon Alves" width="410" height="410">
+        </div>
+        <span class="bio-avatar-hint" data-i18n="avatar-hint">toque ou mova o cursor</span>
+      </div>
+    </div>
+
+    <a href="#work" class="scroll-cue">
+      <div class="scroll-cue-line"></div>
+      <svg class="scroll-cue-arrow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </a>
+  </div>
+</div>
+</div>
+
+</div><!-- /.hero-wrap -->
+
+<!-- CASES -->
+<section class="cases-section" id="work">
+
+  <div class="cases-tabs-bar">
+    <div class="cases-tabs" role="tablist">
+      <button class="cases-tab is-active" role="tab" aria-selected="true"  data-panel="panel-work" data-i18n="tab-empresas">Contratado</button>
+      <button class="cases-tab"           role="tab" aria-selected="false" data-panel="panel-solo"  data-i18n="tab-solo">Autoral</button>
+    </div>
   </div>
 
-  <!-- Conteúdo espelhado da página inicial de produção (herllon.com), capturado em 26/11/2026. -->
-  <section class="hero">
-    <h1>Oi, eu sou Herllon Alves.</h1>
-    <p class="linha">Product Designer que lidera com visão de produto · 10 anos em fintechs · Transfero</p>
-    <p><strong>Não só desenho fluxos: defino o problema, estabeleço critérios de sucesso e meço o impacto.</strong></p>
-    <p>Trabalho junto com PM e stakeholders desde a definição do problema, não só no "como" mas no "vale a pena?". Facilito workshops, contribuo em design systems e alinho com C-level quando o produto toca em regulação ou estratégia de negócio.</p>
-    <p>Hoje na Transfero, emissora do BRZ, projeto como o mundo cripto se torna compreensível para o mundo tradicional: traduzindo stablecoins e blockchain em experiências que qualquer pessoa ou instituição consegue operar sem fricção.</p>
-    <ul class="tags"><li>Product Management</li><li>Product Design</li><li>Fintech</li><li>Cripto e Stablecoins</li><li>Design System</li><li>UX Research</li><li>BACEN / PIX</li></ul>
-  </section>
+  <div class="cases-panel is-active" id="panel-work">
+  <div class="cases-grid">
+      <!-- 01: CARD ISSUING - VENDOR EVALUATION (hidden) -->
+      <a class="case-card case-card--purple" href="card-issuing.html" style="display:none">
+        <div class="case-body">
+          <div class="case-meta">
+            <span>2026</span>
+            <span class="case-meta-dot"></span>
+            <span data-i18n="ci-meta-type">Estratégico</span>
+          </div>
+          <div class="case-title">Card Issuing: Migração Sob Pressão</div>
+          <p class="case-desc" data-i18n="ci-desc">
+            Avaliação de fornecedores para substituição emergencial do provedor de cartões antes do shutdown contratual. REAP vs Gnosis Pay: uma decisão entre inovação Web3 e continuidade de serviço.
+          </p>
+          <div class="case-stats">
+            <div class="case-stat">
+              <div class="case-stat-number">2</div>
+              <div class="case-stat-label" data-i18n="ci-stat1">candidatos avaliados</div>
+            </div>
+            <div class="case-stat">
+              <div class="case-stat-number">30/05</div>
+              <div class="case-stat-label" data-i18n="ci-stat2">prazo de shutdown</div>
+            </div>
+          </div>
+          <div class="case-tags">
+            <span class="case-tag">Vendor Evaluation</span>
+            <span class="case-tag">Web3</span>
+            <span class="case-tag">Compliance</span>
+          </div>
+          <div class="case-footer">
+            <span class="case-cta">
+              <span data-i18n="cta">Ver case completo</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </span>
+          </div>
+        </div>
+        <div class="case-thumb" style="--glow: rgba(125, 98, 251, 0.4);">
+          <div class="case-montage" data-project="issuing">
+            <div class="montage-screen screen--horizontal" data-pos="0" style="background: #ddd8cf; width: 280px; height: 160px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.08);"></div>
+            <div class="montage-screen screen--vertical" data-pos="1" style="background: #c8c2b8; width: 120px; height: 220px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.08);"></div>
+          </div>
+        </div>
+      </a>
 
-  <section class="manifesto" aria-label="Como penso produto">
-    <p class="rotulo">Como penso produto</p>
-    <p class="grande">Produto bom pega um problema difícil e torna ele simples. É essa diferença que me interessa.</p>
-    <p>Quanto mais fundo eu entendo um problema, mais consigo sair do óbvio. Não fico só resolvendo o que foi pedido: começo a enxergar o que estava em volta e ninguém tinha nomeado ainda. É aí que aparece o trabalho mais interessante.</p>
-    <p>Hoje, na Transfero, esse problema é quebrar as fronteiras do dinheiro. Cripto, stablecoins, câmbio: são camadas de complexidade que o produto tem que absorver para que qualquer pessoa, em qualquer lugar, consiga movimentar valor sem precisar entender o que acontece por baixo.</p>
-  </section>
+      <!-- 02: SMART CHECKOUT -->
+      <a class="case-card case-card--indigo" href="smart-checkout.html">
+        <div class="card-info">
+          <p class="card-meta">Bemobi · 2022</p>
+          <h3 class="card-title" data-i18n="sc-title">Checkout Unificado</h3>
+          <p class="card-subtitle" data-i18n="sc-card-sub">Do app ao POS: checkout único para um ecossistema B2B2C</p>
+        </div>
+        <div class="card-stats">
+          <div><div class="card-stat-num">R$650k</div><div class="card-stat-lbl" data-i18n="sc-stat-a">TPV inicial</div></div>
+          <div><div class="card-stat-num">R$55M</div><div class="card-stat-lbl" data-i18n="sc-stat-b">TPV em 5 meses</div></div>
+          <div><div class="card-stat-num">412k</div><div class="card-stat-lbl" data-i18n="sc-stat-c">transações no semestre</div></div>
+        </div>
+        <div class="card-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+        <div class="card-visual">
+          <div class="case-montage" data-project="checkout">
+            <div class="montage-screen screen--horizontal" data-pos="2"><img src="https://herllon.com/assets/images/Utilities/web1.png" alt="Smart Checkout Web" width="520" height="340"></div>
+            <div class="montage-screen screen--vertical" data-pos="1"><img src="https://herllon.com/assets/images/Utilities/pos1.png" alt="Smart POS" width="260" height="520"></div>
+            <div class="montage-screen screen--vertical" data-pos="0"><img src="https://herllon.com/assets/images/Utilities/app1.png" alt="Mobile App" width="260" height="520"></div>
+          </div>
+        </div>
+      </a>
 
-  <h2 class="secao">Trabalho</h2>
+      <!-- 03: PIX COMPLIANCE -->
+      <a class="case-card case-card--teal" href="pix-compliance.html">
+        <div class="card-info">
+          <p class="card-meta">Transfero · 2025</p>
+          <h3 class="card-title" data-i18n="pix-card-title">Design dentro da Regulação</h3>
+          <p class="card-subtitle" data-i18n="pix-card-sub">Transformando a normativa do Pix BACEN em produto, não só em compliance</p>
+        </div>
+        <div class="card-stats">
+          <div><div class="card-stat-num">22</div><div class="card-stat-lbl" data-i18n="pix-stat-a">capítulos da normativa</div></div>
+          <div><div class="card-stat-num">13</div><div class="card-stat-lbl" data-i18n="pix-stat-b">jornadas entregues</div></div>
+          <div><div class="card-stat-num">1ª</div><div class="card-stat-lbl" data-i18n="pix-stat-c">experiência Pix no app</div></div>
+        </div>
+        <div class="card-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+        <div class="card-visual">
+          <div class="case-montage" data-project="pix">
+            <div class="montage-screen screen--vertical" data-pos="0"><img src="https://herllon.com/assets/images/Fintech/pix-hub.png" alt="Área Pix" width="260" height="520"></div>
+            <div class="montage-screen screen--vertical" data-pos="1"><img src="https://herllon.com/assets/images/Fintech/pix-envio-revisao.png" alt="Pix Revisão" width="260" height="520"></div>
+            <div class="montage-screen screen--vertical" data-pos="2"><img src="https://herllon.com/assets/images/Fintech/pix-onboarding.jpg" alt="Pix Onboarding" width="260" height="520"></div>
+          </div>
+        </div>
+      </a>
 
-  <article id="card-issuing">
-    <p class="rotulo">Estratégico · 2026</p>
-    <h3>Card Issuing: Migração Sob Pressão</h3>
-    <p class="sub">Avaliação de fornecedores para substituição emergencial do provedor de cartões antes do shutdown contratual. REAP vs Gnosis Pay: uma decisão entre inovação Web3 e continuidade de serviço.</p>
-    <div class="stats">
-      <p class="stat"><span class="num">2</span> <span>candidatos avaliados</span></p>
-      <p class="stat"><span class="num">30/05</span> <span>prazo de shutdown</span></p>
-    </div>
-    <ul class="tags"><li>Vendor Evaluation</li><li>Web3</li><li>Compliance</li></ul>
-    <p><a class="btn cta" href="https://herllon.com/card-issuing">Ver case completo</a></p>
-    <p class="quem">Na rua: Rina, no caixa eletrônico.</p>
-  </article>
+      <!-- BRADESCO SEGUROS -->
+      <a class="case-card case-card--red" href="bradesco-sinistro.html">
+        <div class="card-info">
+          <p class="card-meta">Bradesco Seguros · 2019</p>
+          <h3 class="card-title" data-i18n="bs-title">Seguro de Automóvel sem Burocracia</h3>
+          <p class="card-subtitle" data-i18n="bs-card-sub">Redesenhando a jornada de acionamento para 15k segurados ativos</p>
+        </div>
+        <div class="card-stats">
+          <div><div class="card-stat-num">75k</div><div class="card-stat-lbl" data-i18n="bs-stat-a">pageviews / dia</div></div>
+          <div><div class="card-stat-num">15k</div><div class="card-stat-lbl" data-i18n="bs-stat-b">segurados ativos</div></div>
+          <div><div class="card-stat-num">+30</div><div class="card-stat-lbl" data-i18n="bs-stat-c">pontos no NPS</div></div>
+        </div>
+        <div class="card-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+        <div class="card-visual">
+          <div class="case-montage" data-project="bradesco">
+            <div class="montage-screen screen--horizontal" data-pos="0"><img src="https://herllon.com/assets/images/bradesco_pdf/bradesco-page-20.png" alt="Bradesco Dashboard" width="520" height="340"></div>
+            <div class="montage-screen screen--horizontal" data-pos="1"><img src="https://herllon.com/assets/images/bradesco_pdf/bradesco-page-37.png" alt="Bradesco Flow" width="520" height="340"></div>
+            <div class="montage-screen screen--horizontal" data-pos="2"><img src="https://herllon.com/assets/images/bradesco_pdf/bradesco-page-30.png" alt="Bradesco Repair Map" width="520" height="340"></div>
+          </div>
+        </div>
+      </a>
 
-  <article id="smart-checkout">
-    <p class="rotulo">Bemobi · 2022</p>
-    <h3>Checkout Unificado</h3>
-    <p class="sub">Do app ao POS: checkout único para um ecossistema B2B2C</p>
-    <div class="stats">
-      <p class="stat"><span class="num">R$650k</span> <span>TPV inicial</span></p>
-      <p class="stat"><span class="num">R$55M</span> <span>TPV em 5 meses</span></p>
-      <p class="stat"><span class="num">412k</span> <span>transações no semestre</span></p>
-    </div>
-    <div class="imagens">
-      <img src="https://herllon.com/assets/images/Utilities/web1.png" alt="Smart Checkout Web" loading="lazy">
-      <img src="https://herllon.com/assets/images/Utilities/pos1.png" alt="Smart POS" loading="lazy">
-      <img src="https://herllon.com/assets/images/Utilities/app1.png" alt="Mobile App" loading="lazy">
-    </div>
-    <p><a class="btn cta" href="https://herllon.com/smart-checkout">Ver case completo</a></p>
-    <p class="quem">Na rua: Seu Jorge, agente da companhia de energia.</p>
-  </article>
+      <!-- ZONA SUL CRYPTO -->
+      <a class="case-card case-card--cyan" href="crypto-checkout-zonasul.html">
+        <div class="card-info">
+          <p class="card-meta">Transfero · 2024</p>
+          <h3 class="card-title" data-i18n="zs-title">Checkout Cripto no Varejo</h3>
+          <p class="card-subtitle" data-i18n="zs-card-sub">Crypto no caixa e no e-commerce VTEX</p>
+        </div>
+        <div class="card-stats">
+          <div><div class="card-stat-num">&lt;30s</div><div class="card-stat-lbl" data-i18n="zs-stat-a">meta de tempo no PDV</div></div>
+          <div><div class="card-stat-num">5+</div><div class="card-stat-lbl" data-i18n="zs-stat-b">stablecoins aceitas</div></div>
+          <div><div class="card-stat-num">3</div><div class="card-stat-lbl" data-i18n="zs-stat-c">canais integrados</div></div>
+        </div>
+        <div class="card-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+        <div class="card-visual">
+          <div class="case-montage" data-project="zonasul">
+            <div class="montage-screen screen--vertical" data-pos="0"><img src="https://herllon.com/assets/images/Crypto%20Checkout/Cobrar.png" alt="POS - Valor em BRL" width="260" height="520"></div>
+            <div class="montage-screen screen--vertical" data-pos="1"><img src="https://herllon.com/assets/images/Crypto%20Checkout/Cobran%C3%A7a%20-%20Escolhendo%20moeda.png" alt="POS - Seleção de moeda" width="260" height="520"></div>
+            <div class="montage-screen screen--vertical" data-pos="2"><img src="https://herllon.com/assets/images/Crypto%20Checkout/Cobran%C3%A7a%20-%20Zerando%20Valor-2.png" alt="POS - QR Code" width="260" height="520"></div>
+          </div>
+        </div>
+      </a>
 
-  <article id="pix-compliance">
-    <p class="rotulo">Transfero · 2025</p>
-    <h3>Design dentro da Regulação</h3>
-    <p class="sub">Transformando a normativa do Pix BACEN em produto, não só em compliance</p>
-    <div class="stats">
-      <p class="stat"><span class="num">22</span> <span>capítulos da normativa</span></p>
-      <p class="stat"><span class="num">13</span> <span>jornadas entregues</span></p>
-      <p class="stat"><span class="num">1ª</span> <span>experiência Pix no app</span></p>
-    </div>
-    <div class="imagens">
-      <img src="https://herllon.com/assets/images/Fintech/pix-hub.png" alt="Área Pix" loading="lazy">
-      <img src="https://herllon.com/assets/images/Fintech/pix-envio-revisao.png" alt="Pix Revisão" loading="lazy">
-      <img src="https://herllon.com/assets/images/Fintech/pix-onboarding.jpg" alt="Pix Onboarding" loading="lazy">
-    </div>
-    <p><a class="btn cta" href="https://herllon.com/pix-compliance">Ver case completo</a></p>
-    <p class="quem">Na rua: Mika, atendente do konbini.</p>
-  </article>
-
-  <article id="bradesco-sinistro">
-    <p class="rotulo">Bradesco Seguros · 2019</p>
-    <h3>Seguro de Automóvel sem Burocracia</h3>
-    <p class="sub">Redesenhando a jornada de acionamento para 15k segurados ativos</p>
-    <div class="stats">
-      <p class="stat"><span class="num">75k</span> <span>pageviews / dia</span></p>
-      <p class="stat"><span class="num">15k</span> <span>segurados ativos</span></p>
-      <p class="stat"><span class="num">+30</span> <span>pontos no NPS</span></p>
-    </div>
-    <div class="imagens">
-      <img src="https://herllon.com/assets/images/bradesco_pdf/bradesco-page-20.png" alt="Bradesco Dashboard" loading="lazy">
-      <img src="https://herllon.com/assets/images/bradesco_pdf/bradesco-page-37.png" alt="Bradesco Flow" loading="lazy">
-      <img src="https://herllon.com/assets/images/bradesco_pdf/bradesco-page-30.png" alt="Bradesco Repair Map" loading="lazy">
-    </div>
-    <p><a class="btn cta" href="https://herllon.com/bradesco-sinistro">Ver case completo</a></p>
-    <p class="quem">Na rua: Sr. Takeda, com o carro batido.</p>
-  </article>
-
-  <article id="crypto-checkout-zonasul">
-    <p class="rotulo">Transfero · 2024</p>
-    <h3>Checkout Cripto no Varejo</h3>
-    <p class="sub">Crypto no caixa e no e-commerce VTEX</p>
-    <div class="stats">
-      <p class="stat"><span class="num">&lt;30s</span> <span>meta de tempo no PDV</span></p>
-      <p class="stat"><span class="num">5+</span> <span>stablecoins aceitas</span></p>
-      <p class="stat"><span class="num">3</span> <span>canais integrados</span></p>
-    </div>
-    <div class="imagens">
-      <img src="https://herllon.com/assets/images/Crypto%20Checkout/Cobrar.png" alt="POS: valor em BRL" loading="lazy">
-      <img src="https://herllon.com/assets/images/Crypto%20Checkout/Cobran%C3%A7a%20-%20Escolhendo%20moeda.png" alt="POS: seleção de moeda" loading="lazy">
-      <img src="https://herllon.com/assets/images/Crypto%20Checkout/Cobran%C3%A7a%20-%20Zerando%20Valor-2.png" alt="POS: QR Code" loading="lazy">
-    </div>
-    <p><a class="btn cta" href="https://herllon.com/crypto-checkout-zonasul">Ver case completo</a></p>
-    <p class="quem">Na rua: Dona Célia, caixa do mercado.</p>
-  </article>
-
-  <article id="wartable">
-    <p class="rotulo">Autoral · 2026</p>
-    <h3>WarTable</h3>
-    <p class="sub">MVP em 5 dias. Early adopter real antes do lançamento</p>
-    <div class="stats">
-      <p class="stat"><span class="num">5</span> <span>dias de craft</span></p>
-      <p class="stat"><span class="num">1</span> <span>early adopter real</span></p>
-      <p class="stat"><span class="num">3</span> <span>sistemas de jogo</span></p>
-    </div>
-    <div class="imagens">
-      <img src="https://herllon.com/assets/images/thumb-wartable.png" alt="WarTable 1" loading="lazy">
-      <img src="https://herllon.com/assets/images/mvp-dashboard.png" alt="WarTable 2" loading="lazy">
-      <img src="https://herllon.com/assets/images/mvp-map.png" alt="WarTable 3" loading="lazy">
-    </div>
-    <p><a class="btn cta" href="https://herllon.com/wartable">Ver case completo</a></p>
-    <p class="quem">Na rua: Taro, jogador de wargame.</p>
-  </article>
-
-  <h2 class="secao" id="depoimentos">Quem já trabalhou comigo.</h2>
-  <div class="depo">
-    <blockquote><p>"Ele não só cria soluções bonitas, mas vai fundo para entender o porquê e fica com o problema até resolvê-lo de verdade. É o tipo de parceiro que todo líder quer ao seu lado."</p>
-      <footer><strong>Rafael Rodrigues</strong>, Product Design, UX &amp; IA Lead. Gerente direto</footer></blockquote>
-    <blockquote><p>"Esse olhar clínico dele para problemas complexos é sempre muito útil quando o assunto é denso, e mesmo nessas situações ele é capaz de simplificar a conversa."</p>
-      <footer><strong>Lucas Araujo</strong>, UI/UX Designer, Radix. Colega de equipe</footer></blockquote>
-    <blockquote><p>"Sinto falta dos nossos dias trabalhando juntos, não só pelo lado profissional confiável e competente, mas também pela presença e jeito de ser extrovertido e leve que torna tudo mais agradável."</p>
-      <footer><strong>Thor Amorim</strong>, Senior Web Engineer. Colega de equipe</footer></blockquote>
-    <blockquote><p>"Tenho certeza que meu desenvolvimento profissional demoraria muito mais sem a assistência do Herllon. Aprendi mais com ele do que com todos os cursos que finalizei."</p>
-      <footer><strong>Názara Dana</strong>, UX/UI Designer. Mentorada</footer></blockquote>
-    <blockquote><p>"Além de suas habilidades técnicas, é um colaborador comprometido, proativo e que responde muito bem a feedbacks e conversas com a equipe em geral."</p>
-      <footer><strong>Daniela Ferreira</strong>, Gerente de Produto / PMO. Colega de equipe</footer></blockquote>
   </div>
+  </div><!-- /.cases-panel#panel-work -->
 
-  <section class="contato" aria-label="Contato">
-    <h2 class="secao">Vamos fazer algo incrível juntos?</h2>
-    <p>Comece dizendo oi.</p>
-    <p><a class="btn cta" href="mailto:herllon.alves@gmail.com">herllon.alves@gmail.com</a>
-       <a class="btn" href="https://www.linkedin.com/in/herllon-alves/">LinkedIn</a></p>
-  </section>
-</main>
-</body>
-</html>
+  <div class="cases-panel" id="panel-solo">
+  <div class="cases-grid">
+    <a class="case-card case-card--orange" href="wartable.html">
+      <div class="card-info">
+        <p class="card-meta">Autoral · 2026</p>
+        <h3 class="card-title" data-i18n="wt-title">WarTable</h3>
+        <p class="card-subtitle" data-i18n="wt-card-sub">MVP em 5 dias. Early adopter real antes do lancamento</p>
+      </div>
+      <div class="card-stats">
+        <div><div class="card-stat-num">5</div><div class="card-stat-lbl" data-i18n="wt-stat1">dias de craft</div></div>
+        <div><div class="card-stat-num">1</div><div class="card-stat-lbl" data-i18n="wt-stat2">early adopter real</div></div>
+        <div><div class="card-stat-num">3</div><div class="card-stat-lbl" data-i18n="wt-stat3">sistemas de jogo</div></div>
+      </div>
+      <div class="card-arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
+      <div class="card-visual">
+        <div class="case-montage" data-project="wartable">
+          <div class="montage-screen screen--horizontal" data-pos="1"><img src="https://herllon.com/assets/images/thumb-wartable.png" alt="WarTable 1" width="520" height="340"></div>
+          <div class="montage-screen screen--horizontal" data-pos="2"><img src="https://herllon.com/assets/images/mvp-dashboard.png" alt="WarTable 2" width="520" height="340"></div>
+          <div class="montage-screen screen--horizontal" data-pos="0"><img src="https://herllon.com/assets/images/mvp-map.png" alt="WarTable 3" width="520" height="340"></div>
+        </div>
+      </div>
+    </a>
+  </div>
+  </div><!-- /.cases-panel#panel-solo -->
+
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="wrap">
+    <div class="testimonials-header">
+      <h2 class="testimonials-title">Quem já trabalhou comigo.</h2>
+    </div>
+  </div>
+  <div class="testimonials-stage">
+    <div class="testimonials-track" id="testimonialsTrack">
+
+      <div class="testimonial-item is-active">
+        <div class="testimonial-avatar" style="background:#1e4d7b;">RR</div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"Ele não só cria soluções bonitas, mas vai fundo para entender o porquê e fica com o problema até resolvê-lo de verdade. É o tipo de parceiro que todo líder quer ao seu lado."</p>
+          <div class="testimonial-divider"></div>
+          <div class="testimonial-name">Rafael Rodrigues</div>
+          <div class="testimonial-role">Product Design, UX &amp; IA Lead</div>
+          <div class="testimonial-relation">Gerente direto</div>
+        </div>
+      </div>
+
+      <div class="testimonial-item">
+        <div class="testimonial-avatar" style="background:#1a5c3a;">LA</div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"Esse olhar clínico dele para problemas complexos é sempre muito útil quando o assunto é denso, e mesmo nessas situações ele é capaz de simplificar a conversa."</p>
+          <div class="testimonial-divider"></div>
+          <div class="testimonial-name">Lucas Araujo</div>
+          <div class="testimonial-role">UI/UX Designer, Radix</div>
+          <div class="testimonial-relation">Colega de equipe</div>
+        </div>
+      </div>
+
+      <div class="testimonial-item">
+        <div class="testimonial-avatar" style="background:#7a3a1a;">TA</div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"Sinto falta dos nossos dias trabalhando juntos, não só pelo lado profissional confiável e competente, mas também pela presença e jeito de ser extrovertido e leve que torna tudo mais agradável."</p>
+          <div class="testimonial-divider"></div>
+          <div class="testimonial-name">Thor Amorim</div>
+          <div class="testimonial-role">Senior Web Engineer</div>
+          <div class="testimonial-relation">Colega de equipe</div>
+        </div>
+      </div>
+
+      <div class="testimonial-item">
+        <div class="testimonial-avatar" style="background:#5c2d8f;">ND</div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"Tenho certeza que meu desenvolvimento profissional demoraria muito mais sem a assistência do Herllon. Aprendi mais com ele do que com todos os cursos que finalizei."</p>
+          <div class="testimonial-divider"></div>
+          <div class="testimonial-name">Názara Dana</div>
+          <div class="testimonial-role">UX/UI Designer</div>
+          <div class="testimonial-relation">Mentorada</div>
+        </div>
+      </div>
+
+      <div class="testimonial-item">
+        <div class="testimonial-avatar" style="background:#9b3060;">DF</div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">"Além de suas habilidades técnicas, é um colaborador comprometido, proativo e que responde muito bem a feedbacks e conversas com a equipe em geral."</p>
+          <div class="testimonial-divider"></div>
+          <div class="testimonial-name">Daniela Ferreira</div>
+          <div class="testimonial-role">Gerente de Produto / PMO</div>
+          <div class="testimonial-relation">Colega de equipe</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="testimonials-nav">
+    <button class="testimonials-btn" id="testimPrev" aria-label="Anterior">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <button class="testimonials-btn is-next" id="testimNext" aria-label="Próximo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+    </button>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="wrap">
+    <h2 class="cta-headline">
+      <span data-i18n="cta-headline-line1">Vamos fazer algo</span>
+      <span class="cta-headline-accent" data-i18n="cta-headline-accent">incrível juntos?</span>
+    </h2>
+    <a class="cta-say-hi" href="https://www.linkedin.com/in/herllon-alves/" target="_blank" rel="noopener">
+      <span data-i18n="cta-say-hi">Comece dizendo oi.</span>
+      <span class="cta-arrow">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </span>
+    </a>
+    <div class="cta-side-links">
+      <button class="cta-link" id="cta-email-btn">herllon.alves@gmail.com</button>
+    </div>
+  </div>
+</section>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast-dot"></span>
+  <span data-i18n="toast-text">Email copiado</span>
+</div>
+
+<script src="assets/js/lang.js"></script>
+<script>
+  window.translations = {
+    pt: {
+      'site-title':   'Herllon Alves Portfolio',
+      'bio-label':    'Portfolio',
+      'bio-role':     'Product Builder que lidera com visão de design &middot; 10+ anos em produtos',
+      'bio-text':     'Não só desenho fluxos: defino o problema, estabeleço critérios de sucesso e meço o impacto.<br><br>Trabalho junto com PM e stakeholders desde a definição do problema, não só no "como" mas no "vale a pena?". Facilito workshops, contribuo em design systems e alinho com C-level quando o produto toca em regulação ou estratégia de negócio.<br><br>Produto bom pega um problema difícil e torna ele simples — é essa diferença que me interessa. Quanto mais fundo eu entendo um problema, mais consigo sair do óbvio: começo a enxergar o que estava em volta e ninguém tinha nomeado ainda. É aí que aparece o trabalho mais interessante.',
+      's-pm':         'Product Management',
+      's-pd':         'Product Design',
+      's-ft':         'Fintech',
+      'skill-crypto': 'Cripto e Stablecoins',
+      's-ds':         'Design System',
+      's-ux':         'UX Research',
+      's-bx':         'BACEN / PIX',
+      's-fe':         'Frontend',
+      'manifesto-label': 'Como penso produto',
+      'manifesto-p1':    '<strong>Produto bom pega um problema difícil e torna ele simples.</strong> É essa diferença que me interessa.',
+      'manifesto-p2':    'Quanto mais fundo eu entendo um problema, mais consigo sair do óbvio. Não fico só resolvendo o que foi pedido: começo a enxergar o que estava em volta e ninguém tinha nomeado ainda. É aí que aparece o trabalho mais interessante.',
+      'manifesto-p3':    'Hoje, na Transfero, esse problema é quebrar as fronteiras do dinheiro. Cripto, stablecoins, câmbio: são camadas de complexidade que o produto tem que absorver para que qualquer pessoa, em qualquer lugar, consiga movimentar valor sem precisar entender o que acontece por baixo.',
+      'tab-empresas': 'Contratado',
+      'tab-solo':     'Autoral',
+      'cases-label':  'Meu trabalho',
+      'wt-meta-type': 'Autonomia',
+      'wt-desc':      'Plataforma de operações para clubes de wargame no Brasil. Do problema ao MVP em produção com modelo de negócio B2B SaaS e early adopter real antes do lançamento público.',
+      'wt-stat1':     'dias de craft',
+      'wt-stat2':     'early adopter real',
+      'wt-stat3':     'sistemas de jogo',
+      'tag-wt-solo':  'Solo Project',
+      'cta':          'Ver case completo',
+      'wt-year':      'Abr 2026',
+      'bs-meta-type': 'Institucional',
+      'bs-desc':      'Transformação digital do fluxo de aviso de sinistro para a maior seguradora da AL. Redução de 7 para 4 etapas no fluxo crítico, impactando 75.000 pageviews diários.',
+      'bs-stat1':     'pageviews diários',
+      'bs-stat2':     'pontos no NPS',
+      'bs-stat3':     'segurados ativos',
+      'bs-year':      'Dez 2019',
+      'sc-meta-type': 'Escala',
+      'sc-desc':      'Solução omnicanal de pagamentos para concessionárias de energia em 17 estados. De R$650k a R$55M de TPV em 5 meses. Smart POS em campo, Web Checkout e PIX para 412 mil transações no semestre.',
+      'sc-stat1':     'TPV mensal de pico',
+      'sc-stat2':     'transações no semestre',
+      'sc-stat3':     'crescimento em 5 meses',
+      'sc-stat4':     'transações via PIX',
+      'zs-meta-type': 'Ecossistema',
+      'zs-desc':      'Adoção de criptomoedas no varejo tradicional. Alinhamento de checkout nos caixas (POS) e integração como PSP no e-commerce VTEX para a rede mais tradicional do Rio.',
+      'zs-stat1':     'canais integrados (POS + e-commerce)',
+      'zs-stat2':     'tempo alvo no caixa',
+      'zs-stat3':     'stablecoins no fluxo',
+      'zs-year':      'Dez 2024',
+      'tag-sc-omni':  'Omnicanal',
+      'tag-sc-rec':   'Pix &amp; Recorrência',
+      'pix-meta-type': 'Regulatório',
+      'pix-desc':      'A licença SPSAV exigia conformidade Pix. Analisei 22 capítulos da normativa BACEN, defini 13 jornadas para a fase 1 e desenhei a primeira experiência Pix da Transfero do zero.',
+      'pix-stat1':     'jornadas desenhadas do zero',
+      'pix-stat2':     'experiência Pix no app',
+      'pix-stat3':     'aprovado pelo BACEN',
+      'pix-title':     'Pix: Compliance como Requisito de Produto',
+      'sc-title':      'Checkout Unificado',
+      'bs-title':      'Seguro de Automóvel sem Burocracia',
+      'zs-title':      'Checkout Cripto no Varejo',
+      'wt-title':      'WarTable',
+      'ci-meta-type':  'Estratégico',
+      'ci-desc':       'Liderando a análise de vendors e a arquitetura de produto para uma solução de emissão de cartões em escala. Decisões estratégicas de infraestrutura que viabilizaram novos modelos de negócio fintech.',
+      'ci-stat1':      'escopo de atuação',
+      'ci-stat2':      'nível de decisão',
+      'ct-meta-type':  'Autonomia',
+      'ct-desc':       'Automatização de processos manuais críticos para operações B2B. Redução de 60% no tempo de processamento e eliminação de erros humanos em fluxos de alta complexidade.',
+      'ct-stat1':      'tempo de processo',
+      'ct-stat2':      'erros críticos',
+      'footer-note':  'Disponível para conversar sobre produto, design e as interseções entre os dois.',
+      'toast-text':   'Email copiado',
+      'sp-label':     'Side Projects',
+      'sp-sub':       'Projeto proprio, empreendedorismo e aprendizado fora do contexto corporativo.',
+      'bio-hello':           'Oi, eu sou',
+      'avatar-hint':         'toque ou mova o cursor',
+      'pix-card-title':      'Design dentro da Regulação',
+      'sc-card-sub':         'Do app ao POS: checkout único para um ecossistema B2B2C',
+      'pix-card-sub':        'Transformando a normativa do Pix BACEN em produto, não só em compliance',
+      'bs-card-sub':         'Redesenhando a jornada de acionamento para 15k segurados ativos',
+      'zs-card-sub':         'Crypto no caixa e no e-commerce VTEX',
+      'wt-card-sub':         'MVP em 5 dias. Early adopter real antes do lancamento',
+      'nav-street':          '&larr; Rua',
+      'nav-work':            'Trabalho',
+      'nav-side':            'Side Projects',
+      'nav-testimonials':    'Depoimentos',
+      'nav-contact':         'Contato',
+      'nav-cta':             'Diga oi',
+      'cases-title':         'Casos selecionados.',
+      'sp-title':            'Empreendedorismo proprio.',
+      'cta-headline-line1':  'Vamos fazer algo',
+      'cta-headline-accent': 'incrível juntos?',
+      'cta-say-hi':          'Comece dizendo oi.',
+    },
+    en: {
+      'site-title':   'Herllon Alves Portfolio',
+      'bio-label':    'Portfolio',
+      'bio-role':     'Product Builder leading with design vision &middot; 10+ years in products',
+      'bio-text':     'I don\'t just design flows: I define the problem, set success criteria, and measure impact.<br><br>I work with PMs and stakeholders from problem definition onward, not just on "how" but on "is it worth it?". I facilitate workshops, contribute to design systems, and align with C-level when the product touches regulation or business strategy.<br><br>A good product takes a hard problem and makes it simple — that\'s the difference that matters to me. The deeper I understand a problem, the further I can go beyond the obvious: I start seeing what was around it that nobody had named yet. That\'s where the most interesting work happens.',
+      's-pm':         'Product Management',
+      's-pd':         'Product Design',
+      's-ft':         'Fintech',
+      'skill-crypto': 'Crypto &amp; Stablecoins',
+      's-ds':         'Design System',
+      's-ux':         'UX Research',
+      's-bx':         'BACEN / PIX',
+      's-fe':         'Frontend',
+      'manifesto-label': 'How I think about product',
+      'manifesto-p1':    '<strong>A good product takes a hard problem and makes it simple.</strong> That\'s the difference that matters to me.',
+      'manifesto-p2':    'The deeper I understand a problem, the further I can go beyond the obvious. I don\'t just solve what was asked: I start seeing what was around it that nobody had named yet. That\'s where the most interesting work happens.',
+      'manifesto-p3':    'Today, at Transfero, that problem is breaking down the borders of money. Crypto, stablecoins, FX: layers of complexity the product has to absorb so that anyone, anywhere, can move value without needing to understand what happens underneath.',
+      'tab-empresas': 'Contracted',
+      'tab-solo':     'Original',
+      'cases-label':  'My work',
+      'wt-meta-type': 'Autonomy',
+      'wt-desc':      'Operations platform for wargame clubs in Brazil. From problem to production MVP with a B2B SaaS business model and a real early adopter before public launch.',
+      'wt-stat1':     'days of craft',
+      'wt-stat2':     'real early adopter',
+      'wt-stat3':     'game systems',
+      'tag-wt-solo':  'Solo Project',
+      'cta':          'View full case',
+      'wt-year':      'Apr 2026',
+      'bs-meta-type': 'Institutional',
+      'bs-desc':      'Digital transformation of the claim reporting flow for the largest insurer in LA. Reduction from 7 to 4 steps in the critical flow, impacting 75,000 daily pageviews.',
+      'bs-stat1':     'daily pageviews',
+      'bs-stat2':     'NPS points',
+      'bs-stat3':     'active policyholders',
+      'bs-year':      'Dec 2019',
+      'sc-meta-type': 'Scale',
+      'sc-desc':      'Omnichannel payment solution for energy concessionaires across 17 states. From R$650k to R$55M TPV in 5 months. Smart POS in the field, Web Checkout and PIX for 412k transactions in the semester.',
+      'sc-stat1':     'peak monthly TPV',
+      'sc-stat2':     'transactions in semester',
+      'sc-stat3':     'growth in 5 months',
+      'sc-stat4':     'transactions via PIX',
+      'zs-meta-type': 'Ecosystem',
+      'zs-desc':      'Cryptocurrency adoption in traditional retail. Checkout alignment at the POS and PSP integration on VTEX e-commerce for Rio\'s most traditional chain.',
+      'zs-stat1':     'integrated channels (POS + e-commerce)',
+      'zs-stat2':     'target time at checkout',
+      'zs-stat3':     'stablecoins in the flow',
+      'zs-year':      'Dec 2024',
+      'tag-sc-omni':  'Omnichannel',
+      'tag-sc-rec':   'Pix &amp; Recurrence',
+      'pix-meta-type': 'Regulatory',
+      'pix-desc':      'The SPSAV license required Pix compliance. I analyzed 22 chapters of BACEN regulation, defined 13 journeys for phase 1, and designed the first Pix experience in the Transfero app from scratch.',
+      'pix-stat1':     'journeys designed from scratch',
+      'pix-stat2':     '1st Pix experience in the app',
+      'pix-stat3':     'approved by BACEN',
+      'pix-title':     'Pix: Compliance as Product Requirement',
+      'sc-title':      'Checkout Unificado',
+      'bs-title':      'Seguro de Automóvel sem Burocracia',
+      'zs-title':      'Checkout Cripto no Varejo',
+      'wt-title':      'WarTable',
+      'ci-meta-type':  'Strategic',
+      'ci-desc':       'Leading vendor analysis and product architecture for a global card issuance solution. Strategic infrastructure decisions that enabled new fintech business models.',
+      'ci-stat1':      'scope of action',
+      'ci-stat2':      'decision level',
+      'ct-meta-type':  'Autonomy',
+      'ct-desc':       'Automation of critical manual processes for B2B operations. 60% reduction in processing time and elimination of human error in high-complexity flows.',
+      'ct-stat1':      'process time',
+      'ct-stat2':      'critical errors',
+      'footer-note':  'Available to talk about product, design, and the intersections between the two.',
+      'toast-text':   'Email copied',
+      'sp-label':     'Side Projects',
+      'sp-sub':       'Personal project, entrepreneurship and learning outside the corporate context.',
+      'bio-hello':           'Hi, I\'m',
+      'avatar-hint':         'tap or move cursor',
+      'pix-card-title':      'Design dentro da Regulação',
+      'sc-card-sub':         'From app to POS: unified checkout for a B2B2C ecosystem',
+      'pix-card-sub':        'Turning the Pix BACEN regulation into product, not just compliance',
+      'bs-card-sub':         'Redesigning the claims journey for 15k active policyholders',
+      'bs-stat-a':           'pageviews / day', 'bs-stat-b': 'active policyholders', 'bs-stat-c': 'NPS points',
+      'zs-card-sub':         'Crypto at checkout and on VTEX e-commerce',
+      'wt-card-sub':         'MVP in 5 days. Real early adopter before launch',
+      'nav-street':          '&larr; Street',
+      'nav-work':            'Work',
+      'nav-side':            'Side Projects',
+      'nav-testimonials':    'Testimonials',
+      'nav-contact':         'Contact',
+      'nav-cta':             'Say hi',
+      'cases-title':         'Selected cases.',
+      'sp-title':            'Own entrepreneurship.',
+      'cta-headline-line1':  'Let\'s make something',
+      'cta-headline-accent': 'amazing together?',
+      'cta-say-hi':          'Start by saying hi.',
+    }
+  };
+
+  function copyEmail() {
+    navigator.clipboard.writeText('herllon.alves@gmail.com').then(() => {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    });
+  }
+  document.getElementById('cta-email-btn').addEventListener('click', copyEmail);
+
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'c' && !window.getSelection().toString()) {
+      copyEmail();
+    }
+  });
+
+  // Montage carousel
+  document.querySelectorAll('.case-montage').forEach(montage => {
+    const screens = montage.querySelectorAll('.montage-screen');
+    let idx = 0;
+    setInterval(() => {
+      screens.forEach((s, i) => s.setAttribute('data-pos', (i + idx) % screens.length));
+      idx = (idx + 1) % screens.length;
+    }, 3500);
+  });
+
+
+  // Lightbox
+  const lightbox = document.createElement('div');
+  lightbox.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:9999;display:none;align-items:center;justify-content:center;cursor:zoom-out;';
+  lightbox.innerHTML = '<img style="max-width:90%;max-height:90%;object-fit:contain;box-shadow:0 0 60px rgba(0,0,0,0.5);" src="">';
+  document.body.appendChild(lightbox);
+  document.querySelectorAll('img').forEach(img => {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', e => {
+      e.preventDefault();
+      lightbox.querySelector('img').src = img.src;
+      lightbox.style.display = 'flex';
+    });
+  });
+  lightbox.addEventListener('click', () => lightbox.style.display = 'none');
+
+  // Nav anchor smooth scroll
+  (function() {
+    function easeInOutQuart(t) {
+      return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        const startY = window.scrollY;
+        const delta = target.getBoundingClientRect().top;
+        if (Math.abs(delta) < 2) return;
+        const t0 = performance.now();
+        const DURATION = 900;
+        function step(now) {
+          const p = Math.min((now - t0) / DURATION, 1);
+          window.scrollTo(0, startY + delta * easeInOutQuart(p));
+          if (p < 1) requestAnimationFrame(step);
+          else window.scrollTo(0, startY + delta);
+        }
+        requestAnimationFrame(step);
+      });
+    });
+  })();
+
+  // Nav active state
+  (function() {
+    const logo = document.querySelector('.nav-logo');
+    const links = Array.from(document.querySelectorAll('.nav-link'));
+    const sections = [
+      { el: document.getElementById('work'),         link: links.find(l => l.hash === '#work') },
+      { el: document.getElementById('testimonials'), link: links.find(l => l.hash === '#testimonials') },
+      { el: document.getElementById('contact'),      link: links.find(l => l.hash === '#contact') },
+    ].filter(s => s.el && s.link);
+
+    function setActive() {
+      const sy = window.scrollY, vh = window.innerHeight;
+      let current = null;
+      for (const s of sections) {
+        if (s.el.getBoundingClientRect().top <= vh * 0.35) current = s;
+      }
+      logo.classList.toggle('active', current === null);
+      links.forEach(l => l.classList.remove('active'));
+      if (current) current.link.classList.add('active');
+    }
+
+    window.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+  })();
+
+  // Custom ease-in-out snap scroll
+  (function() {
+    function easeInOutQuart(t) {
+      return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+    }
+
+    const DURATION = 860;
+    let busy = false;
+
+    function animateTo(targetY) {
+      if (busy) return;
+      busy = true;
+      const startY = window.scrollY;
+      const delta = targetY - startY;
+      const t0 = performance.now();
+      function step(now) {
+        const p = Math.min((now - t0) / DURATION, 1);
+        window.scrollTo(0, startY + delta * easeInOutQuart(p));
+        if (p < 1) requestAnimationFrame(step);
+        else { window.scrollTo(0, targetY); busy = false; }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function snapPoints() {
+      return Array.from(document.querySelectorAll(
+        '.cases-panel .case-card, .testimonials-section'
+      )).filter(el => getComputedStyle(el).display !== 'none');
+    }
+
+    function inZone() {
+      const pts = snapPoints();
+      if (!pts.length) return false;
+      const sy = window.scrollY, vh = window.innerHeight;
+      const first = pts[0].getBoundingClientRect().top + sy;
+      const last  = pts[pts.length - 1].getBoundingClientRect().top + sy;
+      return sy >= first - 50 && sy <= last + vh * 0.6;
+    }
+
+    function edgeEscape(dir) {
+      const pts = snapPoints();
+      if (!pts.length) return false;
+      const sy = window.scrollY;
+      const firstTop = pts[0].getBoundingClientRect().top + sy;
+      const lastTop  = pts[pts.length - 1].getBoundingClientRect().top + sy;
+      if (dir < 0 && sy <= firstTop + 50) return true;
+      if (dir > 0 && sy >= lastTop  - 50) return true;
+      return false;
+    }
+
+    function target(dir) {
+      const pts = snapPoints();
+      const sy = window.scrollY, vh = window.innerHeight;
+      if (dir > 0) {
+        return pts.find(el => el.getBoundingClientRect().top + sy > sy + vh * 0.2) || null;
+      } else {
+        const above = pts.filter(el => el.getBoundingClientRect().top + sy < sy - vh * 0.2);
+        return above.length ? above[above.length - 1] : null;
+      }
+    }
+
+    let acc = 0, timer = null;
+    window.addEventListener('wheel', e => {
+      if (busy) { if (inZone()) e.preventDefault(); return; }
+      if (!inZone()) return;
+      if (edgeEscape(e.deltaY)) { acc = 0; return; }
+      e.preventDefault();
+      acc += e.deltaY;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (Math.abs(acc) < 60) { acc = 0; return; }
+        const el = target(acc);
+        if (el) animateTo(el.getBoundingClientRect().top + window.scrollY);
+        acc = 0;
+      }, 50);
+    }, { passive: false });
+
+    let ty = 0;
+    window.addEventListener('touchstart', e => {
+      if (window.innerWidth < 900) return;
+      ty = e.touches[0].clientY;
+    }, { passive: true });
+    window.addEventListener('touchend', e => {
+      if (window.innerWidth < 900) return;
+      if (!inZone() || busy) return;
+      const diff = ty - e.changedTouches[0].clientY;
+      if (Math.abs(diff) < 80) return;
+      if (edgeEscape(diff)) return;
+      const el = target(diff);
+      if (el) animateTo(el.getBoundingClientRect().top + window.scrollY);
+    }, { passive: true });
+  })();
+
+  // Hero blob animation
+  (function() {
+    const canvas = document.getElementById('bioCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let W, H;
+
+    const blobs = [
+      { cx: 0.75, cy: 0.22, r: 0.40, pts: 8, phase: 0,    speed: 0.00022, color: [255, 210, 0, 0.18] },
+      { cx: 0.12, cy: 0.60, r: 0.34, pts: 7, phase: 2.0,  speed: 0.00016, color: [255, 190, 0, 0.14] },
+      { cx: 0.50, cy: 0.90, r: 0.28, pts: 6, phase: 4.1,  speed: 0.00028, color: [255, 220, 0, 0.12] },
+    ];
+
+    function resize() {
+      const section = canvas.parentElement;
+      W = canvas.width = section.offsetWidth;
+      H = canvas.height = section.offsetHeight;
+    }
+
+    function blobPoints(b, t) {
+      const cx = b.cx * W, cy = b.cy * H;
+      const r  = b.r * Math.min(W, H);
+      const pts = [];
+      for (let i = 0; i < b.pts; i++) {
+        const a = (i / b.pts) * Math.PI * 2;
+        const noise =
+          0.28 * Math.sin(t * b.speed * 3.3 + i * 1.4 + b.phase) +
+          0.16 * Math.cos(t * b.speed * 1.9 + i * 2.8 + b.phase * 1.3);
+        const rad = r * (1 + noise);
+        pts.push({
+          x: cx + Math.cos(a + t * b.speed * 0.6) * rad,
+          y: cy + Math.sin(a + t * b.speed * 0.6) * rad,
+        });
+      }
+      return pts;
+    }
+
+    function drawBlob(pts, [r, g, b, a]) {
+      const n = pts.length;
+      ctx.beginPath();
+      for (let i = 0; i < n; i++) {
+        const p0 = pts[(i - 1 + n) % n];
+        const p1 = pts[i];
+        const p2 = pts[(i + 1) % n];
+        const p3 = pts[(i + 2) % n];
+        if (i === 0) ctx.moveTo(p1.x, p1.y);
+        const cp1x = p1.x + (p2.x - p0.x) / 6;
+        const cp1y = p1.y + (p2.y - p0.y) / 6;
+        const cp2x = p2.x - (p3.x - p1.x) / 6;
+        const cp2y = p2.y - (p3.y - p1.y) / 6;
+        ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, p2.x, p2.y);
+      }
+      ctx.closePath();
+      ctx.shadowBlur  = 90;
+      ctx.shadowColor = `rgba(${r},${g},${b},${a * 0.8})`;
+      ctx.fillStyle   = `rgba(${r},${g},${b},${a})`;
+      ctx.fill();
+      ctx.shadowBlur  = 0;
+      ctx.shadowColor = 'transparent';
+    }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, W, H);
+      blobs.forEach(b => drawBlob(blobPoints(b, t), b.color));
+      requestAnimationFrame(draw);
+    }
+
+    function init() {
+      resize();
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', resize);
+    if (document.readyState === 'complete') init();
+    else window.addEventListener('load', init);
+  })();
+
+  // Cases tab switcher — sticky bar + per-tab scroll memory
+  (function() {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+    const tabs   = document.querySelectorAll('.cases-tab');
+    const panels = document.querySelectorAll('.cases-panel');
+    const scrollPos = {};
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        if (tab.classList.contains('is-active')) return;
+
+        // Calculate absolute offsetTop of an element (layout-stable, scroll-independent)
+        function absTop(el) {
+          let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t;
+        }
+
+        // Save current scroll for the leaving tab, clamped to within its cards
+        const leaving = document.querySelector('.cases-tab.is-active');
+        if (leaving) {
+          const lPanel = document.getElementById(leaving.dataset.panel);
+          const lCards = lPanel ? Array.from(lPanel.querySelectorAll('.case-card')) : [];
+          const lLast  = lCards[lCards.length - 1];
+          const maxY   = lLast ? absTop(lLast) : Infinity;
+          scrollPos[leaving.dataset.panel] = Math.min(window.scrollY, maxY);
+        }
+
+        tabs.forEach(t => { t.classList.remove('is-active'); t.setAttribute('aria-selected','false'); });
+        panels.forEach(p => p.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        tab.setAttribute('aria-selected','true');
+        document.getElementById(tab.dataset.panel).classList.add('is-active');
+
+        const panel     = document.getElementById(tab.dataset.panel);
+        const cards     = panel ? Array.from(panel.querySelectorAll('.case-card')) : [];
+        const firstCard = cards[0];
+        const lastCard  = cards[cards.length - 1];
+        const firstTop  = firstCard ? absTop(firstCard) : document.querySelector('.cases-tabs-bar').offsetTop;
+        const lastTop   = lastCard  ? absTop(lastCard)  : firstTop;
+
+        // Restore saved position only if it sits within the panel's card range
+        const saved = scrollPos[tab.dataset.panel];
+        const dest  = (saved !== undefined && saved >= firstTop && saved <= lastTop)
+          ? saved
+          : firstTop;
+
+        window.scrollTo({ top: dest, behavior: 'instant' });
+      });
+    });
+
+    // Restore tab + scroll position when returning from a case page
+    const returnPanel  = sessionStorage.getItem('return_panel');
+    const returnScroll = sessionStorage.getItem('return_scroll');
+    if (returnPanel) {
+      sessionStorage.removeItem('return_panel');
+      sessionStorage.removeItem('return_scroll');
+      const returnTab = document.querySelector(`.cases-tab[data-panel="${returnPanel}"]`);
+      if (returnTab && !returnTab.classList.contains('is-active')) {
+        tabs.forEach(t => { t.classList.remove('is-active'); t.setAttribute('aria-selected','false'); });
+        panels.forEach(p => p.classList.remove('is-active'));
+        returnTab.classList.add('is-active');
+        returnTab.setAttribute('aria-selected','true');
+        document.getElementById(returnPanel).classList.add('is-active');
+      }
+      if (returnScroll !== null) {
+        requestAnimationFrame(() => window.scrollTo({ top: parseInt(returnScroll, 10), behavior: 'instant' }));
+      }
+    }
+  })();
+
+  // Case auth gate (intercepts card clicks, shows modal on index)
+  (function() {
+    const PASSWORD = '2241';
+    const AUTH_KEY = 'portfolio_auth_v1';
+
+    const css = `
+      #idx-auth-overlay {
+        position: fixed; inset: 0; z-index: 10000;
+        background: rgba(245,241,234,0.8);
+        backdrop-filter: blur(8px) saturate(120%);
+        -webkit-backdrop-filter: blur(8px) saturate(120%);
+        display: flex; align-items: center; justify-content: center;
+        opacity: 0; pointer-events: none;
+        transition: opacity 0.35s cubic-bezier(0.4,0,0.2,1);
+      }
+      #idx-auth-overlay.open { opacity: 1; pointer-events: all; }
+      .idx-auth-modal {
+        width: calc(100% - 40px); max-width: 360px;
+        background: #fff; border: 1px solid rgba(0,0,0,0.08);
+        border-radius: 24px; padding: 40px 36px; text-align: center;
+        box-shadow: 0 8px 48px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+        transform: translateY(12px);
+        transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+      }
+      #idx-auth-overlay.open .idx-auth-modal { transform: translateY(0); }
+      .idx-auth-logo {
+        font-family: var(--display); font-size: 1.35rem; font-weight: 800;
+        letter-spacing: -0.03em; color: #1a1a1a; margin-bottom: 4px;
+      }
+      .idx-auth-title {
+        font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.2em;
+        color: var(--accent); font-weight: 700; margin-bottom: 28px;
+      }
+      .idx-auth-input {
+        width: 100%; background: #f5f1ea; border: 1px solid rgba(0,0,0,0.1);
+        border-radius: 12px; padding: 14px; color: #1a1a1a;
+        font-size: 1rem; text-align: center; letter-spacing: 0.4em;
+        outline: none; transition: all 0.2s; margin-bottom: 16px;
+        font-family: var(--mono);
+      }
+      .idx-auth-input::placeholder { color: rgba(0,0,0,0.25); letter-spacing: 0.15em; }
+      .idx-auth-input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-bg);
+        background: #fff;
+      }
+      .idx-auth-btn {
+        width: 100%; background: var(--accent); color: #fff; border: none;
+        border-radius: 12px; padding: 14px; font-weight: 800;
+        font-size: 0.78rem; cursor: pointer; transition: all 0.2s;
+        text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 10px;
+        font-family: var(--font-body);
+      }
+      .idx-auth-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+      .idx-auth-cancel {
+        width: 100%; background: transparent; color: #999;
+        border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 12px;
+        font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em;
+        cursor: pointer; transition: all 0.2s; font-weight: 600;
+        font-family: var(--font-body);
+      }
+      .idx-auth-cancel:hover { color: #1a1a1a; border-color: rgba(0,0,0,0.2); }
+      .idx-auth-error {
+        color: #e53e3e; font-size: 0.7rem; height: 16px;
+        opacity: 0; transition: opacity 0.2s; margin-top: -8px; margin-bottom: 12px;
+        font-weight: 500;
+      }
+      .idx-auth-error.visible { opacity: 1; }
+      @media (max-width: 600px) {
+        #idx-auth-overlay { align-items: flex-end; }
+        .idx-auth-modal {
+          width: 100%; max-width: 100%; border-radius: 24px 24px 0 0;
+          padding: 32px 20px 48px; transform: translateY(100%);
+        }
+        #idx-auth-overlay.open .idx-auth-modal { transform: translateY(0); }
+      }
+    `;
+
+    const styleEl = document.createElement('style');
+    styleEl.textContent = css;
+    document.head.appendChild(styleEl);
+
+    const overlay = document.createElement('div');
+    overlay.id = 'idx-auth-overlay';
+    overlay.innerHTML = `
+      <div class="idx-auth-modal">
+        <div class="idx-auth-logo">Herllon Alves</div>
+        <div class="idx-auth-title">Acesso Restrito</div>
+        <input type="password" class="idx-auth-input" id="idx-auth-pass" placeholder="••••" autocomplete="current-password">
+        <div class="idx-auth-error" id="idx-auth-error">Senha incorreta.</div>
+        <button class="idx-auth-btn" id="idx-auth-submit">Entrar</button>
+        <button class="idx-auth-cancel" id="idx-auth-cancel">Cancelar</button>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+
+    let targetHref = null;
+    const input  = document.getElementById('idx-auth-pass');
+    const btn    = document.getElementById('idx-auth-submit');
+    const cancel = document.getElementById('idx-auth-cancel');
+    const errEl  = document.getElementById('idx-auth-error');
+
+    function open(href) {
+      targetHref = href;
+      input.value = '';
+      errEl.classList.remove('visible');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => input.focus(), 100);
+    }
+    function close() {
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+      targetHref = null;
+    }
+    function validate() {
+      if (input.value === PASSWORD) {
+        sessionStorage.setItem(AUTH_KEY, 'true');
+        overlay.style.transition = 'opacity 0.3s';
+        overlay.style.opacity = '0';
+        setTimeout(() => { window.location.href = targetHref; }, 300);
+      } else {
+        errEl.classList.add('visible');
+        input.style.borderColor = '#e53e3e';
+        input.value = '';
+        setTimeout(() => {
+          errEl.classList.remove('visible');
+          input.style.borderColor = '';
+        }, 2500);
+      }
+    }
+
+    btn.addEventListener('click', validate);
+    cancel.addEventListener('click', close);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') validate(); if (e.key === 'Escape') close(); });
+    overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
+
+    function saveReturnState() {
+      const activeTab = document.querySelector('.cases-tab.is-active');
+      if (activeTab) {
+        sessionStorage.setItem('return_panel', activeTab.dataset.panel);
+        sessionStorage.setItem('return_scroll', String(Math.round(window.scrollY)));
+      }
+    }
+
+    document.querySelectorAll('a.case-card').forEach(card => {
+      card.addEventListener('click', e => {
+        saveReturnState();
+        if (sessionStorage.getItem(AUTH_KEY)) return;
+        e.preventDefault();
+        open(card.href);
+      });
+    });
+  })();
+
+  // Testimonials carousel
+  (function() {
+    const track = document.getElementById('testimonialsTrack');
+    if (!track) return;
+    const items = Array.from(track.querySelectorAll('.testimonial-item'));
+    const btnPrev = document.getElementById('testimPrev');
+    const btnNext = document.getElementById('testimNext');
+    let active = 0;
+
+    function update(idx) {
+      active = (idx + items.length) % items.length;
+      items.forEach((item, i) => item.classList.toggle('is-active', i === active));
+      const gap = 28;
+      const itemW = items[0].offsetWidth;
+      const stageW = track.parentElement.offsetWidth;
+      const offset = (stageW / 2) - (itemW / 2) - active * (itemW + gap);
+      track.style.transform = `translateX(${offset}px)`;
+      btnPrev.classList.toggle('is-next', false);
+      btnNext.classList.toggle('is-next', true);
+    }
+
+    btnPrev.addEventListener('click', () => update(active - 1));
+    btnNext.addEventListener('click', () => update(active + 1));
+    items.forEach((item, i) => item.addEventListener('click', () => { if (i !== active) update(i); }));
+
+    function init() { update(0); }
+    window.addEventListener('load', init);
+    window.addEventListener('resize', () => update(active));
+  })();
+</script>
+<script type="module">
+  import { montarCabecaHerllon } from './assets/js/herllon-head-3d.js?v=4';
+  montarCabecaHerllon(document.getElementById('herllon-head-3d')).catch(console.error);
+</script>
+<script>
+  (function initBioDialogue() {
+    const box = document.getElementById('bio-dialogue');
+    const bodyEl = document.getElementById('bio-dlg-body');
+    const topicEl = document.getElementById('bio-dlg-topic');
+    const stepEl = document.getElementById('bio-dlg-step');
+    const toggleEl = document.getElementById('bio-dlg-toggle');
+    const nextBtn = document.getElementById('bio-dlg-next');
+    const nextLbl = document.getElementById('bio-dlg-next-lbl');
+    const dotBtns = [...document.querySelectorAll('.bio-dialogue-dotbtn')];
+    if (!box || !bodyEl) return;
+
+    const COPY = {
+      pt: {
+        readAll: 'Ler tudo',
+        modeTalk: 'Modo fala',
+        next: 'Continuar',
+        restart: 'Recomeçar',
+        lines: [
+          {
+            topic: '· Impacto',
+            lead: true,
+            text: 'Não só desenho fluxos: defino o problema, estabeleço critérios de sucesso e meço o impacto.'
+          },
+          {
+            topic: '· Estratégia',
+            lead: false,
+            text: 'Trabalho junto com PM e stakeholders desde a definição do problema, não só no "como" mas no "vale a pena?". Facilito workshops, contribuo em design systems e alinho com C-level quando o produto toca em regulação ou estratégia de negócio.'
+          },
+          {
+            topic: '· Como penso produto',
+            lead: false,
+            text: 'Produto bom pega um problema difícil e torna ele simples — é essa diferença que me interessa. Quanto mais fundo eu entendo um problema, mais consigo sair do óbvio: começo a enxergar o que estava em volta e ninguém tinha nomeado ainda. É aí que aparece o trabalho mais interessante.'
+          }
+        ]
+      },
+      en: {
+        readAll: 'Read all',
+        modeTalk: 'Dialogue',
+        next: 'Next',
+        restart: 'Replay',
+        lines: [
+          {
+            topic: '· Impact',
+            lead: true,
+            text: "I don't just design flows: I define the problem, set success criteria, and measure impact."
+          },
+          {
+            topic: '· Strategy',
+            lead: false,
+            text: 'I work with PMs and stakeholders from problem definition onward, not just on "how" but on "is it worth it?". I facilitate workshops, contribute to design systems, and align with C-level when the product touches regulation or business strategy.'
+          },
+          {
+            topic: '· How I think about product',
+            lead: false,
+            text: "A good product takes a hard problem and makes it simple — that's the difference that matters to me. The deeper I understand a problem, the further I can go beyond the obvious: I start seeing what was around it that nobody had named yet. That's where the most interesting work happens."
+          }
+        ]
+      }
+    };
+
+    const reduzMov = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    let idx = 0, expanded = false, typing = false, timer = null, fullText = '';
+
+    const curLang = () => (document.documentElement.lang || '').toLowerCase().startsWith('en') ? 'en' : 'pt';
+
+    function stopTyping() {
+      if (timer) { cancelAnimationFrame(timer); clearTimeout(timer); timer = null; }
+      typing = false;
+    }
+
+    function renderExpanded() {
+      stopTyping();
+      const c = COPY[curLang()];
+      box.classList.add('is-expanded');
+      topicEl.textContent = c.lines[0].topic;
+      stepEl.textContent = '01–03';
+      toggleEl.textContent = c.modeTalk;
+      bodyEl.innerHTML = `<div class="bio-dialogue-all">${c.lines.map(l => `<p>${l.text}</p>`).join('')}</div>`;
+    }
+
+    function renderBeat(newIdx, animate = true) {
+      stopTyping();
+      expanded = false;
+      box.classList.remove('is-expanded');
+      const c = COPY[curLang()];
+      idx = ((newIdx % c.lines.length) + c.lines.length) % c.lines.length;
+      const item = c.lines[idx];
+      fullText = item.text;
+
+      topicEl.textContent = item.topic;
+      stepEl.textContent = `0${idx + 1} / 0${c.lines.length}`;
+      toggleEl.textContent = c.readAll;
+      nextLbl.textContent = idx === c.lines.length - 1 ? c.restart : c.next;
+      dotBtns.forEach((b, bi) => b.classList.toggle('is-active', bi === idx));
+
+      const p = document.createElement('p');
+      p.className = 'bio-dialogue-line' + (item.lead ? ' is-lead' : '');
+      bodyEl.innerHTML = '';
+      bodyEl.appendChild(p);
+
+      if (!animate || reduzMov) {
+        p.textContent = fullText;
+        return;
+      }
+
+      typing = true;
+      const tIni = performance.now();
+      const charsPerSec = 145;
+      const spanTxt = document.createElement('span');
+      const cur = document.createElement('span');
+      cur.className = 'bio-dialogue-cursor';
+      p.appendChild(spanTxt);
+      p.appendChild(cur);
+
+      const step = (agora) => {
+        if (!typing) return;
+        const pos = Math.min(fullText.length, Math.max(1, Math.floor(((agora - tIni) / 1000) * charsPerSec)));
+        spanTxt.textContent = fullText.slice(0, pos);
+        if (pos < fullText.length) {
+          timer = requestAnimationFrame(step);
+        } else {
+          typing = false;
+          timer = setTimeout(() => { cur.remove(); }, 700);
+        }
+      };
+      timer = requestAnimationFrame(step);
+    }
+
+    function finishOrAdvance() {
+      if (expanded) return;
+      if (typing) {
+        stopTyping();
+        const p = bodyEl.querySelector('.bio-dialogue-line');
+        if (p) p.textContent = fullText;
+        return;
+      }
+      renderBeat(idx + 1, true);
+      window.__herllonHead?.talkPulse?.(1.9);
+    }
+
+    nextBtn.addEventListener('click', (e) => { e.stopPropagation(); finishOrAdvance(); });
+    bodyEl.addEventListener('click', () => finishOrAdvance());
+    dotBtns.forEach((b) => b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      renderBeat(Number(b.dataset.step) || 0, true);
+      window.__herllonHead?.talkPulse?.(1.7);
+    }));
+    toggleEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (expanded) renderBeat(idx, false);
+      else { expanded = true; renderExpanded(); }
+    });
+    window.addEventListener('herllon-head-click', () => {
+      if (expanded) renderBeat(0, true);
+      else finishOrAdvance();
+    });
+
+    // Keep dialogue synced when user toggles PT / EN
+    const origTranslate = window.translatePage;
+    if (typeof origTranslate === 'function') {
+      window.translatePage = function(lang) {
+        origTranslate(lang);
+        if (expanded) renderExpanded();
+        else renderBeat(idx, false);
+      };
+    }
+
+    // Initial high-impact beat ready right away (with gentle typewriter reveal)
+    renderBeat(0, true);
+  })();
+</script>
+</body></html>

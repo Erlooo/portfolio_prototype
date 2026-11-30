@@ -2,3 +2,5 @@
 modelos/_originais/
 Thumbs.db
 desktop.ini
+# pacote do kit de pixel art para mandar (gerado por ferramentas/gerar_kit.py)
+kit-pixel-art.zip

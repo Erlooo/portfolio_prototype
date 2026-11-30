@@ -1,0 +1,31 @@
+GIMP Palette
+Name: Esquina
+Columns: 9
+#
+ 26  20  38	tinta
+246 241 231	papel
+255  61 139	choque
+255 210  63	sinal
+ 46 230 214	ciano
+182 242  74	limao
+255  79 163	neonRosa
+ 63 247 255	neonCiano
+255 181  71	neonAmbar
+ 79  74 107	asfalto luz
+ 58  53  80	asfalto meio
+ 42  37  64	asfalto sombra
+207 198 216	concreto luz
+167 157 186	concreto meio
+123 113 150	concreto sombra
+189 235 217	menta luz
+158 217 196	menta meio
+110 159 166	menta sombra
+255 211 188	pessego luz
+244 183 154	pessego meio
+181 127 134	pessego sombra
+214 201 242	lilas luz
+185 167 224	lilas meio
+126 111 176	lilas sombra
+255 242 214	creme luz
+242 227 194	creme meio
+184 167 154	creme sombra

@@ -1,0 +1,5 @@
+{
+  "_leia": "Arte de convidado. Coloque nesta pasta os PNGs com o nome exato da vaga (ex.: beco-grafite-letreiro.png) e liste os nomes em 'vagas'. Para o NPC do convidado, preencha 'npc' (modelo em kit-pixel-art/COMECE-AQUI.html). Sem nada aqui, o jogo usa a pintura de código.",
+  "vagas": [],
+  "npc": null
+}
