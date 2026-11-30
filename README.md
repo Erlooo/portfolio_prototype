@@ -23,6 +23,19 @@ No computador: http://localhost:8765. No celular, na mesma rede Wi-Fi: http://IP
 
 Testado com Playwright (Chromium): andar, conversar, contador, CTA, carros andando, sem erros no console.
 
+## Becos com história própria (30/11/2026)
+
+- **Cada beco conta uma coisa.** Os quatro becos deixaram de ser cópias (mesmo tijolo grafitado, lixeira, caixas e varal) e ganharam tema, piso, parede do fundo, luz e objetos próprios, tudo desenhado em código (`TEMAS` dentro de `beco()`, tema escolhido em `CORTES`):
+  - **Fundos de cozinha** (oeste): porta de serviço de aço com toldo e lâmpada fria, exaustor girando com gordura escorrida, azulejo branco, engradados de cerveja, botijão com a tubulação amarela de gás, banquinho de plástico, balde com rodo, poça com ralo e um sapo na beira.
+  - **Muro do grafite** (leste): letreiro "ESQUINA" em letras de bolha, lambe-lambes, mural de pôr do sol no fundo, latas de spray, baldes de tinta, escada de alumínio, neon e varal de lâmpadas coloridas piscando.
+  - **Ponto de entregas** (norte): porta de enrolar com a placa ENTREGAS, palete de pacotes, carrinho de carga, faixa zebrada no piso e câmera de segurança com led.
+  - **Quintal dos moradores** (sul): piso vermelhão, janela com grade e floreira, porta com uma encomenda no capacho, vasos (espada-de-são-jorge, lata de tinta, costela-de-adão), samambaia, bicicleta, cadeira de plástico, dois varais balançando e um sapo entre os vasos.
+- **Caixas de entrega com cara de Mercado Livre:** papelão pardo, fita amarela com selo oval azul, etiqueta de envio e envelopes amarelos, desenhados em código (`pacote()` e `envelope()`). Substituem `caixa_de_papelao.obj`, que saiu do pré-carregamento (o arquivo continua em `./modelos/`).
+- **Tampa da lixeira:** ficava inclinada em dois eixos e atravessava o piso. Agora fica em pé, encostada na frente da lixeira aberta, com a base calculada pela caixa envolvente para tocar o chão.
+- **Sapo de volta:** ele nascia dentro da pilha de caixas. Agora cada beco informa um ponto livre (`sapo` em `BECOS`): na beira da poça da cozinha, à direita de quem entra, e entre os vasos do quintal.
+- **Animação leve** (`ANIM_BECOS`, desligada com movimento reduzido): hélice do exaustor, lâmpadas do grafite, roupa no varal e led da câmera.
+- **O sorteio da cidade não muda:** o beco usa sorteio próprio e repete os 27 sorteios do beco antigo, então ele não altera prédios, cores e lojas do resto do quarteirão.
+
 ## Mapa aberto: duas saídas para os cases (30/11/2026)
 
 - **O quarteirão deixou de ser um anel fechado.** Duas ruas saem dele em T, cortando as fileiras externas.
@@ -60,6 +73,7 @@ Testado com Playwright (Chromium): andar, conversar, contador, CTA, carros andan
 - **Animação conectada aos ossos reais dos `.dae`:** mapeamento automático dos `JOINT`s (`sid` → `Bone000`..`Bone010`), compensação de abertura de braço na pose base e preservação da caminhada, inércia, respiração e gestos de conversa.
 - **Veículos em `.obj`:** os cinco carros em circulação (`carro_branco`, `carrinho_vermelho`, `caminhonete_amarela`, `carrinho_branco`, `caminhonete_azul`) e o carro parado do sinistro (`carro_vermelho` com pisca-alerta).
 - **Bichos e objetos de rua:** **Cão Caçador** (`cachorro.dae` + `cao_cacador.png`) como NPC especial patrulhando a calçada do quarteirão (com trote nas 4 patas, marcador ciano e diálogo próprio, sem alterar o contador `0/7`), interação **pet the dog** (no cafuné do Cão Caçador e com `Carinho E` nos outros cachorros da rua: o jogador se agacha, afaga a cabeça do cão, o cão reage ao carinho e ao final sobem **corações 3D** facetados girando), cachorros (`cachorro.dae`) no konbini e na loja de hobby, sapos (`sapo.dae`) nos becos, gaivotas (`gaivota.dae`) bicando no chão e batendo asas no voo e no bando em V, gavião (`gaviao.dae`) planando no alto, máquinas de venda (`maquina_de_venda.obj`) no konbini e lixeiras abertas/fechadas (`lixeira*.obj`) + caixas de papelão (`caixa_de_papelao.obj`) nos becos.
+- **Casas brasileiras no quarteirão:** dois prédios genéricos substituídos por casas no estilo PS1 da rua — uma **casa térrea com varanda** (`outS`, ao lado do beco quintal: telhado colonial de duas águas em telha cerâmica, telhadinho na varanda, caquinho vermelhão, mureta com grade e portãozinho nº 42, janelas de veneziana verde com floreiras, vasos e caixa d'água azul) e um **sobrado de 2 andares** (`outE`, na esquina da rua do túnel: portão de garagem ripado, entrada social nº 108 com toldo de telha, sacada com grade e plantas, fachada lateral para a rua do túnel e telhado colonial).
 - **Filtro `NearestFilter` sem mipmaps e `MeshBasicMaterial`:** mantém o pixel aparente e a pintura de luz direto da textura, fiel à estética PS1.
 
 ## O que mudou na v0.7
@@ -105,3 +119,4 @@ Método de construção tirado da engenharia reversa dos NPCs de aventura 3D de 
 - As páginas de case no herllon.com têm o bloqueio por senha do próprio site.
 - As imagens dos cards vêm direto do herllon.com; ao publicar no mesmo domínio, trocar para caminho relativo.
 - Os modelos 3D e texturas ficam em `./modelos/` e exigem servidor HTTP local (como `python -m http.server 8765`) por conta do carregamento via `fetch`/`TextureLoader`.
+- Duas ferramentas editando o `index.html` ao mesmo tempo (Claude Code e Antigravity) já misturaram versões: trechos antigos voltaram intercalados com os novos e quebraram a sintaxe. Recarregar o arquivo antes de cada edição e, se possível, dividir por trecho (ex.: uma cuida dos becos, a outra das casas).
