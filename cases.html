@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herllon Alves: Cases</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+  :root { --tinta:#1A1426; --papel:#F6F1E7; --choque:#FF3D8B; --choque-texto:#C2185B; --ciano:#2EE6D6; --sinal:#FFD23F; --lilas:#D6C9F2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--papel); color:var(--tinta); font:17px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  main { max-width:960px; margin:0 auto; padding:28px 16px 64px; }
+  h1, h2, h3, .num { font-family:'DotGothic16', ui-monospace, monospace; font-weight:400; }
+  a { color:var(--choque-texto); }
+  a:focus-visible, .btn:focus-visible { outline:3px solid var(--choque); outline-offset:3px; }
+  .btn { display:inline-block; background:var(--papel); color:var(--tinta); text-decoration:none; border:3px solid var(--tinta);
+    border-radius:6px; padding:8px 14px; box-shadow:4px 4px 0 var(--tinta); font-family:'DotGothic16', monospace; }
+  .btn.cta { background:var(--choque); }
+  .topo { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:28px; }
+  .hero h1 { font-size:clamp(30px, 6vw, 46px); line-height:1.1; margin:0 0 8px; }
+  .hero .linha { font-family:'DotGothic16', monospace; color:var(--choque-texto); margin:0 0 16px; }
+  .hero p { max-width:70ch; margin:0 0 12px; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; padding:0; margin:16px 0 0; list-style:none; }
+  .tags li { border:2px solid var(--tinta); border-radius:999px; padding:2px 10px; font-size:14px; background:#fff; }
+  .manifesto { margin:36px 0; padding:20px; border-left:6px solid var(--choque); background:#fff; }
+  .manifesto p { margin:0 0 8px; max-width:70ch; }
+  .manifesto .grande { font-family:'DotGothic16', monospace; font-size:22px; line-height:1.35; }
+  h2.secao { font-size:28px; margin:40px 0 4px; }
+  article { border:3px solid var(--tinta); border-radius:12px; box-shadow:6px 6px 0 var(--tinta); background:#fff;
+    padding:20px; margin:24px 0; scroll-margin-top:24px; }
+  article:target { box-shadow:6px 6px 0 var(--choque); }
+  .rotulo { font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--choque-texto); margin:0 0 2px; }
+  article h3 { font-size:26px; margin:0 0 4px; line-height:1.2; }
+  article .sub { margin:0 0 16px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin:0 0 16px; }
+  .stat { background:var(--papel); border:2px solid var(--tinta); border-radius:8px; padding:10px 12px; }
+  .stat .num { font-size:28px; line-height:1.1; display:block; }
+  .stat span:last-child { font-size:14px; }
+  .imagens { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin:0 0 16px; }
+  .imagens img { width:100%; height:180px; object-fit:cover; object-position:top; border:2px solid var(--tinta); border-radius:8px; background:var(--lilas); }
+  .quem { font-size:14px; margin:12px 0 0; opacity:.8; }
+  .depo { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+  blockquote { margin:0; background:#fff; border:2px solid var(--tinta); border-radius:10px; padding:16px; }
+  blockquote p { margin:0 0 10px; }
+  blockquote footer { font-size:14px; }
+  .contato { margin-top:40px; text-align:center; }
+  @media (max-width:640px) { .imagens { grid-template-columns:1fr; } .imagens img { height:220px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="topo">
+    <a class="btn" href="index.html">Voltar para a rua</a>
+    <a class="btn" href="https://herllon.com">Abrir herllon.com</a>
+  </div>
+
+  <!-- Conteúdo espelhado da página inicial de produção (herllon.com), capturado em 26/11/2026. -->
+  <section class="hero">
+    <h1>Oi, eu sou Herllon Alves.</h1>
+    <p class="linha">Product Designer que lidera com visão de produto · 10 anos em fintechs · Transfero</p>
+    <p><strong>Não só desenho fluxos: defino o problema, estabeleço critérios de sucesso e meço o impacto.</strong></p>
+    <p>Trabalho junto com PM e stakeholders desde a definição do problema, não só no "como" mas no "vale a pena?". Facilito workshops, contribuo em design systems e alinho com C-level quando o produto toca em regulação ou estratégia de negócio.</p>
+    <p>Hoje na Transfero, emissora do BRZ, projeto como o mundo cripto se torna compreensível para o mundo tradicional: traduzindo stablecoins e blockchain em experiências que qualquer pessoa ou instituição consegue operar sem fricção.</p>
+    <ul class="tags"><li>Product Management</li><li>Product Design</li><li>Fintech</li><li>Cripto e Stablecoins</li><li>Design System</li><li>UX Research</li><li>BACEN / PIX</li></ul>
+  </section>
+
+  <section class="manifesto" aria-label="Como penso produto">
+    <p class="rotulo">Como penso produto</p>
+    <p class="grande">Produto bom pega um problema difícil e torna ele simples. É essa diferença que me interessa.</p>
+    <p>Quanto mais fundo eu entendo um problema, mais consigo sair do óbvio. Não fico só resolvendo o que foi pedido: começo a enxergar o que estava em volta e ninguém tinha nomeado ainda. É aí que aparece o trabalho mais interessante.</p>
+    <p>Hoje, na Transfero, esse problema é quebrar as fronteiras do dinheiro. Cripto, stablecoins, câmbio: são camadas de complexidade que o produto tem que absorver para que qualquer pessoa, em qualquer lugar, consiga movimentar valor sem precisar entender o que acontece por baixo.</p>
+  </section>
+
+  <h2 class="secao">Trabalho</h2>
+
+  <article id="card-issuing">
+    <p class="rotulo">Estratégico · 2026</p>
+    <h3>Card Issuing: Migração Sob Pressão</h3>
+    <p class="sub">Avaliação de fornecedores para substituição emergencial do provedor de cartões antes do shutdown contratual. REAP vs Gnosis Pay: uma decisão entre inovação Web3 e continuidade de serviço.</p>
+    <div class="stats">
+      <p class="stat"><span class="num">2</span> <span>candidatos avaliados</span></p>
+      <p class="stat"><span class="num">30/05</span> <span>prazo de shutdown</span></p>
+    </div>
+    <ul class="tags"><li>Vendor Evaluation</li><li>Web3</li><li>Compliance</li></ul>
+    <p><a class="btn cta" href="https://herllon.com/card-issuing">Ver case completo</a></p>
+    <p class="quem">Na rua: Rina, no caixa eletrônico.</p>
+  </article>
+
+  <article id="smart-checkout">
+    <p class="rotulo">Bemobi · 2022</p>
+    <h3>Checkout Unificado</h3>
+    <p class="sub">Do app ao POS: checkout único para um ecossistema B2B2C</p>
+    <div class="stats">
+      <p class="stat"><span class="num">R$650k</span> <span>TPV inicial</span></p>
+      <p class="stat"><span class="num">R$55M</span> <span>TPV em 5 meses</span></p>
+      <p class="stat"><span class="num">412k</span> <span>transações no semestre</span></p>
+    </div>
+    <div class="imagens">
+      <img src="https://herllon.com/assets/images/Utilities/web1.png" alt="Smart Checkout Web" loading="lazy">
+      <img src="https://herllon.com/assets/images/Utilities/pos1.png" alt="Smart POS" loading="lazy">
+      <img src="https://herllon.com/assets/images/Utilities/app1.png" alt="Mobile App" loading="lazy">
+    </div>
+    <p><a class="btn cta" href="https://herllon.com/smart-checkout">Ver case completo</a></p>
+    <p class="quem">Na rua: Seu Jorge, agente da companhia de energia.</p>
+  </article>
+
+  <article id="pix-compliance">
+    <p class="rotulo">Transfero · 2025</p>
+    <h3>Design dentro da Regulação</h3>
+    <p class="sub">Transformando a normativa do Pix BACEN em produto, não só em compliance</p>
+    <div class="stats">
+      <p class="stat"><span class="num">22</span> <span>capítulos da normativa</span></p>
+      <p class="stat"><span class="num">13</span> <span>jornadas entregues</span></p>
+      <p class="stat"><span class="num">1ª</span> <span>experiência Pix no app</span></p>
+    </div>
+    <div class="imagens">
+      <img src="https://herllon.com/assets/images/Fintech/pix-hub.png" alt="Área Pix" loading="lazy">
+      <img src="https://herllon.com/assets/images/Fintech/pix-envio-revisao.png" alt="Pix Revisão" loading="lazy">
+      <img src="https://herllon.com/assets/images/Fintech/pix-onboarding.jpg" alt="Pix Onboarding" loading="lazy">
+    </div>
+    <p><a class="btn cta" href="https://herllon.com/pix-compliance">Ver case completo</a></p>
+    <p class="quem">Na rua: Mika, atendente do konbini.</p>
+  </article>
+
+  <article id="bradesco-sinistro">
+    <p class="rotulo">Bradesco Seguros · 2019</p>
+    <h3>Seguro de Automóvel sem Burocracia</h3>
+    <p class="sub">Redesenhando a jornada de acionamento para 15k segurados ativos</p>
+    <div class="stats">
+      <p class="stat"><span class="num">75k</span> <span>pageviews / dia</span></p>
+      <p class="stat"><span class="num">15k</span> <span>segurados ativos</span></p>
+      <p class="stat"><span class="num">+30</span> <span>pontos no NPS</span></p>
+    </div>
+    <div class="imagens">
+      <img src="https://herllon.com/assets/images/bradesco_pdf/bradesco-page-20.png" alt="Bradesco Dashboard" loading="lazy">
+      <img src="https://herllon.com/assets/images/bradesco_pdf/bradesco-page-37.png" alt="Bradesco Flow" loading="lazy">
+      <img src="https://herllon.com/assets/images/bradesco_pdf/bradesco-page-30.png" alt="Bradesco Repair Map" loading="lazy">
+    </div>
+    <p><a class="btn cta" href="https://herllon.com/bradesco-sinistro">Ver case completo</a></p>
+    <p class="quem">Na rua: Sr. Takeda, com o carro batido.</p>
+  </article>
+
+  <article id="crypto-checkout-zonasul">
+    <p class="rotulo">Transfero · 2024</p>
+    <h3>Checkout Cripto no Varejo</h3>
+    <p class="sub">Crypto no caixa e no e-commerce VTEX</p>
+    <div class="stats">
+      <p class="stat"><span class="num">&lt;30s</span> <span>meta de tempo no PDV</span></p>
+      <p class="stat"><span class="num">5+</span> <span>stablecoins aceitas</span></p>
+      <p class="stat"><span class="num">3</span> <span>canais integrados</span></p>
+    </div>
+    <div class="imagens">
+      <img src="https://herllon.com/assets/images/Crypto%20Checkout/Cobrar.png" alt="POS: valor em BRL" loading="lazy">
+      <img src="https://herllon.com/assets/images/Crypto%20Checkout/Cobran%C3%A7a%20-%20Escolhendo%20moeda.png" alt="POS: seleção de moeda" loading="lazy">
+      <img src="https://herllon.com/assets/images/Crypto%20Checkout/Cobran%C3%A7a%20-%20Zerando%20Valor-2.png" alt="POS: QR Code" loading="lazy">
+    </div>
+    <p><a class="btn cta" href="https://herllon.com/crypto-checkout-zonasul">Ver case completo</a></p>
+    <p class="quem">Na rua: Dona Célia, caixa do mercado.</p>
+  </article>
+
+  <article id="wartable">
+    <p class="rotulo">Autoral · 2026</p>
+    <h3>WarTable</h3>
+    <p class="sub">MVP em 5 dias. Early adopter real antes do lançamento</p>
+    <div class="stats">
+      <p class="stat"><span class="num">5</span> <span>dias de craft</span></p>
+      <p class="stat"><span class="num">1</span> <span>early adopter real</span></p>
+      <p class="stat"><span class="num">3</span> <span>sistemas de jogo</span></p>
+    </div>
+    <div class="imagens">
+      <img src="https://herllon.com/assets/images/thumb-wartable.png" alt="WarTable 1" loading="lazy">
+      <img src="https://herllon.com/assets/images/mvp-dashboard.png" alt="WarTable 2" loading="lazy">
+      <img src="https://herllon.com/assets/images/mvp-map.png" alt="WarTable 3" loading="lazy">
+    </div>
+    <p><a class="btn cta" href="https://herllon.com/wartable">Ver case completo</a></p>
+    <p class="quem">Na rua: Taro, jogador de wargame.</p>
+  </article>
+
+  <h2 class="secao" id="depoimentos">Quem já trabalhou comigo.</h2>
+  <div class="depo">
+    <blockquote><p>"Ele não só cria soluções bonitas, mas vai fundo para entender o porquê e fica com o problema até resolvê-lo de verdade. É o tipo de parceiro que todo líder quer ao seu lado."</p>
+      <footer><strong>Rafael Rodrigues</strong>, Product Design, UX &amp; IA Lead. Gerente direto</footer></blockquote>
+    <blockquote><p>"Esse olhar clínico dele para problemas complexos é sempre muito útil quando o assunto é denso, e mesmo nessas situações ele é capaz de simplificar a conversa."</p>
+      <footer><strong>Lucas Araujo</strong>, UI/UX Designer, Radix. Colega de equipe</footer></blockquote>
+    <blockquote><p>"Sinto falta dos nossos dias trabalhando juntos, não só pelo lado profissional confiável e competente, mas também pela presença e jeito de ser extrovertido e leve que torna tudo mais agradável."</p>
+      <footer><strong>Thor Amorim</strong>, Senior Web Engineer. Colega de equipe</footer></blockquote>
+    <blockquote><p>"Tenho certeza que meu desenvolvimento profissional demoraria muito mais sem a assistência do Herllon. Aprendi mais com ele do que com todos os cursos que finalizei."</p>
+      <footer><strong>Názara Dana</strong>, UX/UI Designer. Mentorada</footer></blockquote>
+    <blockquote><p>"Além de suas habilidades técnicas, é um colaborador comprometido, proativo e que responde muito bem a feedbacks e conversas com a equipe em geral."</p>
+      <footer><strong>Daniela Ferreira</strong>, Gerente de Produto / PMO. Colega de equipe</footer></blockquote>
+  </div>
+
+  <section class="contato" aria-label="Contato">
+    <h2 class="secao">Vamos fazer algo incrível juntos?</h2>
+    <p>Comece dizendo oi.</p>
+    <p><a class="btn cta" href="mailto:herllon.alves@gmail.com">herllon.alves@gmail.com</a>
+       <a class="btn" href="https://www.linkedin.com/in/herllon-alves/">LinkedIn</a></p>
+  </section>
+</main>
+</body>
+</html>
