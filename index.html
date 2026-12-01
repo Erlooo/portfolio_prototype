@@ -5611,10 +5611,66 @@
       m.p.g.position.set(m.pos[0], .16, m.pos[1]); m.p.g.rotation.y = m.rot;
       bloqueio(m.pos[0] - .4, m.pos[0] + .4, m.pos[1] - .4, m.pos[1] + .4);
     }
-    // =============== Orelhão brasileiro (Chu II) ===============
-    // Posicionado junto à parede lateral sul da RECORDS (entre o CAFÉ 2000 e a esquina leste):
-    // fora da rota dos pedestres (z = 8.85, folga > 0.85 m) e visível logo à frente ao iniciar.
-    function criarOrelhao(px0, pz0, rot = 0) {
+    // =============== Orelhões brasileiros (Chu II Carioca) ===============
+    // 4 orelhões estratégicos em pontos distintos do bairro (Sul, Calçadão/Norte, Oeste e Rua do Túnel),
+    // cada um com paleta histórica brasileira própria, panfletos locais variados (sempre com destaque ao LinkedIn)
+    // e saudação contextual do Herllon — todos fora das rotas de pedestres, NPCs e toldos.
+    const ORELHAO_SHARED = (() => {
+      function desenharLogoLinkedIn(x, x0, y0, tam) {
+        const S = (v) => Math.round(v * tam);
+        px(x, '#0A66C2', x0 + 1, y0, tam - 2, tam);
+        px(x, '#0A66C2', x0, y0 + 1, tam, tam - 2);
+        px(x, '#2D8AE8', x0 + 2, y0 + 1, tam - 4, Math.max(1, S(.06)));
+        px(x, '#07488B', x0 + 2, y0 + tam - Math.max(1, S(.08)), tam - 4, Math.max(1, S(.07)));
+        const dot = Math.max(2, S(.15));
+        px(x, '#FFFFFF', x0 + S(.17), y0 + S(.16), dot, dot);
+        px(x, '#FFFFFF', x0 + S(.18), y0 + S(.37), Math.max(2, S(.14)), S(.46));
+        const nw = Math.max(2, S(.14));
+        px(x, '#FFFFFF', x0 + S(.40), y0 + S(.37), nw, S(.46));
+        px(x, '#FFFFFF', x0 + S(.47), y0 + S(.36), S(.30), Math.max(2, S(.14)));
+        px(x, '#FFFFFF', x0 + S(.51), y0 + S(.34), S(.22), Math.max(1, S(.06)));
+        px(x, '#FFFFFF', x0 + S(.70), y0 + S(.44), nw, S(.39));
+        px(x, '#0A66C2', x0 + S(.54), y0 + S(.48), S(.16), S(.36));
+        px(x, '#FFFFFF', x0 + S(.54), y0 + S(.46), S(.05), S(.05));
+        px(x, '#FFFFFF', x0 + S(.66), y0 + S(.46), S(.05), S(.05));
+      }
+      const texForro = tex(96, 64, (x, W, H) => {
+        px(x, '#F3ECDE', 0, 0, W, H); px(x, '#E7DEC9', 0, 0, W, 16); px(x, '#DCD0BC', 0, 50, W, 14);
+        for (let yy = 5; yy < 58; yy += 4) for (let xx = 4; xx < W - 2; xx += 5) px(x, '#CEC2B0', xx + (yy % 8 ? 2 : 0), yy, 1, 1);
+      }, false);
+      texForro.wrapS = THREE.RepeatWrapping;
+      const texAdLinkedIn = tex(96, 96, (x, W, H) => {
+        px(x, P.tinta, 3, 4, W - 6, H - 8); px(x, '#F7F3EA', 5, 6, W - 10, H - 12);
+        px(x, 'rgba(255,210,63,.85)', 2, 2, 16, 6); px(x, 'rgba(255,210,63,.85)', W - 18, 2, 16, 6);
+        desenharLogoLinkedIn(x, 26, 11, 44);
+        centralizar(x, 'LINKEDIN', W, 58, '#0A66C2', 11); centralizar(x, 'HERLLON', W, 70, P.tinta, 10);
+        px(x, P.sinal, 14, 81, W - 28, 9); centralizar(x, 'DIGA OI >', W, 81, P.tinta, 9);
+      }, false);
+      const texAdLinkedInDir = tex(88, 76, (x, W, H) => {
+        px(x, P.tinta, 2, 2, W - 4, H - 4); px(x, '#0A66C2', 4, 4, W - 8, H - 8); px(x, '#2D8AE8', 4, 4, W - 8, 3);
+        px(x, '#F7F3EA', 24, 9, 40, 40); desenharLogoLinkedIn(x, 26, 11, 36);
+        centralizar(x, 'HERLLON', W, 51, '#FFFFFF', 10); centralizar(x, 'CONECTE-SE', W, 62, P.sinal, 9);
+      }, false);
+      const texPlacaTel = tex(76, 40, (x, W, H) => {
+        px(x, P.tinta, 1, 1, W - 2, H - 2); px(x, '#F5EFE2', 3, 3, W - 6, H - 6); px(x, '#1C5BC0', 3, 3, W - 6, 12);
+        centralizar(x, 'ESQUINA TEL', W, 4, P.sinal, 9); centralizar(x, 'LIGUE GRATIS', W, 17, P.tinta, 9); centralizar(x, 'DISK HERLLON', W, 27, '#0A66C2', 9);
+      }, false);
+      const texPainelTel = tex(64, 96, (x, W, H) => {
+        px(x, '#2D344A', 0, 0, W, H); px(x, '#4A5473', 2, 2, W - 4, H - 4); px(x, '#22283B', 4, 4, W - 8, H - 8);
+        px(x, '#101826', 8, 8, 48, 18); px(x, '#86F2A6', 10, 10, 44, 14); px(x, '#A8FBC0', 10, 10, 44, 3);
+        centralizar(x, 'LIGUE!', W, 11, '#123320', 11);
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
+          const kx = 10 + c * 10, ky = 32 + r * 10;
+          px(x, '#141928', kx, ky, 8, 8); px(x, '#D5DBE8', kx + 1, ky + 1, 6, 6); px(x, '#FFFFFF', kx + 1, ky + 1, 5, 1);
+        }
+        px(x, '#101420', 43, 32, 13, 24); px(x, P.sinal, 44, 33, 11, 5); px(x, '#090C14', 45, 40, 9, 13);
+        px(x, '#E53E4E', 43, 59, 6, 6); px(x, P.sinal, 51, 59, 6, 6);
+        for (let s = 0; s < 5; s++) px(x, '#111624', 12 + s * 8, 77, 5, 7);
+      }, false);
+      return { texForro, texAdLinkedIn, texAdLinkedInDir, texPlacaTel, texPainelTel };
+    })();
+
+    function criarOrelhao(px0, pz0, rot = 0, tema) {
       const g = new THREE.Group();
       g.position.set(px0, .16, pz0);
       g.rotation.y = rot;
@@ -5648,73 +5704,32 @@
           CZ - Math.cos(yaw) * ce * R * SZ * inset
         );
       }
-
-      // Ícone pixel-art de monofone telefônico (para a casca externa)
       function desenharTelIcon(x, cx, cy, cor, s = 1) {
         const r = (a, b, w, h) => px(x, cor, Math.round(cx + a * s), Math.round(cy + b * s), Math.max(1, Math.round(w * s)), Math.max(1, Math.round(h * s)));
         r(-6, -3, 12, 3); r(-7, -2, 3, 5); r(4, -2, 3, 5); r(-7, 2, 4, 2); r(3, 2, 4, 2);
       }
-      // Logo pixel-art fiel do LinkedIn ("in" branco em quadrado azul #0A66C2 com chanfro 3 tons)
-      function desenharLogoLinkedIn(x, x0, y0, tam) {
-        const S = (v) => Math.round(v * tam);
-        px(x, '#0A66C2', x0 + 1, y0, tam - 2, tam);
-        px(x, '#0A66C2', x0, y0 + 1, tam, tam - 2);
-        px(x, '#2D8AE8', x0 + 2, y0 + 1, tam - 4, Math.max(1, S(.06)));
-        px(x, '#07488B', x0 + 2, y0 + tam - Math.max(1, S(.08)), tam - 4, Math.max(1, S(.07)));
-        // letra "i"
-        const dot = Math.max(2, S(.15));
-        px(x, '#FFFFFF', x0 + S(.17), y0 + S(.16), dot, dot);
-        px(x, '#FFFFFF', x0 + S(.18), y0 + S(.37), Math.max(2, S(.14)), S(.46));
-        // letra "n"
-        const nw = Math.max(2, S(.14));
-        px(x, '#FFFFFF', x0 + S(.40), y0 + S(.37), nw, S(.46));
-        px(x, '#FFFFFF', x0 + S(.47), y0 + S(.36), S(.30), Math.max(2, S(.14)));
-        px(x, '#FFFFFF', x0 + S(.51), y0 + S(.34), S(.22), Math.max(1, S(.06)));
-        px(x, '#FFFFFF', x0 + S(.70), y0 + S(.44), nw, S(.39));
-        px(x, '#0A66C2', x0 + S(.54), y0 + S(.48), S(.16), S(.36));
-        px(x, '#FFFFFF', x0 + S(.54), y0 + S(.46), S(.05), S(.05));
-        px(x, '#FFFFFF', x0 + S(.66), y0 + S(.46), S(.05), S(.05));
-      }
 
-      // 1) Textura externa da concha Chu II (azul Telebrás 3 tons + faixa amarela horizontal + emblemas)
+      // 1) Textura externa da concha Chu II na paleta histórica do tema + faixa equatorial + emblemas
       const texCasco = tex(128, 64, (x, W, H) => {
-        px(x, '#1C5BC0', 0, 0, W, H);
-        px(x, '#2F79DE', 0, 0, W, 18); // coroa iluminada
-        px(x, '#4E97F2', 0, 4, W, 5);  // brilho da fibra de vidro
-        px(x, '#184496', 0, 42, W, 22); // sombra azul-violeta embaixo
-        px(x, '#1A2D6E', 0, 56, W, 8);
-        // costura sutil do molde nas costas
-        px(x, '#15387D', 63, 0, 2, H);
-        // faixa equatorial amarela clássica com contorno de tinta
+        px(x, tema.meio, 0, 0, W, H);
+        px(x, tema.luz, 0, 0, W, 18);
+        px(x, tema.brilho, 0, 4, W, 5);
+        px(x, tema.sombra, 0, 42, W, 22);
+        px(x, tema.esc, 0, 56, W, 8);
+        px(x, tema.esc, 63, 0, 2, H);
         px(x, P.tinta, 0, 29, W, 1);
-        px(x, '#FFE066', 0, 30, W, 3);
-        px(x, P.sinal, 0, 33, W, 5);
-        px(x, '#E3A41E', 0, 38, W, 2);
+        px(x, tema.faixaLuz, 0, 30, W, 3);
+        px(x, tema.faixa, 0, 33, W, 5);
+        px(x, tema.faixaEsc, 0, 38, W, 2);
         px(x, P.tinta, 0, 40, W, 1);
-        // emblemas de telefone nas duas laterais e nas costas
         for (const cx of [32, 64, 96]) {
           px(x, P.tinta, cx - 10, 16, 20, 12);
           px(x, P.papel, cx - 9, 17, 18, 10);
-          desenharTelIcon(x, cx, 22, '#1C5BC0', 1);
+          desenharTelIcon(x, cx, 22, tema.icone, 1);
         }
-        // pontilhado leve de fibra
-        for (let i = 0; i < 42; i++) {
-          const sx = (i * 29 + 7) % W, sy = (i * 13 + 3) % 26;
-          px(x, '#5BA6FA', sx, sy, 1, 1);
-        }
+        for (let i = 0; i < 42; i++) px(x, tema.brilho, (i * 29 + 7) % W, (i * 13 + 3) % 26, 1, 1);
       }, false);
       texCasco.wrapS = THREE.RepeatWrapping;
-
-      // 2) Forro interno acústico creme-claro da fibra de vidro
-      const texForro = tex(96, 64, (x, W, H) => {
-        px(x, '#F3ECDE', 0, 0, W, H);
-        px(x, '#E7DEC9', 0, 0, W, 16);
-        px(x, '#DCD0BC', 0, 50, W, 14);
-        for (let yy = 5; yy < 58; yy += 4) for (let xx = 4; xx < W - 2; xx += 5) {
-          px(x, '#CEC2B0', xx + (yy % 8 ? 2 : 0), yy, 1, 1);
-        }
-      }, false);
-      texForro.wrapS = THREE.RepeatWrapping;
 
       // Malhas esféricas da casca externa, forro interno e borda contínua da boca
       const NU = 24, NV = 12;
@@ -5723,9 +5738,7 @@
         const rowD = [], rowO = [], rowI = [], v = i / NV;
         for (let j = 0; j <= NU; j++) {
           const u = j / NU, d = dirDome(u, v);
-          rowD.push(d);
-          rowO.push(ptFromDir(d, 1.0));
-          rowI.push(ptFromDir(d, .93));
+          rowD.push(d); rowO.push(ptFromDir(d, 1.0)); rowI.push(ptFromDir(d, .93));
         }
         gDir.push(rowD); gOut.push(rowO); gIn.push(rowI);
       }
@@ -5750,13 +5763,8 @@
         for (let i = 0; i < NV; i++) for (let j = 0; j < NU; j++) {
           const p00 = grade[i][j], p10 = grade[i + 1][j], p11 = grade[i + 1][j + 1], p01 = grade[i][j + 1];
           const d00 = gDir[i][j], d10 = gDir[i + 1][j], d11 = gDir[i + 1][j + 1], d01 = gDir[i][j + 1];
-          if (!inverter) {
-            addTri(p00, d00, p10, d10, p11, d11);
-            addTri(p00, d00, p11, d11, p01, d01);
-          } else {
-            addTri(p00, d00, p11, d11, p10, d10);
-            addTri(p00, d00, p01, d01, p11, d11);
-          }
+          if (!inverter) { addTri(p00, d00, p10, d10, p11, d11); addTri(p00, d00, p11, d11, p01, d01); }
+          else { addTri(p00, d00, p11, d11, p10, d10); addTri(p00, d00, p01, d01, p11, d11); }
         }
         const geo = new THREE.BufferGeometry();
         geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -5765,30 +5773,24 @@
         geo.computeVertexNormals();
         return geo;
       }
-      const mCascaOut = malha(construirCasca(gOut, false), toon(null, texCasco));
-      g.add(mCascaOut);
-      const mCascaIn = malha(construirCasca(gIn, true, true), basico({ map: texForro, vertexColors: true }), false);
-      mCascaIn.userData.semAssar = true;
-      g.add(mCascaIn);
+      g.add(malha(construirCasca(gOut, false), toon(null, texCasco)));
+      const mCascaIn = malha(construirCasca(gIn, true, true), basico({ map: ORELHAO_SHARED.texForro, vertexColors: true }), false);
+      mCascaIn.userData.semAssar = true; g.add(mCascaIn);
 
-      // Parede de espessura contínua em toda a volta da boca circular/oval
+      // Parede de espessura contínua + friso de borracha fechado
       const rimPos = [];
-      const addQuad = (a, b, c, d) => {
-        rimPos.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z, a.x, a.y, a.z, c.x, c.y, c.z, d.x, d.y, d.z);
-      };
+      const addQuad = (a, b, c, d) => { rimPos.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z, a.x, a.y, a.z, c.x, c.y, c.z, d.x, d.y, d.z); };
       for (let j = 0; j < NU; j++) addQuad(gOut[NV][j], gIn[NV][j], gIn[NV][j + 1], gOut[NV][j + 1]);
       const rimGeo = new THREE.BufferGeometry();
       rimGeo.setAttribute('position', new THREE.Float32BufferAttribute(rimPos, 3));
       rimGeo.computeVertexNormals();
-      g.add(malha(rimGeo, new THREE.MeshBasicMaterial({ color: '#173C86', vertexColors: true, side: THREE.DoubleSide })));
+      g.add(malha(rimGeo, new THREE.MeshBasicMaterial({ color: tema.borda, vertexColors: true, side: THREE.DoubleSide })));
 
-      // Friso de borracha escura em curva fechada contínua ao redor da boca do orelhão carioca
       const ptsFriso = [];
       for (let j = 0; j < NU; j++) ptsFriso.push(gOut[NV][j].clone().lerp(gIn[NV][j], .45));
-      const mFriso = malha(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ptsFriso, true), 36, .016, 6, true), toon('#1E2238'));
-      g.add(mFriso);
+      g.add(malha(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ptsFriso, true), 36, .016, 6, true), toon('#1E2238')));
 
-      // 3) Propagandas e adesivos internos curvados rente à esfera interna (nivelados ao horizonte, com destaque para o LinkedIn!)
+      // 3) Propagandas internas curvadas rente à esfera (LinkedIn nos dois lados + panfletos locais do ponto!)
       function criarAdesivoInterno(yawEsq, yawDir, elevTop, elevBot, mapa, inset = .910) {
         const S = 4, pos = [], uvs = [];
         const pt = (tu, tv) => ptEsferaInterna(yawEsq + (yawDir - yawEsq) * tu, elevTop + (elevBot - elevTop) * tv, inset);
@@ -5806,88 +5808,44 @@
         geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
         geo.computeVertexNormals();
         const m = new THREE.Mesh(geo, basico({ map: mapa, transparent: true, alphaTest: .35, side: THREE.DoubleSide }));
-        m.userData.semAssar = true;
-        g.add(m);
-        return m;
+        m.userData.semAssar = true; g.add(m); return m;
       }
 
-      // Adesivo 1 (parede interna esquerda, destaque principal): Cartaz LinkedIn + Herllon
-      const texAdLinkedIn = tex(96, 96, (x, W, H) => {
-        px(x, P.tinta, 3, 4, W - 6, H - 8);
-        px(x, '#F7F3EA', 5, 6, W - 10, H - 12);
-        px(x, 'rgba(255,210,63,.85)', 2, 2, 16, 6);
-        px(x, 'rgba(255,210,63,.85)', W - 18, 2, 16, 6);
-        desenharLogoLinkedIn(x, 26, 11, 44);
-        centralizar(x, 'LINKEDIN', W, 58, '#0A66C2', 11);
-        centralizar(x, 'HERLLON', W, 70, P.tinta, 10);
-        px(x, P.sinal, 14, 81, W - 28, 9);
-        centralizar(x, 'DIGA OI >', W, 81, P.tinta, 9);
-      }, false);
-      criarAdesivoInterno(-1.18, -.46, .52, -.06, texAdLinkedIn);
+      criarAdesivoInterno(-1.18, -.46, .52, -.06, ORELHAO_SHARED.texAdLinkedIn);
+      criarAdesivoInterno(.46, 1.18, .50, -.04, ORELHAO_SHARED.texAdLinkedInDir);
+      criarAdesivoInterno(-.38, .38, .66, .30, ORELHAO_SHARED.texPlacaTel);
 
-      // Adesivo 2 (parede interna esquerda inferior): clássico CHAVEIRO 24H amarelo
-      const texAdChaveiro = tex(80, 52, (x, W, H) => {
-        px(x, P.tinta, 1, 1, W - 2, H - 2);
-        px(x, P.sinal, 3, 3, W - 6, H - 6);
-        px(x, P.tinta, 3, 3, W - 6, 14);
-        centralizar(x, 'CHAVEIRO', W, 4, P.sinal, 11);
-        px(x, P.tinta, 9, 23, 9, 9); px(x, P.sinal, 11, 25, 5, 5);
-        px(x, P.tinta, 18, 26, 14, 3); px(x, P.tinta, 25, 29, 2, 4); px(x, P.tinta, 29, 29, 2, 3);
-        escrever(x, '24H', 37, 20, '#C8223C', 14);
-        centralizar(x, 'ABRE TUDO', W, 37, P.tinta, 9);
+      // Adesivo inferior esquerdo variado por orelhão
+      const texAdEsq = tex(80, 52, (x, W, H) => {
+        const a = tema.adEsq;
+        px(x, P.tinta, 1, 1, W - 2, H - 2); px(x, a.bg, 3, 3, W - 6, H - 6); px(x, a.topBg, 3, 3, W - 6, 14);
+        centralizar(x, a.titulo, W, 4, a.topCor, 11);
+        centralizar(x, a.meio, W, 20, a.meioCor, 13);
+        centralizar(x, a.rodape, W, 37, a.rodCor, 9);
       }, false);
-      criarAdesivoInterno(-1.02, -.45, -.11, -.47, texAdChaveiro);
+      criarAdesivoInterno(-1.02, -.45, -.11, -.47, texAdEsq);
 
-      // Adesivo 3 (parede interna direita superior, visível para quem vem do CAFÉ 2000): selo azul LinkedIn
-      const texAdLinkedInDir = tex(88, 76, (x, W, H) => {
-        px(x, P.tinta, 2, 2, W - 4, H - 4);
-        px(x, '#0A66C2', 4, 4, W - 8, H - 8);
-        px(x, '#2D8AE8', 4, 4, W - 8, 3);
-        px(x, '#F7F3EA', 24, 9, 40, 40);
-        desenharLogoLinkedIn(x, 26, 11, 36);
-        centralizar(x, 'HERLLON', W, 51, '#FFFFFF', 10);
-        centralizar(x, 'CONECTE-SE', W, 62, P.sinal, 9);
-      }, false);
-      criarAdesivoInterno(.46, 1.18, .50, -.04, texAdLinkedInDir);
-
-      // Adesivo 4 (parede interna direita inferior): panfleto FRETE & MUDANÇA com tirinhas de telefone
-      const texAdFrete = tex(80, 64, (x, W, H) => {
-        px(x, P.tinta, 2, 1, W - 4, 46);
-        px(x, '#F5EFE2', 4, 3, W - 8, 42);
-        px(x, P.ciano, 4, 3, W - 8, 15);
-        centralizar(x, 'FRETE', W, 4, P.tinta, 12);
-        centralizar(x, 'MUDANCA', W, 20, P.tinta, 10);
-        px(x, '#1C5BC0', 12, 33, 12, 7); px(x, P.choque, 24, 35, 6, 5);
-        px(x, P.tinta, 14, 40, 3, 3); px(x, P.tinta, 25, 40, 3, 3);
-        escrever(x, 'RAPIDO!', 34, 33, '#1C5BC0', 9);
+      // Panfleto inferior direito com tirinhas picotadas variado por orelhão
+      const texAdDir = tex(80, 64, (x, W, H) => {
+        const d = tema.adDir;
+        px(x, P.tinta, 2, 1, W - 4, 46); px(x, '#F5EFE2', 4, 3, W - 8, 42); px(x, d.faixa, 4, 3, W - 8, 15);
+        centralizar(x, d.titulo, W, 4, d.tCor, 12); centralizar(x, d.sub, W, 20, P.tinta, 10);
+        centralizar(x, d.cta, W, 33, d.ctaCor, 9);
         for (let k = 0; k < 5; k++) {
-          if (k === 2) continue;
+          if (k === d.falta) continue;
           const tx = 6 + k * 14;
-          px(x, P.tinta, tx, 47, 11, 15);
-          px(x, '#F5EFE2', tx + 1, 47, 9, 13);
-          px(x, '#1C5BC0', tx + 4, 50, 2, 8);
+          px(x, P.tinta, tx, 47, 11, 15); px(x, '#F5EFE2', tx + 1, 47, 9, 13); px(x, d.ctaCor, tx + 4, 50, 2, 8);
         }
       }, false);
-      criarAdesivoInterno(.45, 1.02, -.10, -.47, texAdFrete);
+      criarAdesivoInterno(.45, 1.02, -.10, -.47, texAdDir);
 
-      // Adesivo 5 (placa oficial no fundo acima do telefone + selinho vizinho JOIA GUIOZA)
-      const texPlacaTel = tex(76, 40, (x, W, H) => {
-        px(x, P.tinta, 1, 1, W - 2, H - 2);
-        px(x, '#F5EFE2', 3, 3, W - 6, H - 6);
-        px(x, '#1C5BC0', 3, 3, W - 6, 12);
-        centralizar(x, 'ESQUINA TEL', W, 4, P.sinal, 9);
-        centralizar(x, 'LIGUE GRATIS', W, 17, P.tinta, 9);
-        centralizar(x, 'DISK HERLLON', W, 27, '#0A66C2', 9);
+      // Selinho vizinho superior direito variado por bairro
+      const texAdMini = tex(64, 34, (x, W, H) => {
+        const m = tema.adMini;
+        px(x, P.tinta, 1, 1, W - 2, H - 2); px(x, m.bg, 3, 3, W - 6, H - 6);
+        centralizar(x, m.l1, W, 4, m.c1, 11); centralizar(x, m.l2, W, 18, m.c2, 10);
       }, false);
-      criarAdesivoInterno(-.38, .38, .66, .30, texPlacaTel);
-
-      const texAdJoia = tex(64, 34, (x, W, H) => {
-        px(x, P.tinta, 1, 1, W - 2, H - 2);
-        px(x, P.choque, 3, 3, W - 6, H - 6);
-        centralizar(x, 'JOIA', W, 4, P.sinal, 12);
-        centralizar(x, 'GUIOZA!', W, 18, P.papel, 10);
-      }, false);
-      criarAdesivoInterno(.42, 1.02, .80, .56, texAdJoia);
+      criarAdesivoInterno(.42, 1.02, .80, .56, texAdMini);
 
       // 4) Pedestal tubular curvado clássico do Chu II + base parafusada na calçada
       const sombraBase = new THREE.Mesh(
@@ -5901,97 +5859,51 @@
       const addP = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0, sombra = true) => {
         const m = malha(geo, mat, sombra); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); g.add(m); return m;
       };
-      // sapata quadrada parafusada na calçada
       addP(rbox(.38, .042, .38), mAcoEsc, 0, .021, -.22);
       addP(rbox(.26, .034, .26), mAco, 0, .058, -.22);
       for (const [bx, bz] of [[-.14, -.14], [.14, -.14], [-.14, .14], [.14, .14]]) {
         addP(new THREE.CylinderGeometry(.016, .016, .024, 6), mAcoClr, bx, .052, -.22 + bz, 0, 0, 0, false);
       }
-      // tubo curvo de aço (sai da base, acompanha a curvatura e entra nas costas da concha)
       const curvaPoste = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, .06, -.22),
-        new THREE.Vector3(0, .62, -.22),
-        new THREE.Vector3(0, 1.05, -.25),
-        new THREE.Vector3(0, 1.38, -.37),
-        new THREE.Vector3(0, 1.56, -.43),
-        new THREE.Vector3(0, 1.62, -.33),
+        new THREE.Vector3(0, .06, -.22), new THREE.Vector3(0, .62, -.22), new THREE.Vector3(0, 1.05, -.25),
+        new THREE.Vector3(0, 1.38, -.37), new THREE.Vector3(0, 1.56, -.43), new THREE.Vector3(0, 1.62, -.33),
       ]);
       g.add(malha(new THREE.TubeGeometry(curvaPoste, 14, .046, 8, false), mAco));
-      addP(new THREE.CylinderGeometry(.064, .072, .08, 8), mAcoEsc, 0, .10, -.22); // colarinho inferior
-      // adesivo pequeno de manutenção/serviço no tubo
+      addP(new THREE.CylinderGeometry(.064, .072, .08, 8), mAcoEsc, 0, .10, -.22);
       const texSeloPoste = tex(32, 32, (x, W, H) => {
-        px(x, P.sinal, 0, 0, W, H); px(x, P.tinta, 0, 0, W, 3); px(x, P.tinta, 0, H - 3, W, 3);
-        centralizar(x, 'TEL', W, 5, P.tinta, 10); centralizar(x, '042', W, 17, '#1C5BC0', 10);
+        px(x, tema.faixa, 0, 0, W, H); px(x, P.tinta, 0, 0, W, 3); px(x, P.tinta, 0, H - 3, W, 3);
+        centralizar(x, 'TEL', W, 5, P.tinta, 10); centralizar(x, tema.cod, W, 17, tema.icone, 10);
       }, false);
       const mSeloPoste = addP(new THREE.CylinderGeometry(.049, .049, .14, 8, 1, true), basico({ map: texSeloPoste }), 0, .78, -.22, 0, 0, 0, false);
       mSeloPoste.userData.semAssar = true;
 
-      // 5) Aparelho de telefone público brasileiro (cartão indutivo + prateleira + monofone + cabo espiral)
-      // prateleira perfurada embaixo do telefone (encaixada dentro da curva esférica da concha)
+      // 5) Aparelho de telefone público brasileiro (encaixado dentro da curva esférica)
       addP(rbox(.32, .024, .14), mAco, 0, 1.29, -.21);
-      addP(rbox(.30, .016, .018), mAcoClr, 0, 1.306, -.145, 0, 0, 0, false); // batente frontal da prateleira
+      addP(rbox(.30, .016, .018), mAcoClr, 0, 1.306, -.145, 0, 0, 0, false);
       for (const sx of [-.12, .12]) addP(rbox(.022, .055, .07), mAcoEsc, sx, 1.255, -.24, .28, 0, 0, false);
-      // suporte traseiro metálico interno
       addP(rbox(.26, .36, .05), mAcoEsc, 0, 1.53, -.34);
-      // corpo principal do aparelho
       addP(rbox(.23, .33, .11), mAco, 0, 1.51, -.26);
-      addP(rbox(.24, .062, .125), mAcoEsc, 0, 1.695, -.255, .14, 0, 0); // capota superior acima do visor LCD
-      // painel frontal em pixel art: visor LCD verde aceso, teclado 3x4 metálico, botões vermelho/amarelo e fenda do cartão
-      const texPainelTel = tex(64, 96, (x, W, H) => {
-        px(x, '#2D344A', 0, 0, W, H);
-        px(x, '#4A5473', 2, 2, W - 4, H - 4);
-        px(x, '#22283B', 4, 4, W - 8, H - 8);
-        // visor LCD verde iluminado
-        px(x, '#101826', 8, 8, 48, 18);
-        px(x, '#86F2A6', 10, 10, 44, 14);
-        px(x, '#A8FBC0', 10, 10, 44, 3);
-        centralizar(x, 'LIGUE!', W, 11, '#123320', 11);
-        // teclado 3x4 prateado com destaque
-        for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
-          const kx = 10 + c * 10, ky = 32 + r * 10;
-          px(x, '#141928', kx, ky, 8, 8);
-          px(x, '#D5DBE8', kx + 1, ky + 1, 6, 6);
-          px(x, '#FFFFFF', kx + 1, ky + 1, 5, 1);
-        }
-        // coluna lateral: fenda do cartão telefônico + botões vermelho/amarelo
-        px(x, '#101420', 43, 32, 13, 24);
-        px(x, P.sinal, 44, 33, 11, 5);   // seta cartão
-        px(x, '#090C14', 45, 40, 9, 13); // ranhura do cartão
-        px(x, '#E53E4E', 43, 59, 6, 6);  // botão vermelho
-        px(x, P.sinal, 51, 59, 6, 6);    // botão amarelo
-        // grade de som / devolução
-        for (let s = 0; s < 5; s++) px(x, '#111624', 12 + s * 8, 77, 5, 7);
-      }, false);
-      const mPainelTel = new THREE.Mesh(new THREE.PlaneGeometry(.21, .31), basico({ map: texPainelTel }));
-      mPainelTel.position.set(0, 1.505, -.203);
-      mPainelTel.userData.semAssar = true;
-      g.add(mPainelTel);
+      addP(rbox(.24, .062, .125), mAcoEsc, 0, 1.695, -.255, .14, 0, 0);
+      const mPainelTel = new THREE.Mesh(new THREE.PlaneGeometry(.21, .31), basico({ map: ORELHAO_SHARED.texPainelTel }));
+      mPainelTel.position.set(0, 1.505, -.203); mPainelTel.userData.semAssar = true; g.add(mPainelTel);
 
-      // Cartão telefônico brasileiro colorido espetado pela metade na leitora!
       const texCartao = tex(24, 16, (x, W, H) => {
-        px(x, P.sinal, 0, 0, W, H);
-        px(x, P.choque, 0, 0, W, 5);
-        px(x, P.ciano, 2, 7, 9, 6);
-        px(x, '#1C5BC0', 13, 7, 9, 6);
+        px(x, tema.cartao[0], 0, 0, W, H); px(x, tema.cartao[1], 0, 0, W, 5);
+        px(x, tema.cartao[2], 2, 7, 9, 6); px(x, tema.meio, 13, 7, 9, 6);
       }, false);
       const mCartao = new THREE.Mesh(rbox(.046, .006, .054), basico({ map: texCartao }));
-      mCartao.position.set(.055, 1.515, -.182);
-      mCartao.rotation.set(.12, .05, 0);
-      mCartao.userData.semAssar = true;
-      g.add(mCartao);
+      mCartao.position.set(.055, 1.515, -.182); mCartao.rotation.set(.12, .05, 0); mCartao.userData.semAssar = true; g.add(mCartao);
 
-      // Gancho lateral + Monofone 3D preto + cabo espiral blindado
       addP(rbox(.05, .06, .05), mAcoClr, -.125, 1.57, -.245, 0, 0, 0, false);
       const monofone = new THREE.Group();
       monofone.position.set(-.152, 1.525, -.225);
       const mFioPreto = toon('#232033'), mFioLuz = toon('#3A3652');
       const mf = (geo, mat, x, y, z, rx = 0) => { const m = malha(geo, mat, false); m.position.set(x, y, z); m.rotation.x = rx; monofone.add(m); };
-      mf(rbox(.042, .20, .036), mFioPreto, 0, 0, 0);          // haste do monofone
-      mf(rbox(.052, .064, .052), mFioLuz, 0, .095, .016, .12); // cápsula auricular
-      mf(rbox(.050, .060, .050), mFioLuz, 0, -.095, .016, -.12); // microfone
+      mf(rbox(.042, .20, .036), mFioPreto, 0, 0, 0);
+      mf(rbox(.052, .064, .052), mFioLuz, 0, .095, .016, .12);
+      mf(rbox(.050, .060, .050), mFioLuz, 0, -.095, .016, -.12);
       g.add(monofone);
 
-      // Cabo espiralado pendendo do aparelho até o monofone
       const ptsCabo = [];
       for (let i = 0; i <= 18; i++) {
         const t = i / 18;
@@ -6003,33 +5915,74 @@
       }
       g.add(malha(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ptsCabo), 28, .008, 5, false), mAcoClr, false));
 
-      // Ondas de toque sutis (aparecem pulsando quando o jogador se aproxima convidando a atender)
       const ondas = new THREE.Group();
       ondas.position.set(-.19, 1.66, -.14);
       const matOnda = basico({ color: P.sinal, transparent: true, opacity: .88, side: THREE.DoubleSide });
       for (const [r0, r1, dy] of [[.045, .065, .02], [.085, .105, .05]]) {
         const arc = new THREE.Mesh(new THREE.RingGeometry(r0, r1, 8, 1, Math.PI * .62, Math.PI * .72), matOnda);
-        arc.position.y = dy; arc.userData.semAssar = true;
-        ondas.add(arc);
+        arc.position.y = dy; arc.userData.semAssar = true; ondas.add(arc);
       }
-      ondas.visible = false;
-      g.add(ondas);
+      ondas.visible = false; g.add(ondas);
 
-      // Losango dourado acima do orelhão (sinaliza contato interativo sem confundir com os 7 losangos rosa de histórias)
-      const marcador = new THREE.Mesh(
-        new THREE.OctahedronGeometry(.145, 0),
-        basico({ color: P.sinal })
-      );
-      marcador.scale.set(1, 1.35, 1);
-      marcador.position.set(0, 2.58, 0);
-      marcador.userData.semAssar = true;
-      g.add(marcador);
+      const marcador = new THREE.Mesh(new THREE.OctahedronGeometry(.145, 0), basico({ color: P.sinal }));
+      marcador.scale.set(1, 1.35, 1); marcador.position.set(0, 2.58, 0); marcador.userData.semAssar = true; g.add(marcador);
 
-      bloqueio(px0 - .47, px0 + .47, pz0 - .47, pz0 + .44);
+      bloqueio(px0 - .47, px0 + .47, pz0 - .47, pz0 + .47);
       return { g, altura: 2.38, marcador, baseMarcador: 2.58, monofone, monofoneBase: monofone.position.clone(), ondas };
     }
-    const ORELHAO_POS = [11.35, 7.62];
-    const ORELHAO_OBJ = criarOrelhao(ORELHAO_POS[0], ORELHAO_POS[1], 0);
+
+    const ORELHOES_CFG = [
+      {
+        id: 'sul', pos: [11.35, 7.62], rot: 0, corMapa: '#0A66C2',
+        fala1: 'Alô? Aqui é o Herllon! Que massa você ter ligado nesse orelhão. Curtiu a volta pela Esquina?',
+        tema: {
+          cod: '042', luz: '#2F79DE', meio: '#1C5BC0', brilho: '#4E97F2', sombra: '#184496', esc: '#1A2D6E', borda: '#173C86',
+          faixaLuz: '#FFE066', faixa: P.sinal, faixaEsc: '#E3A41E', icone: '#1C5BC0', cartao: [P.sinal, P.choque, P.ciano],
+          adEsq: { bg: P.sinal, topBg: P.tinta, topCor: P.sinal, titulo: 'CHAVEIRO', meio: '24H', meioCor: '#C8223C', rodape: 'ABRE TUDO', rodCor: P.tinta },
+          adDir: { faixa: P.ciano, tCor: P.tinta, titulo: 'FRETE', sub: 'MUDANCA', cta: 'RAPIDO!', ctaCor: '#1C5BC0', falta: 2 },
+          adMini: { bg: P.choque, l1: 'JOIA', c1: P.sinal, l2: 'GUIOZA!', c2: P.papel },
+        },
+      },
+      {
+        id: 'calcadao', pos: [-7.35, -22.75], rot: Math.PI / 2, corMapa: '#E85A24',
+        fala1: 'Alô? Herllon falando! Tá dando um rolê pelo calçadão ou indo pro metrô ver os cases? Que bom que ligou!',
+        tema: {
+          cod: '019', luz: '#FF8347', meio: '#E85A24', brilho: '#FFA673', sombra: '#BA3F1A', esc: '#7C2420', borda: '#9E3216',
+          faixaLuz: '#FFF8E8', faixa: P.papel, faixaEsc: '#D8CCB8', icone: '#C84018', cartao: [P.ciano, '#1C5BC0', P.sinal],
+          adEsq: { bg: '#F7F1E2', topBg: '#5B2A86', topCor: P.sinal, titulo: 'AULA DE', meio: 'VIOLAO', meioCor: '#5B2A86', rodape: 'BOSSA / MPB', rodCor: P.tinta },
+          adDir: { faixa: P.sinal, tCor: P.tinta, titulo: 'DESENTUP', sub: '24 HORAS', cta: 'NA HORA!', ctaCor: '#C84018', falta: 3 },
+          adMini: { bg: '#2E8B3A', l1: 'BANCA', c1: P.sinal, l2: 'ESQUINA', c2: P.papel },
+        },
+      },
+      {
+        id: 'oeste', pos: [-25.35, 15.8], rot: Math.PI / 2, corMapa: '#EAB01E',
+        fala1: 'Alô? Aqui é o Herllon! Deu uma passada pela loja de wargame ou pela floricultura aqui perto? Valeu por explorar esse lado do bairro!',
+        tema: {
+          cod: '088', luz: '#FFE164', meio: '#EAB01E', brilho: '#FFF2A6', sombra: '#BD7F12', esc: '#7D4D1A', borda: '#9A630E',
+          faixaLuz: '#3A7AE0', faixa: '#1C4DA8', faixaEsc: '#143272', icone: '#1C4DA8', cartao: [P.limao, '#1C4DA8', P.choque],
+          adEsq: { bg: '#D8F2FF', topBg: '#1C4DA8', topCor: P.sinal, titulo: 'DISK GAS', meio: 'ENTREGA', meioCor: '#1C4DA8', rodape: 'ATÉ 22H', rodCor: P.tinta },
+          adDir: { faixa: P.limao, tCor: P.tinta, titulo: 'CONSERTO', sub: 'DE BIKE', cta: 'OFICINA!', ctaCor: '#2E6E3A', falta: 1 },
+          adMini: { bg: '#3B2462', l1: 'WAR', c1: P.ciano, l2: 'TABLE!', c2: P.sinal },
+        },
+      },
+      {
+        id: 'tunel', pos: [29.55, -5.66], rot: 0, corMapa: '#C8323A',
+        fala1: 'Alô? Herllon na linha! Se passar pelo Joia Comida ali na frente, já recomendo o guioza. Curtiu a rua do túnel?',
+        tema: {
+          cod: '104', luz: '#EC565A', meio: '#C8323A', brilho: '#FF8588', sombra: '#962030', esc: '#5F172A', borda: '#821A28',
+          faixaLuz: '#FFE066', faixa: P.sinal, faixaEsc: '#E3A41E', icone: '#B82230', cartao: [P.choque, P.sinal, '#1C5BC0'],
+          adEsq: { bg: '#FFE8B8', topBg: '#C8323A', topCor: P.papel, titulo: 'CARRETO', meio: 'BAIRRO', meioCor: '#B82230', rodape: 'PRECO BOM', rodCor: P.tinta },
+          adDir: { faixa: '#FFB547', tCor: P.tinta, titulo: 'CHAVEIRO', sub: '24 HORAS', cta: 'RAPIDO!', ctaCor: '#962030', falta: 4 },
+          adMini: { bg: P.choque, l1: 'JOIA', c1: P.sinal, l2: 'GUIOZA!', c2: P.papel },
+        },
+      },
+    ];
+    const ORELHOES = ORELHOES_CFG.map((cfg) => ({
+      ...cfg,
+      obj: criarOrelhao(cfg.pos[0], cfg.pos[1], cfg.rot, cfg.tema),
+    }));
+    const ORELHAO_POS = ORELHOES[0].pos;
+    const ORELHAO_OBJ = ORELHOES[0].obj;
 
     // NPCs de conversa: falam quando o jogador chega perto, mas não contam como história nem acrescentam camada na rádio
     const CONVERSAS = [{
@@ -6038,11 +5991,12 @@
         { t: 'Jornal do dia! Tá dando uma volta? Quem tem o losango rosa em cima tem história pra contar.', e: 'feliz' },
         { t: 'E se bater a pressa, o metrô ali no fim do calçadão leva direto para os cases.', e: 'neutro' }],
       opcoes: [{ r: 'Valeu, seu Antônio' }],
-    }, {
+    }, ...ORELHOES.map((o) => ({
       extra: true, fixo: true, orelhao: true, portraitHerllon: true, acaoPrompt: 'Ligar',
-      nome: 'Orelhão · Herllon Alves', p: ORELHAO_OBJ, pos: ORELHAO_POS, rot: 0, ang: 0, camFora: [0, 1],
+      idOrelhao: o.id, nome: 'Orelhão · Herllon Alves', p: o.obj, pos: o.pos, rot: o.rot, ang: o.rot,
+      camFora: [Math.sin(o.rot), Math.cos(o.rot)],
       falas: [
-        { t: 'Alô? Aqui é o Herllon! Que massa você ter ligado nesse orelhão. Curtiu a volta pela Esquina?', e: 'feliz' },
+        { t: o.fala1, e: 'feliz' },
         { t: 'Vamos fazer algo incrível juntos? Comece dizendo oi no meu LinkedIn ou manda um e-mail em herllon.alves@gmail.com.', e: 'feliz' },
       ],
       opcoes: [
@@ -6050,14 +6004,13 @@
         { r: 'Copiar e-mail', acao: 'copiarEmail' },
         { r: 'Desligar' },
       ],
-    }];
+    }))];
 
     // =============== Entrada ===============
     const teclas = new Set();
     let jogando = false, alvo = null, falarAoChegar = null, perto = null, pertoCao = null, promptRotulo = '';
     const $ = (id) => document.getElementById(id);
     const UI = {
-      inicio: $('inicio'), jogar: $('jogar'), dica: $('dica'), prompt: $('prompt'), dlg: $('dialogo'), nome: $('dlg-nome'), texto: $('dlg-texto'),
       inicio: $('inicio'), jogar: $('jogar'), dica: $('dica'), prompt: $('prompt'), dlg: $('dialogo'),
       portraitWrap: $('dlg-portrait-wrap'), portrait: $('dlg-portrait'),
       nome: $('dlg-nome'), texto: $('dlg-texto'),
@@ -6153,9 +6106,38 @@
 
     // =============== Diálogo ===============
     const dialogo = { aberto: false, npc: null, i: 0, mostrado: 0, digitando: false, opcoesEm: -1 };
+    function quadroCamOrelhao(npc, jPos) {
+      const n = npc.p.g.position, rot = npc.rot || 0;
+      const fora = new THREE.Vector3(Math.sin(rot), 0, Math.cos(rot));
+      const lat = new THREE.Vector3(Math.cos(rot), 0, -Math.sin(rot));
+      const jogLat = (jPos.x - n.x) * lat.x + (jPos.z - n.z) * lat.z;
+      const pontoCam = (esq) => n.clone().addScaledVector(fora, esq ? 1.82 : 2.12).addScaledVector(lat, esq ? -1.18 : 1.32);
+      const livreObs = (p) => {
+        const mx = n.x + (p.x - n.x) * .55, mz = n.z + (p.z - n.z) * .55;
+        return !obstaculos.some((o) => (o.topo ?? 99) > 1.2 && (
+          (p.x > o.x0 - .55 && p.x < o.x1 + .55 && p.z > o.z0 - .55 && p.z < o.z1 + .55) ||
+          (mx > o.x0 - .40 && mx < o.x1 + .40 && mz > o.z0 - .40 && mz < o.z1 + .40)
+        ));
+      };
+      let ladoEsq = jogLat > .35;
+      if (!livreObs(pontoCam(ladoEsq)) && livreObs(pontoCam(!ladoEsq))) ladoEsq = !ladoEsq;
+      return { n, fora, lat, jogLat, ladoEsq, cam: pontoCam(ladoEsq) };
+    }
     function abrirDialogo(n) {
       Object.assign(dialogo, { aberto: true, npc: n, i: 0 });
       teclas.clear(); alvo = null; falarAoChegar = null;
+      if (n.orelhao) {
+        const q = quadroCamOrelhao(n, jogador.g.position);
+        const camSinal = q.ladoEsq ? -1 : 1;
+        if (q.jogLat * camSinal > -.15) {
+          jogador.g.position.set(
+            q.n.x + q.fora.x * 1.18 - q.lat.x * camSinal * .42,
+            jogador.g.position.y,
+            q.n.z + q.fora.z * 1.18 - q.lat.z * camSinal * .42
+          );
+          colidir(jogador.g.position, .32);
+        }
+      }
       const alvoX = n.parceiro ? (n.pos[0] + n.parceiro.pos[0]) / 2 : n.pos[0];
       const alvoZ = n.parceiro ? (n.pos[1] + n.parceiro.pos[1]) / 2 : n.pos[1];
       jogador.g.rotation.y = Math.atan2(alvoX - jogador.g.position.x, alvoZ - jogador.g.position.z);
@@ -6233,7 +6215,6 @@
     function fecharDialogo() {
       const n = dialogo.npc;
       if (n?.p.face && n.p.exprs) n.p.face.map = n.p.exprs.neutro;
-      dialogo.aberto = false; dialogo.npc = null; UI.dlg.hidden = true; UI.dica.hidden = false; canvas.focus();
       dialogo.aberto = false; dialogo.npc = null; UI.dlg.hidden = true; UI.dica.hidden = false;
       UI.dlg.classList.remove('com-portrait'); UI.portraitWrap.hidden = true;
       portraitCtrl?.setFalando(false); portraitCtrl?.setAtivo(false);
@@ -6503,9 +6484,11 @@
         c.fillStyle = n.visto ? P.concreto.sombra : (n.extra ? P.ciano : P.choque); c.beginPath(); c.arc(MX(n.pos[0]), MZ(n.pos[1]), 3.2, 0, 7); c.fill();
         c.strokeStyle = P.tinta; c.lineWidth = 1; c.stroke();
       }
-      // ponto azul-LinkedIn com anel dourado para o orelhão interativo no minimapa
-      c.fillStyle = '#0A66C2'; c.beginPath(); c.arc(MX(ORELHAO_POS[0]), MZ(ORELHAO_POS[1]), 3.4, 0, 7); c.fill();
-      c.strokeStyle = P.sinal; c.lineWidth = 1.5; c.stroke();
+      // pontos azul-LinkedIn com anel dourado para os 4 orelhões interativos no minimapa
+      for (const o of ORELHOES) {
+        c.fillStyle = '#0A66C2'; c.beginPath(); c.arc(MX(o.pos[0]), MZ(o.pos[1]), 3.3, 0, 7); c.fill();
+        c.strokeStyle = P.sinal; c.lineWidth = 1.5; c.stroke();
+      }
       const j = jogador.g, r = j.rotation.y;
       c.save(); c.translate(MX(j.position.x), MZ(j.position.z)); c.rotate(-r + Math.PI);
       c.fillStyle = P.sinal; c.strokeStyle = P.tinta; c.beginPath(); c.moveTo(0, -5); c.lineTo(4, 4); c.lineTo(-4, 4); c.closePath(); c.fill(); c.stroke(); c.restore();
@@ -6627,10 +6610,10 @@
       if (dialogo.aberto && !dialogo.npc.saida) { // na saída a câmera fica atrás, olhando para a boca
         const n = dialogo.npc.p.g.position, baixo = !!dialogo.npc.caoNpc;
         if (dialogo.npc.orelhao) {
-          // enquadra o orelhão em 3/4 exibindo a concha, o telefone, os adesivos internos (LinkedIn) e o jogador
-          const ladoEsq = j.x > n.x + .35;
-          alvoCam = new THREE.Vector3(n.x + (ladoEsq ? -1.18 : 1.32), 1.88, n.z + (ladoEsq ? 1.82 : 2.12));
-          alvoOlhar = new THREE.Vector3(n.x + (ladoEsq ? .04 : -.06), 1.52, n.z + .08);
+          // enquadra qualquer orelhão em 3/4 conforme sua rotação, exibindo a concha, o telefone, os adesivos internos (LinkedIn) e o jogador
+          const q = quadroCamOrelhao(dialogo.npc, j);
+          alvoCam = q.cam; alvoCam.y = 1.88;
+          alvoOlhar = q.n.clone().addScaledVector(q.fora, .08).addScaledVector(q.lat, q.ladoEsq ? .04 : -.06); alvoOlhar.y = 1.52;
         } else if (dialogo.npc.parceiro) {
             const pa = dialogo.npc.parceiro.p.g.position;
             const foco = n.clone().add(pa).multiplyScalar(.5);
@@ -6972,8 +6955,8 @@
         }
         if (n.orelhao) {
           n.p.marcador.visible = !falando;
-          n.p.marcador.position.y = n.p.baseMarcador + (reduzMov ? 0 : Math.sin(t * 3.2) * .055);
-          n.p.marcador.rotation.y = t * 1.6;
+          n.p.marcador.position.y = n.p.baseMarcador + (reduzMov ? 0 : Math.sin(t * 3.2 + n.pos[0]) * .055);
+          n.p.marcador.rotation.y = t * 1.6 + n.pos[1] * .2;
           n.p.marcador.material.color.set(n.visto ? P.ciano : P.sinal);
           const cicloToque = t % 3.6;
           const tocando = !falando && !reduzMov && d < 7.5 && cicloToque < 1.05;
@@ -7048,8 +7031,7 @@
         }
         assar(cena);
         window.__esquina = {
-          VAGAS, ARTE, P, npcConvidado, BICHOS, BECOS, jogador, HISTORIAS, carros, PEDESTRES, abrirDialogo, iniciarCarinho, CORACOES, camera, cena, SAIDAS, AREAS, dialogo, trem,
-          VAGAS, ARTE, P, npcConvidado, BICHOS, BECOS, jogador, HISTORIAS, CONVERSAS, ORELHAO_OBJ, ORELHAO_POS, carros, PEDESTRES, abrirDialogo, iniciarCarinho, CORACOES, camera, cena, SAIDAS, AREAS, dialogo, trem,
+          VAGAS, ARTE, P, npcConvidado, BICHOS, BECOS, jogador, HISTORIAS, CONVERSAS, ORELHOES, ORELHAO_OBJ, ORELHAO_POS, carros, PEDESTRES, abrirDialogo, iniciarCarinho, CORACOES, camera, cena, SAIDAS, AREAS, dialogo, trem,
           puloJog, dispararPulo,
           definirCam: (y) => { camYaw = y; camYawAlvo = null; }, lerCam: () => camYaw, LOJA, anim: { CORRIDA, PASSO, BASE, JUNTAS, OSSO, amostra, JEITOS, pose, PULO_SOBE, PULO_APICE, PULO_CAI, PULO_POUSO }
         };

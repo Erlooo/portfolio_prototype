@@ -23,6 +23,16 @@ No computador: http://localhost:8765. No celular, na mesma rede Wi-Fi: http://IP
 
 Testado com Playwright (Chromium): andar, conversar, contador, CTA, carros andando, sem erros no console.
 
+## 4 Orelhões Cariocas estratégicos e temáticos pelo bairro (01/12/2026)
+
+- **Distribuição nos 4 quadrantes (`ORELHOES_CFG` e `ORELHOES` em `index.html`):** além do orelhão original na calçada sul, foram adicionados mais 3 orelhões espaçados entre si (`> 27 m` entre quaisquer dois, sem cruzar linha de visão durante o diálogo) e livres de toldos, postes, NPCs e rotas de pedestres/bichos (validado no Playwright: `0` sobreposições `Box3`, `0` colisões com pedestres e folga mínima `>= 1,60 m`):
+  - **Sul (`[11.35, 7.62]`, `rot = 0`):** Azul Telebrás + faixa amarela (`TEL 042`), ao lado do `CAFÉ 2000` e da `RECORDS`, com panfletos `CHAVEIRO 24H`, `FRETE MUDANCA` e `JOIA GUIOZA!`.
+  - **Calçadão / Norte (`[-7.35, -22.75]`, `rot = π/2`):** Laranja Telesp retrô + faixa creme (`TEL 019`), na praça de pedra portuguesa logo após o pilar azul do portal, com panfletos `AULA DE VIOLAO`, `DESENTUP 24 HORAS` e `BANCA ESQUINA`.
+  - **Oeste / Sudoeste (`[-25.35, 15.8]`, `rot = π/2`):** Amarelo-Ouro Telemar + faixa azul-marinho (`TEL 088`), na calçada externa oeste perto da loja de wargame (`HOBBY`) e da floricultura, com panfletos `DISK GAS`, `CONSERTO DE BIKE` e `WAR TABLE!`.
+  - **Leste / Rua do Túnel (`[29.55, -5.66]`, `rot = 0`):** Vermelho Clássico Carioca + faixa amarela (`TEL 104`), na entrada da rua do túnel ao lado da floricultura rumo ao `JOIA COMIDA`, com panfletos `CARRETO BAIRRO`, `CHAVEIRO 24 HORAS` e `JOIA GUIOZA!`.
+- **Consistência + variedade:** todos compartilham texturas-base (`ORELHAO_SHARED`) com os adesivos do **LinkedIn (`in`)** nas duas paredes internas e abrem o retrato 3D do Herllon (`● NA LINHA`) com saudação contextual ao ponto do bairro, botão `Abrir LinkedIn ↗` e `Copiar e-mail`, sem somar em `Histórias 0/6`.
+- **Minimapa e câmera generalizados (`desenharMapa`, `quadroCamOrelhao`, `abrirDialogo` e `posicionarCamera`):** os 4 pontos aparecem no minimapa em azul-LinkedIn com anel dourado, e a câmera 3/4 se orienta pela rotação de cada orelhão desviando automaticamente de postes e acomodando o jogador no lado oposto da lente para nunca tampar o aparelho.
+
 ## Controle de qualidade geral de assets PS1 + skill dedicada + Orelhão Carioca esférico (30/11/2026)
 
 - **Skill permanente de QA (`.agents/skills/esquina-ps1-asset-qa/SKILL.md`):** codifica o padrão de qualidade visual da Esquina PS1 (proibição de monolitos de 1 caixa, texturas 3 tons `NearestFilter`, ancoragem física, preservação de `rnd()`, checagem de colisão e validação obrigatória por close-up no Playwright).
