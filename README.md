@@ -23,6 +23,27 @@ No computador: http://localhost:8765. No celular, na mesma rede Wi-Fi: http://IP
 
 Testado com Playwright (Chromium): andar, conversar, contador, CTA, carros andando, sem erros no console.
 
+## Controle de qualidade geral de assets PS1 + skill dedicada + Orelhão Carioca esférico (30/11/2026)
+
+- **Skill permanente de QA (`.agents/skills/esquina-ps1-asset-qa/SKILL.md`):** codifica o padrão de qualidade visual da Esquina PS1 (proibição de monolitos de 1 caixa, texturas 3 tons `NearestFilter`, ancoragem física, preservação de `rnd()`, checagem de colisão e validação obrigatória por close-up no Playwright).
+- **Orelhão Carioca esférico (`criarOrelhao` em `index.html`):** remodelada a concha para uma esfera suavemente ovoide inclinada com abertura circular/oval contínua e friso fechado (`CatmullRomCurve3(..., true)`), eliminando as pontas no topo e na base, mantendo todas as propagandas internas curvadas (`in` LinkedIn, `CHAVEIRO 24H`, `FRETE`, `JOIA GUIOZA!`, `ESQUINA TEL`) e o aparelho telefônico encaixado por dentro.
+- **Varredura completa e reconstrução de todos os assets abaixo do padrão em `index.html`:**
+  - **Caixas de som PA do DJ (`criarCaixaSom`):** gabinete texturizado, 8 cantoneiras metálicas, alças laterais, baffle recuado, woofer 15" 3D côncavo com parafusos e calota central bombeando na batida da rádio, corneta tweeter com difusores, dutos bass-reflex, barra VU LED pulsante, pés emborrachados e cabo de áudio (mais upgrade das caixas internas do Karaokê).
+  - **Cavalete da loja de hobby (`WarTable`):** cavalete A-frame de madeira com dobradiças no topo, travas laterais de ferro, ponteira nos pés, canaleta com giz branco/rosa e lousa pixel-art nítida (`HOJE! WAR TABLE · 19H JOGUE`).
+  - **Caixa Eletrônico `BANCO 24H`:** cabine blindada com testeira vermelha iluminada, viseira de privacidade, tela acesa com menu `SAQUE / SALDO / PIX`, mesa inclinada com teclado PIN 3D, LED leitor verde piscando, saída de notas e comprovante.
+  - **Padrão de Energia da Casa nº 42 + caixa de correio:** mureta com pingadeira, eletroduto galvanizado com curva bengala e isolador, caixa metálica com dobradiças, cadeado amarelo, visor kWh, alerta `220V`, disjuntor inferior e caixa de correio vermelha com telhadinho e carta saindo.
+  - **Catracas do Metrô:** aço escovado com seta LED verde, fenda de bilhete, leitor por aproximação no topo, faixa luminosa e abas acrílicas ciano translúcidas.
+  - **Todos os 27 postes elétricos:** textura de concreto PS1 com faixa reflexiva amarela/escura, colarinho na base, cruzeta com 3 isoladores cerâmicos e mãos-francesas em V, transformador preso por abraçadeiras ao fuste com buchas e luminária pública acesa com braço curvo voltado para a via.
+  - **Telão dos cases e neons (`RADIO` e `PIX 24H`):** moldura metálica chanfrada, 3 refletores de outdoor acesos e passarela de manutenção no telão; `RADIO` reposicionado livre da placa da `RECORDS` com mãos-francesas metálicas e borda luminosa.
+  - **Fachadas, beco e skyline:** condensadoras de ar-condicionado split com grade circular, aletas e suportes em L; varais de sacada com fio, pregadores e roupas texturizadas; câmera de segurança com viseira e lente no beco de entregas; vasos das casas com `TX.terracota` e `TX.folhagem`; moitas do morro texturizadas; e trem do viaduto com portas duplas, ar-condicionado no teto, pantógrafo 3D e sanfonas entre vagões.
+
+## Orelhão brasileiro interativo (CTA + retrato 3D), cases sem senha e remoção do case de cartões (30/11/2026)
+
+- **Orelhão Chu II (`criarOrelhao` em `index.html`):** posicionado na calçada interna sul (`pos = [11.35, 7.62]`) encostado à parede lateral sul da `RECORDS`, ao lado do `CAFÉ 2000`, totalmente fora da rota de pedestres e bichos (folga mínima validada de `0,87 m`, `0` colisões) e sem alterar a semente da cidade (`rnd()`). Modelado na estética PS1 com concha ovoide azul Telebrás + faixa amarela e emblema telefônico, forro acústico creme, borda espessa com friso escuro, pedestal tubular curvo com sapata parafusada, aparelho de cartão indutivo com visor LCD verde (`LIGUE!`), teclado 3×4, cartão telefônico espetado, prateleira metálica, monofone 3D animado com cabo espiralado e ondas de toque, além de **propagandas de rua curvadas por dentro da concha** (`CHAVEIRO 24H`, `FRETE & MUDANÇA` com tirinhas picotadas, `JOIA GUIOZA!`, placa `ESQUINA TEL`) com destaque para o **logo oficial do LinkedIn (`in`)** dos dois lados internos.
+- **Diálogo de ligação com retrato 3D vivo (`montarPortraitHerllon` em `assets/js/herllon-head-3d.js`):** interagir com o orelhão (`Ligar [E]` ou clique, marcado no minimapa e sem somar em `Histórias 0/6`) abre o diálogo com Herllon exibindo **somente sua cabeça 3D opção 6** enquadrada num retrato estilo RPG/codec (`● NA LINHA`), com aceno ao falar, piscadas naturais e acompanhamento de cursor, trazendo o CTA *"Vamos fazer algo incrível juntos? Comece dizendo oi."* com botão **`Abrir LinkedIn ↗`**, **`Copiar e-mail`** (`herllon.alves@gmail.com`) e **`Desligar`**.
+- **Remoção total da senha dos cases:** excluído `assets/js/auth.js`, removido o modal de senha em `cases.html` (mantendo o salvamento de aba/rolagem ao voltar) e retiradas as referências `auth.js` e `body.locked` dos 5 cases (`smart-checkout.html`, `pix-compliance.html`, `bradesco-sinistro.html`, `crypto-checkout-zonasul.html` e `wartable.html`). Todos os cases agora abrem direto.
+- **Remoção completa do case de emissão/fornecedor de cartões:** excluído `card-issuing.html`, removido o card oculto e traduções `ci-*` de `cases.html`, removido o slide do telão e o NPC correspondente de `index.html`, com contador e camadas da rádio ajustados para `Histórias 0/6` (6 camadas até `completa`).
+
 ## Auditoria e alinhamento de postes e lampiões fora dos toldos (30/11/2026)
 
 - **Rua do túnel (`index.html`, `postes`):** movidas as duas fileiras de postes de `z = ±5,7` (que atravessavam o toldo da `FLORES` e a marquise de telha do `JOIA COMIDA`) para a borda do meio-fio em `z = ±3,8` (`[28.5, -3.8], [35, -3.8], [41.5, -3.8]` e `[29.8, 3.8], [38.5, 3.8]`), no mesmo recuo de calçada das demais ruas e sem bloquear a entrada do `JOIA COMIDA`.
@@ -39,6 +60,11 @@ Testado com Playwright (Chromium): andar, conversar, contador, CTA, carros andan
 - **Cabelo opção 6 (`assets/js/herllon-head-3d.js`, `modelos/herllon_cabeca.png` e `modelos/herllon_cabeca_pisca.png`):** substituído o antigo topete por franja repicada inspirada na `apresentadora_jornal`, coroa facetada com pontinhas sutis em 3 tons (`#1A1527`/`#262038`/`#37304E`), nuca fechada continuamente atrás da orelha e o mullet discreto extraído da malha real de `prefeita.dae`.
 - **Presença ampliada no hero:** cabeça 3D aumentada de `290px` para `410px` no desktop (`330px` em tablet e `220px` visível no mobile), câmera aproximada (`z = 3,78`), halo dourado suave integrado à onda do hero e reação sincronizada (`talkPulse()`) a cada troca de fala ou clique na cabeça.
 - **Introdução como balão de diálogo de game (`cases.html`):** posicionamento atualizado para *"Product Builder que lidera com visão de design · 10+ anos em produtos"* (sem menções à Transfero na bio/diálogo), reunindo os 3 blocos no chat bubble (`01 / 03` Impacto, `02 / 03` Estratégia e `03 / 03` Como penso produto) com digitação rápida em `requestAnimationFrame`, botão `Continuar ▸`, atalho `Ler tudo` e tradução `PT` / `EN`. A antiga seção separada `#manifesto` foi removida para economizar rolagem e levar direto do hero aos cases (`#work`).
+
+## Contêiner de lixo no beco da cozinha (30/11/2026)
+
+- A lixeira de modelo externo (com a tampa solta apoiada na frente) virou um contêiner de rodinha de 240 L feito em código: verde em três tons com nervuras, estêncil "LIXO Nº 07", lambe-lambe de "DISK ENTULHO", tag de spray, adesivo rosa "ゴミ" (lixo) e adesivo de coração na lateral, rodas com eixo, alça, tampa aberta para trás encostada na parede e sacos pretos transbordando, com mais um no chão. `lixeira_aberta` e `lixeira_tampa` saíram do pré-carregamento; o quintal continua com a lixeira fechada.
+- Os glifos japoneses da fonte (ようこそ, ニュース, ゴミ) agora carregam no início, junto com os latinos.
 
 ## Portal do calçadão e banca de jornal refeitos (30/11/2026)
 
@@ -89,7 +115,7 @@ Testado com Playwright (Chromium): andar, conversar, contador, CTA, carros andan
 
 ## Nomes brasileiros e factíveis para todo o elenco de NPCs (30/11/2026)
 
-- **Elenco 100% brasileiro em `index.html`:** removidos os nomes japoneses e apelidos fantasiosos de todos os NPCs (`HISTORIAS`, `CONVERSAS` e o vira-lata ciborgue): **Camila** (conveniência — Pix), **Seu Cláudio** e **Dona Tereza** (portão da casa 42 — Smart Checkout), **Rafael** (rádio do bairro), **Fernanda** (caixa eletrônico — Card Issuing), **Ricardo** (carro batido — Bradesco Seguros), **Dona Marlene** (caixa do mercado — Crypto Checkout), **Lucas** (jogador de wargame — WarTable), **Paçoca** (vira-lata ciborgue do bairro) e **Seu Antônio** (jornaleiro da banca).
+- **Elenco 100% brasileiro em `index.html`:** removidos os nomes japoneses e apelidos fantasiosos de todos os NPCs (`HISTORIAS`, `CONVERSAS` e o vira-lata ciborgue): **Camila** (conveniência — Pix), **Seu Cláudio** e **Dona Tereza** (portão da casa 42 — Smart Checkout), **Rafael** (rádio do bairro), **Ricardo** (carro batido — Bradesco Seguros), **Dona Marlene** (caixa do mercado — Crypto Checkout), **Lucas** (jogador de wargame — WarTable), **Paçoca** (vira-lata ciborgue do bairro) e **Seu Antônio** (jornaleiro da banca).
 
 ## Case Smart Checkout no portão da Casa nº 42 (30/11/2026)
 
@@ -113,8 +139,8 @@ Testado com Playwright (Chromium): andar, conversar, contador, CTA, carros andan
 ## Páginas de cases idênticas à produção (`herllon.com`) (30/11/2026)
 
 - **`cases.html` substituída pela página inicial de produção do `herllon.com`:** layout, tipografia (`Outfit` / `JetBrains Mono`), canvas orgânico no hero, avatar, manifesto, abas `Contratado` / `Autoral` com cards full-bleed e montagens 3D, carrossel de depoimentos, CTA e seletor `PT / EN` importados diretamente da produção, adicionando apenas o botão discreto `← Rua` na barra flutuante para voltar à rua 3D (`index.html`).
-- **Os 6 cases completos de produção integrados localmente:** `smart-checkout.html`, `pix-compliance.html`, `bradesco-sinistro.html`, `crypto-checkout-zonasul.html`, `wartable.html` e `card-issuing.html`, junto com `assets/css/case.css` e `assets/js/` (`auth.js`, `lang.js`, `case.js`, `case-suggester.js`, `analytics.js`), carregando as imagens diretamente de `https://herllon.com/assets/images/`.
-- **Navegação direta a partir da rua 3D:** cada NPC de história (`HISTORIAS` em `index.html`) agora abre diretamente a página do seu case (`${n.id}.html`), enquanto as saídas (túnel, metrô, DJ Kumo e botões de atalho) abrem `cases.html`; os links `Voltar` / `Voltar para Home` dos cases e do gate de senha retornam para `cases.html`.
+- **Os 5 cases completos de produção integrados localmente:** `smart-checkout.html`, `pix-compliance.html`, `bradesco-sinistro.html`, `crypto-checkout-zonasul.html` e `wartable.html`, junto com `assets/css/case.css` e `assets/js/` (`lang.js`, `case.js`, `case-suggester.js`, `analytics.js`, `herllon-head-3d.js`), carregando as imagens diretamente de `https://herllon.com/assets/images/`.
+- **Navegação direta a partir da rua 3D:** cada NPC de história (`HISTORIAS` em `index.html`) abre diretamente a página do seu case (`${n.id}.html`) sem bloqueio de senha, enquanto as saídas (túnel, metrô, Rafael e botões de atalho) abrem `cases.html`.
 
 ## Tráfego no túnel com ciclagem de modelos e calçadas ampliadas (30/11/2026)
 
@@ -256,7 +282,7 @@ Método de construção tirado da engenharia reversa dos NPCs de aventura 3D de 
 ## Pontos de atenção
 
 - Os números vêm da página inicial de produção. Há duas divergências no próprio site: Smart Checkout aparece como 2022 na home e 2024 no case; WarTable aparece como "3 sistemas de jogo" na home e "50+" no case.
-- As páginas de case no herllon.com têm o bloqueio por senha do próprio site.
+- As páginas de case locais abrem diretamente sem bloqueio por senha.
 - As imagens dos cards vêm direto do herllon.com; ao publicar no mesmo domínio, trocar para caminho relativo.
 - Os modelos 3D e texturas ficam em `./modelos/` e exigem servidor HTTP local (como `python -m http.server 8765`) por conta do carregamento via `fetch`/`TextureLoader`.
 - Duas ferramentas editando o `index.html` ao mesmo tempo (Claude Code e Antigravity) já misturaram versões: trechos antigos voltaram intercalados com os novos e quebraram a sintaxe. Recarregar o arquivo antes de cada edição e, se possível, dividir por trecho (ex.: uma cuida dos becos, a outra das casas).

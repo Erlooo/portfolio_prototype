@@ -1209,49 +1209,7 @@
 
   <div class="cases-panel is-active" id="panel-work">
   <div class="cases-grid">
-      <!-- 01: CARD ISSUING - VENDOR EVALUATION (hidden) -->
-      <a class="case-card case-card--purple" href="card-issuing.html" style="display:none">
-        <div class="case-body">
-          <div class="case-meta">
-            <span>2026</span>
-            <span class="case-meta-dot"></span>
-            <span data-i18n="ci-meta-type">Estratégico</span>
-          </div>
-          <div class="case-title">Card Issuing: Migração Sob Pressão</div>
-          <p class="case-desc" data-i18n="ci-desc">
-            Avaliação de fornecedores para substituição emergencial do provedor de cartões antes do shutdown contratual. REAP vs Gnosis Pay: uma decisão entre inovação Web3 e continuidade de serviço.
-          </p>
-          <div class="case-stats">
-            <div class="case-stat">
-              <div class="case-stat-number">2</div>
-              <div class="case-stat-label" data-i18n="ci-stat1">candidatos avaliados</div>
-            </div>
-            <div class="case-stat">
-              <div class="case-stat-number">30/05</div>
-              <div class="case-stat-label" data-i18n="ci-stat2">prazo de shutdown</div>
-            </div>
-          </div>
-          <div class="case-tags">
-            <span class="case-tag">Vendor Evaluation</span>
-            <span class="case-tag">Web3</span>
-            <span class="case-tag">Compliance</span>
-          </div>
-          <div class="case-footer">
-            <span class="case-cta">
-              <span data-i18n="cta">Ver case completo</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </span>
-          </div>
-        </div>
-        <div class="case-thumb" style="--glow: rgba(125, 98, 251, 0.4);">
-          <div class="case-montage" data-project="issuing">
-            <div class="montage-screen screen--horizontal" data-pos="0" style="background: #ddd8cf; width: 280px; height: 160px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.08);"></div>
-            <div class="montage-screen screen--vertical" data-pos="1" style="background: #c8c2b8; width: 120px; height: 220px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.08);"></div>
-          </div>
-        </div>
-      </a>
-
-      <!-- 02: SMART CHECKOUT -->
+      <!-- 01: SMART CHECKOUT -->
       <a class="case-card case-card--indigo" href="smart-checkout.html">
         <div class="card-info">
           <p class="card-meta">Bemobi · 2022</p>
@@ -1532,10 +1490,6 @@
       'bs-title':      'Seguro de Automóvel sem Burocracia',
       'zs-title':      'Checkout Cripto no Varejo',
       'wt-title':      'WarTable',
-      'ci-meta-type':  'Estratégico',
-      'ci-desc':       'Liderando a análise de vendors e a arquitetura de produto para uma solução de emissão de cartões em escala. Decisões estratégicas de infraestrutura que viabilizaram novos modelos de negócio fintech.',
-      'ci-stat1':      'escopo de atuação',
-      'ci-stat2':      'nível de decisão',
       'ct-meta-type':  'Autonomia',
       'ct-desc':       'Automatização de processos manuais críticos para operações B2B. Redução de 60% no tempo de processamento e eliminação de erros humanos em fluxos de alta complexidade.',
       'ct-stat1':      'tempo de processo',
@@ -1622,10 +1576,6 @@
       'bs-title':      'Seguro de Automóvel sem Burocracia',
       'zs-title':      'Checkout Cripto no Varejo',
       'wt-title':      'WarTable',
-      'ci-meta-type':  'Strategic',
-      'ci-desc':       'Leading vendor analysis and product architecture for a global card issuance solution. Strategic infrastructure decisions that enabled new fintech business models.',
-      'ci-stat1':      'scope of action',
-      'ci-stat2':      'decision level',
       'ct-meta-type':  'Autonomy',
       'ct-desc':       'Automation of critical manual processes for B2B operations. 60% reduction in processing time and elimination of human error in high-complexity flows.',
       'ct-stat1':      'process time',
@@ -1990,143 +1940,8 @@
     }
   })();
 
-  // Case auth gate (intercepts card clicks, shows modal on index)
+  // Save active tab & scroll position when opening a case (open access, no password gate)
   (function() {
-    const PASSWORD = '2241';
-    const AUTH_KEY = 'portfolio_auth_v1';
-
-    const css = `
-      #idx-auth-overlay {
-        position: fixed; inset: 0; z-index: 10000;
-        background: rgba(245,241,234,0.8);
-        backdrop-filter: blur(8px) saturate(120%);
-        -webkit-backdrop-filter: blur(8px) saturate(120%);
-        display: flex; align-items: center; justify-content: center;
-        opacity: 0; pointer-events: none;
-        transition: opacity 0.35s cubic-bezier(0.4,0,0.2,1);
-      }
-      #idx-auth-overlay.open { opacity: 1; pointer-events: all; }
-      .idx-auth-modal {
-        width: calc(100% - 40px); max-width: 360px;
-        background: #fff; border: 1px solid rgba(0,0,0,0.08);
-        border-radius: 24px; padding: 40px 36px; text-align: center;
-        box-shadow: 0 8px 48px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
-        transform: translateY(12px);
-        transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
-      }
-      #idx-auth-overlay.open .idx-auth-modal { transform: translateY(0); }
-      .idx-auth-logo {
-        font-family: var(--display); font-size: 1.35rem; font-weight: 800;
-        letter-spacing: -0.03em; color: #1a1a1a; margin-bottom: 4px;
-      }
-      .idx-auth-title {
-        font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.2em;
-        color: var(--accent); font-weight: 700; margin-bottom: 28px;
-      }
-      .idx-auth-input {
-        width: 100%; background: #f5f1ea; border: 1px solid rgba(0,0,0,0.1);
-        border-radius: 12px; padding: 14px; color: #1a1a1a;
-        font-size: 1rem; text-align: center; letter-spacing: 0.4em;
-        outline: none; transition: all 0.2s; margin-bottom: 16px;
-        font-family: var(--mono);
-      }
-      .idx-auth-input::placeholder { color: rgba(0,0,0,0.25); letter-spacing: 0.15em; }
-      .idx-auth-input:focus {
-        border-color: var(--accent);
-        box-shadow: 0 0 0 3px var(--accent-bg);
-        background: #fff;
-      }
-      .idx-auth-btn {
-        width: 100%; background: var(--accent); color: #fff; border: none;
-        border-radius: 12px; padding: 14px; font-weight: 800;
-        font-size: 0.78rem; cursor: pointer; transition: all 0.2s;
-        text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 10px;
-        font-family: var(--font-body);
-      }
-      .idx-auth-btn:hover { opacity: 0.88; transform: translateY(-1px); }
-      .idx-auth-cancel {
-        width: 100%; background: transparent; color: #999;
-        border: 1px solid rgba(0,0,0,0.1); border-radius: 12px; padding: 12px;
-        font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em;
-        cursor: pointer; transition: all 0.2s; font-weight: 600;
-        font-family: var(--font-body);
-      }
-      .idx-auth-cancel:hover { color: #1a1a1a; border-color: rgba(0,0,0,0.2); }
-      .idx-auth-error {
-        color: #e53e3e; font-size: 0.7rem; height: 16px;
-        opacity: 0; transition: opacity 0.2s; margin-top: -8px; margin-bottom: 12px;
-        font-weight: 500;
-      }
-      .idx-auth-error.visible { opacity: 1; }
-      @media (max-width: 600px) {
-        #idx-auth-overlay { align-items: flex-end; }
-        .idx-auth-modal {
-          width: 100%; max-width: 100%; border-radius: 24px 24px 0 0;
-          padding: 32px 20px 48px; transform: translateY(100%);
-        }
-        #idx-auth-overlay.open .idx-auth-modal { transform: translateY(0); }
-      }
-    `;
-
-    const styleEl = document.createElement('style');
-    styleEl.textContent = css;
-    document.head.appendChild(styleEl);
-
-    const overlay = document.createElement('div');
-    overlay.id = 'idx-auth-overlay';
-    overlay.innerHTML = `
-      <div class="idx-auth-modal">
-        <div class="idx-auth-logo">Herllon Alves</div>
-        <div class="idx-auth-title">Acesso Restrito</div>
-        <input type="password" class="idx-auth-input" id="idx-auth-pass" placeholder="••••" autocomplete="current-password">
-        <div class="idx-auth-error" id="idx-auth-error">Senha incorreta.</div>
-        <button class="idx-auth-btn" id="idx-auth-submit">Entrar</button>
-        <button class="idx-auth-cancel" id="idx-auth-cancel">Cancelar</button>
-      </div>
-    `;
-    document.body.appendChild(overlay);
-
-    let targetHref = null;
-    const input  = document.getElementById('idx-auth-pass');
-    const btn    = document.getElementById('idx-auth-submit');
-    const cancel = document.getElementById('idx-auth-cancel');
-    const errEl  = document.getElementById('idx-auth-error');
-
-    function open(href) {
-      targetHref = href;
-      input.value = '';
-      errEl.classList.remove('visible');
-      overlay.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      setTimeout(() => input.focus(), 100);
-    }
-    function close() {
-      overlay.classList.remove('open');
-      document.body.style.overflow = '';
-      targetHref = null;
-    }
-    function validate() {
-      if (input.value === PASSWORD) {
-        sessionStorage.setItem(AUTH_KEY, 'true');
-        overlay.style.transition = 'opacity 0.3s';
-        overlay.style.opacity = '0';
-        setTimeout(() => { window.location.href = targetHref; }, 300);
-      } else {
-        errEl.classList.add('visible');
-        input.style.borderColor = '#e53e3e';
-        input.value = '';
-        setTimeout(() => {
-          errEl.classList.remove('visible');
-          input.style.borderColor = '';
-        }, 2500);
-      }
-    }
-
-    btn.addEventListener('click', validate);
-    cancel.addEventListener('click', close);
-    input.addEventListener('keydown', e => { if (e.key === 'Enter') validate(); if (e.key === 'Escape') close(); });
-    overlay.addEventListener('click', e => { if (e.target === overlay) close(); });
-
     function saveReturnState() {
       const activeTab = document.querySelector('.cases-tab.is-active');
       if (activeTab) {
@@ -2136,12 +1951,7 @@
     }
 
     document.querySelectorAll('a.case-card').forEach(card => {
-      card.addEventListener('click', e => {
-        saveReturnState();
-        if (sessionStorage.getItem(AUTH_KEY)) return;
-        e.preventDefault();
-        open(card.href);
-      });
+      card.addEventListener('click', saveReturnState);
     });
   })();
 

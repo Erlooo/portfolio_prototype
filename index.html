@@ -74,6 +74,29 @@
       background: var(--choque);
     }
 
+    .btn.linkedin {
+      background: #0A66C2;
+      color: var(--papel);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn.linkedin .in-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      background: var(--papel);
+      color: #0A66C2;
+      border-radius: 3px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-weight: 900;
+      font-size: 13px;
+      line-height: 1;
+      letter-spacing: -.04em;
+    }
+
     #topo {
       position: fixed;
       top: 12px;
@@ -158,6 +181,10 @@
       z-index: 6;
     }
 
+    #dialogo.com-portrait {
+      width: min(720px, calc(100vw - 32px));
+    }
+
     #dialogo::before {
       content: "";
       position: absolute;
@@ -168,10 +195,74 @@
       border-top: 0;
     }
 
+    #dlg-corpo {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    #dlg-conteudo {
+      flex: 1;
+      min-width: 0;
+    }
+
+    #dlg-portrait-wrap {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #dlg-portrait {
+      width: 112px;
+      height: 112px;
+      border: 3px solid var(--tinta);
+      border-radius: 8px;
+      background: radial-gradient(circle at 50% 42%, #FFF9EB 0%, #F4E4BE 72%, #E8D2A2 100%);
+      box-shadow: 3px 3px 0 var(--tinta);
+      overflow: hidden;
+      position: relative;
+    }
+
+    #dlg-portrait::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(26, 20, 38, .045) 3px 4px);
+      pointer-events: none;
+    }
+
+    #dlg-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      letter-spacing: .08em;
+      background: var(--tinta);
+      color: var(--sinal);
+      padding: 2px 7px;
+      border-radius: 4px;
+      line-height: 1.2;
+    }
+
+    #dlg-status i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3DE88A;
+      display: inline-block;
+      box-shadow: 0 0 6px #3DE88A;
+    }
+
     #dlg-nome {
       margin: 0 0 6px;
       font-size: 14px;
       color: var(--choque-texto);
+    }
+
+    #dialogo.com-portrait #dlg-nome {
+      color: #0A66C2;
     }
 
     #dlg-texto {
@@ -260,6 +351,19 @@
         width: 110px;
         height: 86px;
       }
+
+      #dlg-corpo {
+        gap: 12px;
+      }
+
+      #dlg-portrait {
+        width: 82px;
+        height: 82px;
+      }
+
+      #dlg-texto {
+        font-size: 16px;
+      }
     }
   </style>
 </head>
@@ -277,16 +381,24 @@
   <p id="dica" hidden>WASD ou setas: corre. Espaço: pula. E: falar ou carinho. Quem tem o losango rosa em cima tem uma
     história.</p>
   <div id="mapa-box" hidden><canvas id="mapa" width="150" height="118" aria-hidden="true"></canvas>
-    <p id="contador">Histórias 0/7</p>
+    <p id="contador">Histórias 0/6</p>
   </div>
   <button class="btn" id="prompt" type="button" hidden>Falar <kbd>E</kbd></button>
 
   <div id="dialogo" role="dialog" aria-labelledby="dlg-nome" hidden>
-    <p id="dlg-nome"></p>
-    <p id="dlg-texto" aria-hidden="true"></p>
-    <p id="dlg-leitor" class="sr" aria-live="polite"></p>
-    <div id="dlg-opcoes"></div>
-    <p id="dlg-dica">Enter para continuar. Esc para sair.</p>
+    <div id="dlg-corpo">
+      <div id="dlg-portrait-wrap" hidden>
+        <div id="dlg-portrait" aria-label="Retrato 3D de Herllon Alves"></div>
+        <span id="dlg-status"><i aria-hidden="true"></i>NA LINHA</span>
+      </div>
+      <div id="dlg-conteudo">
+        <p id="dlg-nome"></p>
+        <p id="dlg-texto" aria-hidden="true"></p>
+        <p id="dlg-leitor" class="sr" aria-live="polite"></p>
+        <div id="dlg-opcoes"></div>
+        <p id="dlg-dica">Enter para continuar. Esc para sair.</p>
+      </div>
+    </div>
   </div>
 
   <div id="inicio">
@@ -315,6 +427,7 @@
     import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
     import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
     import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+    import { montarPortraitHerllon } from './assets/js/herllon-head-3d.js';
 
     // =============== Paleta Esquina ===============
     const P = {
@@ -336,7 +449,7 @@
     const rnd = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
     const escolher = (arr) => arr[(rnd() * arr.length) | 0];
 
-    await Promise.race([document.fonts.load('16px "DotGothic16"'), new Promise(r => setTimeout(r, 2500))]);
+    await Promise.race([document.fonts.load('16px "DotGothic16"', 'Aaようこそニュースゴミ'), new Promise(r => setTimeout(r, 2500))]); // latinos e os japoneses dos letreiros
 
     // =============== Materiais e texturas ===============
     const rampa = new THREE.DataTexture(new Uint8Array([95, 175, 255]), 3, 1, THREE.RedFormat);
@@ -531,7 +644,7 @@
       'cachorro', 'gaivota', 'gaviao', 'sapo',
     ];
     const LISTA_OBJS = [
-      'lixeira', 'lixeira_aberta', 'lixeira_tampa',
+      'lixeira', // a aberta e a tampa saíram: o beco da cozinha tem contêiner feito em código
     ];
     const LISTA_TEXS = [
       'herllon_br.png', 'mika_br.png', 'seujorge_br.png', 'donanair_br.png', 'djkumo_flamengo_br.png',
@@ -769,8 +882,33 @@
         LOJA.montar(g, w, h, d, cor, texF, nome, loja, Math.round(Math.abs(mid * 131 + L.parede * 17)) + 1); // térreo recuado com interior, letreiro e franja
       }
       for (let i = 0; i < Math.floor(w / 3); i++) if (rnd() < .55) {
-        const ac = malha(rbox(.7, .45, .4, .05), toon(P.creme.meio));
-        ac.position.set(-w / 2 + 1 + rnd() * (w - 2), 4.9 + Math.floor(rnd() * Math.max(1, (h - 6) / 2)) * 2, d / 2 + .22); g.add(ac);
+        const ax = -w / 2 + 1 + rnd() * (w - 2), ay = 4.9 + Math.floor(rnd() * Math.max(1, (h - 6) / 2)) * 2;
+        if (!predio.mAC) {
+          const tAC = tex(32, 24, (x) => {
+            px(x, '#EDE4D2', 0, 0, 32, 24); px(x, '#FFF7E8', 0, 0, 32, 2); px(x, '#C4B69F', 0, 21, 32, 3);
+            px(x, '#B6A896', 0, 0, 1, 24); px(x, '#B6A896', 31, 0, 1, 24);
+            // grade circular do ventilador à esquerda
+            px(x, '#2A2540', 3, 3, 16, 16);
+            for (let yy = -7; yy <= 7; yy++) for (let xx = -7; xx <= 7; xx++) {
+              const d2 = xx * xx + yy * yy;
+              if (d2 <= 46) px(x, d2 <= 8 ? '#6E6884' : ((xx + yy) % 2 ? '#3A3550' : '#4E4968'), 11 + xx, 11 + yy);
+            }
+            for (let ry = 4; ry <= 18; ry += 3) px(x, '#9E96AC', 3, ry, 16, 1);
+            // painel de marca + aletas laterais à direita
+            px(x, '#3A55A0', 22, 4, 7, 2);
+            for (let ry = 9; ry <= 19; ry += 2) px(x, '#8F8478', 22, ry, 7, 1);
+          }, false);
+          const mLado = toon(null, TX.metal('#D9CEBA')), mTopo = toon(null, TX.metal('#F2E9D8')), mBase = toon('#9B8F80');
+          predio.mAC = [mLado, mLado, mTopo, mBase, toon(null, tAC), mBase];
+          predio.mSupAC = toon(null, TX.metal('#4C4860'));
+        }
+        const acG = new THREE.Group(); acG.position.set(ax, ay, d / 2 + .22);
+        acG.add(malha(rbox(.72, .46, .38), predio.mAC));
+        for (const sx of [-.24, .24]) {
+          const bH = malha(rbox(.04, .04, .42), predio.mSupAC); bH.position.set(sx, -.25, -.02); acG.add(bH);
+          const bV = malha(rbox(.04, .28, .04), predio.mSupAC); bV.position.set(sx, -.36, -.20); acG.add(bV);
+        }
+        g.add(acG);
       }
       // volume na fachada: cornija a cada dois andares, pilares no térreo, sacadas
       const mCorn = toon(cor.luz), mPilar = toon(cor.sombra);
@@ -781,7 +919,25 @@
         const laje = malha(rbox(bw, .12, .8), mb); laje.position.set(bx, y, d / 2 + .4); g.add(laje);
         const gr = malha(rbox(bw, .55, .05), mg); gr.position.set(bx, y + .33, d / 2 + .78); g.add(gr);
         for (const s of [-1, 1]) { const gl = malha(rbox(.05, .55, .8), mg); gl.position.set(bx + s * bw / 2, y + .33, d / 2 + .4); g.add(gl); }
-        if (rnd() < .5) { const roupa = malha(rbox(bw * .7, .4, .02), toon(escolher([P.neonRosa, P.ciano, P.limao, P.papel]))); roupa.position.set(bx, y + .9, d / 2 + .5); g.add(roupa); }
+        if (rnd() < .5) {
+          const corR = escolher([P.neonRosa, P.ciano, P.limao, P.papel]);
+          predio.texRoupa ??= new Map();
+          if (!predio.texRoupa.has(corR)) {
+            const cEsc = misturar(corR, '#3B2462', .28), cLuz = misturar(corR, '#FFFFFF', .28);
+            predio.texRoupa.set(corR, tex(24, 16, (x) => {
+              px(x, corR, 0, 0, 24, 16);
+              px(x, cLuz, 3, 0, 3, 15); px(x, cLuz, 14, 0, 3, 15);
+              px(x, cEsc, 8, 1, 2, 14); px(x, cEsc, 19, 1, 2, 14);
+              px(x, P.papel, 0, 12, 24, 2); px(x, cEsc, 0, 15, 24, 1);
+            }, false));
+          }
+          const rg = new THREE.Group(); rg.position.set(bx, y + .92, d / 2 + .52);
+          const fioR = malha(rbox(bw * .92, .016, .016), mg, false); fioR.position.y = .21; rg.add(fioR);
+          const pano1 = malha(rbox(bw * .38, .42, .025), toon(null, predio.texRoupa.get(corR))); pano1.position.set(-bw * .18, 0, 0); pano1.rotation.x = .08; rg.add(pano1);
+          const pano2 = malha(rbox(bw * .26, .34, .025), toon(null, predio.texRoupa.get(corR))); pano2.position.set(bw * .20, .03, .01); pano2.rotation.x = -.06; rg.add(pano2);
+          for (const pxP of [-bw * .32, -bw * .04, bw * .10, bw * .30]) { const pg = malha(rbox(.025, .06, .03), toon(P.sinal), false); pg.position.set(pxP, .22, 0); rg.add(pg); }
+          g.add(rg);
+        }
       }
       // letreiro em pé, perpendicular à fachada
       if (loja && rnd() < .55) {
@@ -1077,7 +1233,21 @@
         karaoke: (g, U, zb) => {
           const tela = texT('letra', 48, 28, (c) => { px(c, '#2B1B4A', 0, 0, 48, 28); px(c, '#5B2A86', 0, 0, 48, 8); px(c, P.neonCiano, 6, 14, 30, 2); px(c, P.choque, 6, 14, 18, 2); px(c, P.papel, 6, 19, 26, 2); px(c, '#FFD23F', 38, 3, 6, 3); });
           por(g, caixa(Math.min(1.8, U - .8), 1.0, .06), luz(tela), 0, 1.6, zb + .05);
-          for (const s of [-1, 1]) por(g, caixa(.4, .7, .35), toon(null, texT('caixaSom', 16, 24, (c) => { px(c, '#1A1426', 0, 0, 16, 24); for (const [b, rr] of [[6, 4], [17, 3]]) { px(c, '#3A3550', 8 - rr, b - rr, rr * 2, rr * 2); px(c, '#1A1426', 7, b - 1, 2, 2); } })), s * (U / 2 - .3), .51, zb + .2);
+          for (const s of [-1, 1]) {
+            const mCxK = toon(null, TX.metal('#26223A'));
+            por(g, caixa(.42, .72, .36), [mCxK, mCxK, mCxK, mCxK, toon(null, texT('caixaSomK', 32, 48, (c) => {
+              px(c, '#1E1A2E', 0, 0, 32, 48); px(c, '#3C3654', 1, 1, 30, 46); px(c, '#181426', 3, 3, 26, 42);
+              // tweeter + barra VU no topo
+              px(c, '#2E2942', 8, 5, 16, 8); px(c, '#585272', 11, 7, 10, 4); px(c, '#2EE6D6', 14, 8, 4, 2);
+              // woofer 3 tons com borda e calota central
+              for (let yy = -9; yy <= 9; yy++) for (let xx = -9; xx <= 9; xx++) {
+                const d2 = xx * xx + yy * yy;
+                if (d2 <= 82) px(c, d2 <= 12 ? '#5A5572' : d2 <= 48 ? '#2A2540' : d2 <= 66 ? '#464160' : '#141020', 16 + xx, 27 + yy);
+              }
+              px(c, '#100C1A', 7, 40, 6, 3); px(c, '#100C1A', 19, 40, 6, 3); // dutos bass-reflex
+              px(c, P.sinal, 12, 44, 8, 1);
+            })), mCxK], s * (U / 2 - .3), .52, zb + .2);
+          }
           por(g, cil(.012, .012, 1.2, 6), toon(null, TX.metal('#C9C4D6')), .5, .76, zb + .45); por(g, cil(.03, .025, .12, 8), toon('#1A1426'), .5, 1.4, zb + .45);
         },
         barbearia: (g, U, zb, zf) => {
@@ -1730,12 +1900,54 @@
         por(helice, cil(.05, .05, .04, 8), toon(P.concreto.luz), 0, 0, .01).rotation.x = Math.PI / 2;
         for (let k = -2; k <= 2; k++) por(ex, caixa(.72, .025, .025), toon(P.concreto.luz), 0, k * .14, .1);
         ANIM_BECOS.push((t) => { helice.rotation.z = -t * 6; });
-        // lixeira aberta com a tampa em pé, encostada na frente e apoiada no piso (antes ela atravessava o chão)
-        const lix = instanciarOBJ('lixeira_aberta', 'textura_lixeira.png', 1.0); lix.position.set(XE + .52, Y, ZF + .45); g.add(lix);
-        const tampa = instanciarOBJ('lixeira_tampa', 'textura_lixeira.png', 1.0); tampa.rotation.set(1.15, .35, 0, 'YXZ');
-        const bt = new THREE.Box3().setFromObject(tampa, true);
-        tampa.position.set(XE + .6 - (bt.min.x + bt.max.x) / 2, Y + .003 - bt.min.y, ZF + .85 - bt.min.z); g.add(tampa);
-        bloq.push([XE, XE + 1.05, ZF, ZF + 1.4]);
+        // contêiner de lixo de rodinha da prefeitura (240 L), feito em código no lugar do modelo de fora: verde em três tons com
+        // nervuras, estêncil "LIXO Nº 07", lambe-lambe de "DISK ENTULHO", tag de spray e adesivo rosa de ゴミ (lixo); tampa aberta para
+        // trás encostada na parede, sacos pretos transbordando e mais um saco no chão
+        {
+          const GL = { L: ['#..', '#..', '#..', '#..', '###'], I: ['###', '.#.', '.#.', '.#.', '###'], X: ['#.#', '#.#', '.#.', '#.#', '#.#'], O: ['###', '#.#', '#.#', '#.#', '###'],
+            N: ['#.#', '###', '###', '###', '#.#'], 0: ['###', '#.#', '#.#', '#.#', '###'], 7: ['###', '..#', '.#.', '.#.', '.#.'], D: ['##.', '#.#', '#.#', '#.#', '##.'],
+            S: ['###', '#..', '###', '..#', '###'], K: ['#.#', '#.#', '##.', '#.#', '#.#'], E: ['###', '#..', '##.', '#..', '###'], T: ['###', '.#.', '.#.', '.#.', '.#.'],
+            U: ['#.#', '#.#', '#.#', '#.#', '###'], H: ['#.#', '#.#', '###', '#.#', '#.#'] };
+          const letras = (x, txt, a, b, cor, k = 1) => [...txt].forEach((ch, i) => (GL[ch] || []).forEach((l, yy) => [...l].forEach((c, xx) => { if (c === '#') px(x, cor, a + (i * 4 + xx) * k, b + yy * k, k, k); })));
+          const chapa = (x) => { px(x, '#2F8F4E', 0, 0, 64, 96); px(x, '#46A862', 0, 0, 64, 5); px(x, '#226B3B', 0, 86, 64, 10); for (let a = 4; a < 64; a += 12) px(x, '#3B9C58', a, 6, 2, 78); };
+          const texFrente = tex(64, 96, (x) => {
+            chapa(x); letras(x, 'LIXO', 17, 10, P.papel, 2); letras(x, 'N 07', 25, 24, '#DDEFE2');
+            px(x, '#EDE8DC', 3, 40, 31, 26); px(x, '#CFC7B5', 3, 64, 31, 2); letras(x, 'DISK', 11, 43, P.tinta); letras(x, 'ENTULHO', 5, 51, P.tinta); px(x, '#E03A3A', 6, 59, 25, 3); // lambe-lambe
+            for (let i = 0; i < 14; i++) { px(x, P.choque, 38 + i, 74 - Math.round(i * .7), 2, 1); px(x, P.tinta, 44 + (i >> 1), 82 - i, 1, 1); } // tag de spray
+          }, false);
+          const texLado = tex(64, 96, (x) => {
+            chapa(x); const G = LOJA.textoPixel('ゴミ', P.tinta, 1);
+            px(x, P.choque, 12, 28, G.width + 6, 24); px(x, P.papel, 14, 30, G.width + 2, 20); x.drawImage(G, 15, 31); // adesivo rosa: ゴミ (lixo)
+            px(x, P.ciano, 22, 60, 18, 10); px(x, P.papel, 27, 62, 3, 2); px(x, P.papel, 32, 62, 3, 2); px(x, P.papel, 27, 64, 8, 3); px(x, P.papel, 29, 67, 4, 1); // adesivo de coração
+          }, false);
+          const cont = new THREE.Group(); cont.position.set(XE + .5, Y, ZF + .42); cont.rotation.y = .12; g.add(cont);
+          const W = .58, D = .66, H = .96, geoC = new THREE.BoxGeometry(W, H, D), pc = geoC.attributes.position;
+          for (let i = 0; i < pc.count; i++) if (pc.getY(i) < 0) { pc.setX(i, pc.getX(i) * .9); pc.setZ(i, pc.getZ(i) * .9); } // afunila para baixo
+          geoC.computeVertexNormals();
+          const mL = toon(null, texLado), mVE = toon('#226B3B');
+          por(cont, geoC, [mL, mL, toon('#0F2A1A'), mVE, toon(null, texFrente), mL], 0, H / 2 + .1, 0); // corpo sobre as rodas
+          por(cont, caixa(W + .06, .05, D + .06), mVE, 0, H + .08, 0); // borda
+          for (const s of [-1, 1]) {
+            const r = por(cont, cil(.1, .1, .05, 12), toon('#2A2540'), s * (W / 2 - .01), .1, -D / 2 + .08); r.rotation.z = Math.PI / 2;
+            por(cont, cil(.035, .035, .06, 8), toon(P.concreto.meio), s * (W / 2 - .01), .1, -D / 2 + .08).rotation.z = Math.PI / 2;
+            por(cont, caixa(.08, .1, .08), mVE, s * .19, .05, D / 2 - .1); // pé da frente
+            por(cont, caixa(.04, .1, .04), mVE, s * .2, H + .05, -D / 2 - .03); // braço da alça
+          }
+          por(cont, cil(.02, .02, W - .02, 6), toon('#2A2540'), 0, .1, -D / 2 + .08).rotation.z = Math.PI / 2; // eixo
+          por(cont, cil(.018, .018, W - .08, 8), mVE, 0, H + .1, -D / 2 - .05).rotation.z = Math.PI / 2; // alça
+          const tampaG = new THREE.Group(); tampaG.position.set(0, H + .12, -D / 2 - .02); tampaG.rotation.x = -1.68; cont.add(tampaG); // aberta para trás, encostada na parede
+          por(tampaG, caixa(W + .08, .045, D + .06), [mVE, mVE, toon('#3B9C58'), toon('#2A7F45'), mVE, mVE], 0, 0, (D + .06) / 2);
+          const mSaco = toon('#2B2838'), mNo = toon('#3A3550');
+          for (const [sx, sy, sz, e] of [[-.1, H + .1, .05, 1], [.13, H + .07, -.08, .9], [.02, H + .16, -.12, .8]]) {
+            const s = por(cont, new THREE.SphereGeometry(.2 * e, 10, 8), mSaco, sx, sy, sz); s.scale.set(1, .72, .9);
+            por(cont, new THREE.ConeGeometry(.045 * e, .09 * e, 6), mNo, sx + .02, sy + .15 * e, sz);
+          }
+          const chao = por(cont, new THREE.SphereGeometry(.17, 10, 8), mSaco, W / 2 + .2, .14, .12); chao.scale.set(1.1, .8, .95);
+          por(cont, new THREE.ConeGeometry(.04, .08, 6), mNo, W / 2 + .24, .29, .1);
+          const sb = new THREE.Mesh(new THREE.PlaneGeometry(.95, .85), new THREE.MeshBasicMaterial({ color: P.tinta, transparent: true, opacity: .26, depthWrite: false }));
+          sb.rotation.x = -Math.PI / 2; sb.position.set(.12, .012, 0); cont.add(sb);
+        }
+        bloq.push([XE, XE + 1.15, ZF, ZF + .95]);
         // engradados de cerveja na parede esquerda
         for (let k = 0; k < 3; k++) por(g, caixa(.36, .3, .5), k === 1 ? mEngV : mEngA, XE + .22, Y + .15 + k * .3, -.3, (k - 1) * .06);
         for (let k = 0; k < 2; k++) por(g, caixa(.36, .3, .5), mEngV, XE + .22, Y + .15 + k * .3, .25, k * .1);
@@ -1844,10 +2056,16 @@
         pacote(g, XD - .35, Y, -1.75, .5, .4, .5, .1); pacote(g, XD - .33, Y + .4, -1.73, .42, .3, .4, -.15);
         envelope(g, XD - .3, Y + .7, -1.7, .5);
         bloq.push([XD - .62, XD, ZF, -1.45]);
-        const cam = new THREE.Group(); cam.position.set(XE + .08, Y + 3.25, .9); cam.rotation.y = .8; g.add(cam); // câmera de segurança
-        por(cam, caixa(.06, .06, .14), mT, 0, 0, .04);
-        por(cam, caixa(.16, .14, .34), toon(P.papel), 0, -.07, .22).rotation.x = .35;
-        const led = por(cam, caixa(.03, .03, .02), basico({ color: '#FF3D3D' }), .04, -.15, .38);
+        const cam = new THREE.Group(); cam.position.set(XE + .06, Y + 3.25, .9); cam.rotation.y = .8; g.add(cam); // câmera de segurança com suporte articulado, viseira e lente
+        const mCamM = toon(null, TX.metal('#E8E2D8')), mCamE = toon(null, TX.metal('#343048'));
+        por(cam, caixa(.14, .14, .03), mCamE, 0, 0, .015); // base na parede
+        por(cam, cil(.022, .022, .16, 6), mCamE, 0, -.02, .09).rotation.x = Math.PI / 2; // braço
+        const cabCam = new THREE.Group(); cabCam.position.set(0, -.06, .20); cabCam.rotation.x = .32; cam.add(cabCam);
+        por(cabCam, caixa(.15, .13, .30), mCamM, 0, 0, 0);
+        por(cabCam, caixa(.17, .025, .36), mCamE, 0, .072, .03); // viseira superior de chuva
+        por(cabCam, cil(.048, .052, .04, 10), mCamE, 0, -.005, .155).rotation.x = Math.PI / 2; // anel da lente
+        por(cabCam, cil(.032, .032, .02, 8), basico({ color: '#1A2444' }), 0, -.005, .172).rotation.x = Math.PI / 2;
+        const led = por(cabCam, caixa(.022, .022, .016), basico({ color: '#FF3D3D' }), .045, .038, .155);
         ANIM_BECOS.push((t) => { led.visible = Math.floor(t * 1.4) % 2 === 0; });
         fio(g, V(XE, Y + 3.4, -.8), V(XD, Y + 3.5, .9), .3);
         return null;
@@ -2290,8 +2508,8 @@
             zz: .48, yE: 3.04, yD: 3.18, queda: .20,
             pecas: [
               { t: .19, w: .50, h: .46, tex: texCamList, modo: 'pin', span: .12, corPin: 2 },
-              { t: .44, w: .34, h: .36, tex: texPanoV,   modo: 'pin', span: .13, corPin: 3 },
-              { t: .67, w: .40, h: .38, tex: texBermudaV,modo: 'pin', span: .13, corPin: 0 },
+              { t: .44, w: .34, h: .36, tex: texPanoV, modo: 'pin', span: .13, corPin: 3 },
+              { t: .67, w: .40, h: .38, tex: texBermudaV, modo: 'pin', span: .13, corPin: 0 },
               { t: .87, w: .50, h: .48, tex: texCamTime, modo: 'cabide', corCab: '#FFF2D6' },
             ],
             sobras: [.31, .56],
@@ -2299,9 +2517,9 @@
           {
             zz: 1.32, yE: 2.90, yD: 3.18, queda: .20,
             pecas: [
-              { t: .16, w: .44, h: .62, tex: texJeansV,  modo: 'pin', span: .13, corPin: 0 },
-              { t: .40, w: .18, h: .23, tex: texMeiaA,   modo: 'meias', corPin: 1 },
-              { t: .63, w: .52, h: .48, tex: texCamSol,  modo: 'cabide', corCab: '#2EE6D6' },
+              { t: .16, w: .44, h: .62, tex: texJeansV, modo: 'pin', span: .13, corPin: 0 },
+              { t: .40, w: .18, h: .23, tex: texMeiaA, modo: 'meias', corPin: 1 },
+              { t: .63, w: .52, h: .48, tex: texCamSol, modo: 'cabide', corCab: '#2EE6D6' },
               { t: .85, w: .44, h: .58, tex: texToalhaV, modo: 'pin', span: .16, corPin: 0 },
             ],
             sobras: [.28, .52, .74],
@@ -2466,12 +2684,14 @@
 
       function vasoPlanta(g, x, y, z, grande = false) {
         const v = new THREE.Group(); v.position.set(x, y, z); g.add(v);
-        const mBarro = toon('#B5603E'), mF1 = toon('#4E8F47'), mF2 = toon('#7DBA5A');
+        const mBarro = toon(null, TX.terracota()), mF1 = toon(null, TX.folhagem('#4E8F47', '#356E34', '#7DBA5A')), mF2 = toon(null, TX.folhagem('#6CA856', '#4E8F47', '#A2D474'));
         const sc = grande ? 1.15 : .85;
         por(v, cil(.17 * sc, .12 * sc, .28 * sc, 8), mBarro, 0, .14 * sc, 0);
-        por(v, new THREE.IcosahedronGeometry(.22 * sc, 0), mF1, 0, .38 * sc, 0);
-        por(v, new THREE.IcosahedronGeometry(.14 * sc, 0), mF2, .08 * sc, .46 * sc, .06 * sc);
-        por(v, caixa(.06, .06, .06), toon(r() < .5 ? P.choque : P.sinal), -.08 * sc, .48 * sc, .1 * sc);
+        por(v, cil(.185 * sc, .18 * sc, .045 * sc, 8), mBarro, 0, .275 * sc, 0); // borda do vaso
+        por(v, cil(.155 * sc, .155 * sc, .02 * sc, 8), toon(null, TX.terra()), 0, .29 * sc, 0);
+        por(v, new THREE.IcosahedronGeometry(.22 * sc, 1), mF1, 0, .40 * sc, 0);
+        por(v, new THREE.IcosahedronGeometry(.14 * sc, 1), mF2, .08 * sc, .48 * sc, .06 * sc);
+        por(v, caixa(.06, .06, .06), toon(r() < .5 ? P.choque : P.sinal), -.08 * sc, .50 * sc, .1 * sc);
       }
 
       function antenaECaixa(g, xAnt, xCx, yTopo, zBack) {
@@ -2564,7 +2784,13 @@
           g.add(folhaPortao);
           const texNum = tex(24, 16, (x) => { px(x, '#2D4B8E', 0, 0, 24, 16); px(x, P.papel, 1, 1, 22, 14); px(x, '#2D4B8E', 2, 2, 20, 12); centralizar(x, '42', 24, 3, P.papel, 10); }, false);
           por(g, caixa(.26, .18, .04), [mT, mT, mT, mT, toon(null, texNum), mT], xPortao + wPortao / 2, 1.32, zMuro + .13);
-          por(g, caixa(.16, .22, .12), toon('#D9473B'), xPortao - wPortao / 2, 1.18, zMuro + .14); // caixa de correio
+          const gCor = new THREE.Group(); gCor.position.set(xPortao - wPortao / 2, 1.18, zMuro + .14); g.add(gCor); // caixa de correio metálica com aba, fenda e carta
+          const mCorM = toon(null, TX.metal('#D9473B')), mCorE = toon(null, TX.metal('#9E2E28'));
+          por(gCor, caixa(.18, .22, .12), mCorM, 0, 0, 0);
+          por(gCor, caixa(.21, .035, .15), mCorE, 0, .12, .01).rotation.x = .18; // telhadinho contra chuva
+          por(gCor, caixa(.12, .022, .014), mT, 0, .06, .062); // fenda de cartas
+          por(gCor, caixa(.09, .05, .01), toon(P.papel), .01, .055, .082).rotation.x = .45; // envelope branco aparecendo
+          por(gCor, caixa(.028, .028, .018), toon(P.sinal), .055, -.05, .064); // fechadura dourada
           // vasos na varanda e antena/caixa d'água atrás
           vasoPlanta(g, xPortao + wPortao / 2 + .45, .16, zFrente + .45, true);
           vasoPlanta(g, w / 2 - .55, .16, zFrente + .4, false);
@@ -2696,15 +2922,54 @@
     const tabuleiro = malha(new THREE.BoxGeometry(3.6, .9, 190), [mConcL, mConcL, mConcM, mConcS, mConcM, mConcM]); tabuleiro.position.set(44.25, 6.45, 0); cena.add(tabuleiro);
     for (const s of [-1, 1]) { const pa = malha(new THREE.BoxGeometry(.2, .6, 190), mConcM); pa.position.set(44.25 + s * 1.7, 7.2, 0); cena.add(pa); }
     for (let z = 7.4; z < 92; z += 10.2) for (const s of [-1, 1]) { const pi = malha(new THREE.BoxGeometry(2.8, 6, .8), [mConcM, mConcM, mConcL, mConcS, mConcM, mConcM]); pi.position.set(44.25, 3, s * z); cena.add(pi); }
-    const texVagao = tex(64, 16, (x) => {
-      px(x, P.papel, 0, 0, 64, 16); px(x, P.ciano, 0, 11, 64, 2); px(x, P.concreto.sombra, 0, 15, 64, 1);
-      for (let i = 3; i < 60; i += 9) { px(x, P.tinta, i, 3, 6, 6); px(x, '#47708F', i + 1, 4, 4, 4); px(x, '#9CC6E0', i + 1, 4, 2, 1); }
-    });
-    const texFrenteTrem = tex(16, 16, (x) => { px(x, P.papel, 0, 0, 16, 16); px(x, P.tinta, 2, 3, 12, 6); px(x, '#47708F', 3, 4, 10, 4); px(x, P.ciano, 0, 11, 16, 2); px(x, P.sinal, 2, 13, 2, 1); px(x, P.sinal, 12, 13, 2, 1); });
+    const texVagao = tex(128, 32, (x) => {
+      px(x, '#EDE8DF', 0, 0, 128, 32); px(x, '#FFF9EE', 0, 0, 128, 3);
+      px(x, P.ciano, 0, 21, 128, 4); px(x, '#1C5BC0', 0, 25, 128, 2);
+      px(x, '#6E6884', 0, 27, 128, 5); // saia metálica inferior
+      // 3 conjuntos de portas duplas + janelas com reflexo diagonal
+      for (const pxD of [18, 58, 98]) {
+        px(x, '#C8C0D0', pxD, 4, 12, 23); px(x, P.tinta, pxD + 6, 4, 1, 23);
+        px(x, P.tinta, pxD + 1, 6, 4, 10); px(x, '#47708F', pxD + 2, 7, 2, 8);
+        px(x, P.tinta, pxD + 7, 6, 4, 10); px(x, '#47708F', pxD + 8, 7, 2, 8);
+      }
+      for (const wx of [4, 34, 46, 74, 86, 114]) {
+        px(x, P.tinta, wx, 6, 10, 11); px(x, '#3A5E7C', wx + 1, 7, 8, 9);
+        px(x, '#8CC0DE', wx + 2, 8, 4, 2); px(x, '#5882A3', wx + 2, 10, 6, 2);
+      }
+    }, false);
+    const texFrenteTrem = tex(32, 32, (x) => {
+      px(x, '#EDE8DF', 0, 0, 32, 32); px(x, '#C8C0D0', 0, 0, 32, 3);
+      px(x, P.tinta, 4, 4, 24, 3); px(x, P.sinal, 8, 5, 16, 1); // letreiro de destino
+      px(x, P.tinta, 3, 8, 26, 11); px(x, '#3A5E7C', 5, 10, 22, 7); px(x, '#9CC6E0', 6, 11, 8, 2);
+      px(x, P.ciano, 0, 21, 32, 4); px(x, '#1C5BC0', 0, 25, 32, 2);
+      px(x, '#2B273C', 0, 27, 32, 5);
+      px(x, '#FFE666', 4, 23, 5, 3); px(x, '#FFE666', 23, 23, 5, 3); // faróis
+      px(x, '#FF3D5A', 10, 23, 2, 2); px(x, '#FF3D5A', 20, 23, 2, 2); // lanternas
+    }, false);
     const trem = new THREE.Group(); trem.visible = false; trem.position.set(44.25, 8.25, 0); cena.add(trem);
+    const mTremTeto = toon(null, TX.metal('#C4BED2')), mTremEsc = toon(null, TX.metal('#343048'));
     for (const k of [-1, 0, 1]) {
-      const lados = toon(null, texVagao), frente = toon(null, texFrenteTrem);
-      const vg = malha(new THREE.BoxGeometry(2.6, 2.4, 10.4), [lados, lados, mConcL, toon(P.tinta), frente, frente]); vg.position.z = k * 10.7; trem.add(vg);
+      const lados = toon(null, texVagao), frenteT = toon(null, texFrenteTrem);
+      const vg = malha(new THREE.BoxGeometry(2.6, 2.35, 10.2), [lados, lados, mTremTeto, mTremEsc, frenteT, frenteT]);
+      vg.position.z = k * 10.7; trem.add(vg);
+      // 2 unidades de ar-condicionado no teto + truques inferiores
+      for (const dz of [-2.8, 2.8]) {
+        const acT = malha(rbox(1.5, .28, 2.1), mTremTeto, false); acT.position.set(0, 1.30, k * 10.7 + dz); trem.add(acT);
+        const bg = malha(rbox(2.1, .35, 1.8), mTremEsc, false); bg.position.set(0, -1.25, k * 10.7 + dz); trem.add(bg);
+      }
+      if (k === 0) { // pantógrafo articulado no vagão central
+        const pG = new THREE.Group(); pG.position.set(0, 1.22, 0);
+        for (const s of [-1, 1]) {
+          const b1 = malha(rbox(.06, .75, .06), mTremEsc, false); b1.position.set(s * .32, .32, -.18); b1.rotation.x = .55; pG.add(b1);
+          const b2 = malha(rbox(.06, .75, .06), mTremEsc, false); b2.position.set(s * .32, .85, -.18); b2.rotation.x = -.55; pG.add(b2);
+        }
+        const barraP = malha(rbox(1.25, .06, .16), toon(P.sinal), false); barraP.position.set(0, 1.15, -.36); pG.add(barraP);
+        trem.add(pG);
+      }
+    }
+    // sanfonas de acoplamento entre vagões
+    for (const zSanf of [-5.35, 5.35]) {
+      const sf = malha(rbox(2.1, 2.05, .56), mTremEsc, false); sf.position.set(0, -.05, zSanf); trem.add(sf);
     }
     // morro com o túnel: dois maciços e a verga acima da boca; as faces de dentro são as paredes do túnel
     function texArrimo(rx, ry) { // muro de arrimo em placas, com dreno escorrido e musgo no alto
@@ -2728,9 +2993,13 @@
     }
     const verga = malha(new THREE.BoxGeometry(10, 2.9, 7), [mConcM, toon(null, texArrimo(2, .8)), mGrama, mTeto, mTunel, mTunel]); verga.position.set(53, 6.05, 0); cena.add(verga); predios.push(verga);
     const topoMorro = malha(new THREE.BoxGeometry(12.4, .6, 62), mGrama); topoMorro.position.set(53.8, 7.8, 0); cena.add(topoMorro);
+    const mMoitaA = toon(null, TX.folhagem('#6E8F4E', '#4A6E38', '#96BA68'));
+    const mMoitaB = toon(null, TX.folhagem('#86A85A', '#5D8042', '#B2D47C'));
     for (let i = 0; i < 14; i++) {
       const tam = 1.2 + rnd() * 1.8, mz = -28 + rnd() * 56, mx = 49 + rnd() * 9;
-      const moita = malha(new THREE.IcosahedronGeometry(tam, 0), toon(rnd() < .5 ? '#6E8F4E' : '#86A85A')); moita.position.set(mx, 8.1 + tam * .5, mz); cena.add(moita);
+      const moita = malha(new THREE.IcosahedronGeometry(tam, 1), rnd() < .5 ? mMoitaA : mMoitaB);
+      moita.scale.set(1.1, .78, 1.1);
+      moita.position.set(mx, 8.0 + tam * .42, mz); cena.add(moita);
     }
     for (const s of [-1, 1]) { objeto(rbox(.6, 5.2, .6), mConcL, 47.7, 2.6, s * 3.8); bloqueio(47.4, 48, s < 0 ? -4.1 : 3.5, s < 0 ? -3.5 : 4.1); }
     objeto(rbox(.6, .6, 8.2), mConcL, 47.7, 4.9, 0);
@@ -3055,8 +3324,44 @@
     bloco(-4.3, -0.7, 3.4, 9, -42, -36, [mConcM, mConcM, mConcL, toon(P.creme.meio), mConcL, mConcM], P.concreto.luz);
     bloco(-4.3, -0.7, 0, 3.4, -42, -39.6, [mConcM, mConcM, mConcL, mConcS, toon(null, texPlataformas), mConcM]);
     const luzSaguao = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4), basico({ color: '#FFF7D6', side: THREE.DoubleSide })); luzSaguao.rotation.x = Math.PI / 2; luzSaguao.position.set(-2.5, 3.38, -37.8); cena.add(luzSaguao);
-    for (const xc of [-3.9, -2.5, -1.1]) {
-      objeto(rbox(.3, 1, 1), mConcL, xc, .66, -38.4); objeto(rbox(.3, .06, .9), basico({ color: P.ciano }), xc, 1.19, -38.4);
+    // catracas do metrô em aço escovado com leitor por aproximação, seta LED verde e abas acrílicas ciano
+    const texFrenteCatraca = tex(24, 48, (x) => {
+      px(x, '#B6B2C8', 0, 0, 24, 48); px(x, '#D5D2E4', 2, 0, 3, 48); px(x, '#7D7894', 19, 0, 5, 48);
+      // visor LED frontal com seta verde de passagem liberada
+      px(x, P.tinta, 4, 6, 16, 14);
+      px(x, '#28E888', 11, 8, 2, 9); px(x, '#28E888', 9, 10, 6, 2); px(x, '#28E888', 7, 12, 10, 2);
+      // fenda de bilhete + painel de manutenção
+      px(x, P.tinta, 7, 24, 10, 2); px(x, P.ciano, 8, 24, 8, 1);
+      px(x, '#68637E', 4, 30, 16, 14); px(x, '#9A95B0', 5, 31, 14, 12);
+    }, false);
+    const texLeitorCatraca = tex(24, 24, (x) => {
+      px(x, '#18243E', 0, 0, 24, 24); px(x, P.ciano, 2, 2, 20, 20); px(x, '#18243E', 4, 4, 16, 16);
+      px(x, '#3FF7FF', 7, 8, 10, 8); px(x, P.papel, 9, 10, 6, 4); // ícone cartão aproximação
+    }, false);
+    const mInox = toon(null, TX.metal('#BEB9CF')), mInoxEsc = toon(null, TX.metal('#444058'));
+    const mAcrilico = new THREE.MeshBasicMaterial({ color: P.ciano, transparent: true, opacity: .42, side: THREE.DoubleSide, depthWrite: false });
+    const mFrenteCat = basico({ map: texFrenteCatraca });
+    for (const [idxC, xc] of [-3.9, -2.5, -1.1].entries()) {
+      const gc = new THREE.Group(); gc.position.set(xc, .16, -38.4); cena.add(gc);
+      const addC = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => { const m = malha(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); gc.add(m); return m; };
+      addC(rbox(.32, .08, 1.06), mInoxEsc, 0, .04, 0); // rodapé escuro
+      addC(rbox(.28, .92, 1.0), [mInox, mInox, mInox, mInoxEsc, mFrenteCat, mFrenteCat], 0, .54, 0);
+      addC(rbox(.30, .05, 1.02), mInoxEsc, 0, 1.02, 0); // tampo superior escuro
+      addC(rbox(.20, .02, .92), basico({ color: P.ciano }), 0, 1.055, 0); // faixa luminosa no topo
+      // leitor inclinado na frente
+      const lt = new THREE.Mesh(new THREE.PlaneGeometry(.19, .19), basico({ map: texLeitorCatraca }));
+      lt.position.set(0, 1.06, .36); lt.rotation.x = -Math.PI / 2 + .22; lt.userData.semAssar = true; gc.add(lt);
+      // abas acrílicas laterais em cada vão (deixando o corredor transitável com visual de metrô moderno!)
+      if (idxC < 2) {
+        const aba = new THREE.Mesh(rbox(.32, .56, .025), mAcrilico);
+        aba.position.set(.29, .62, -.06); aba.rotation.y = .28; aba.userData.semAssar = true; gc.add(aba);
+        addC(rbox(.33, .03, .035), mInox, .29, .90, -.06, 0, .28, 0); // friso superior da aba
+      }
+      if (idxC > 0) {
+        const aba = new THREE.Mesh(rbox(.32, .56, .025), mAcrilico);
+        aba.position.set(-.29, .62, -.06); aba.rotation.y = -.28; aba.userData.semAssar = true; gc.add(aba);
+        addC(rbox(.33, .03, .035), mInox, -.29, .90, -.06, 0, -.28, 0);
+      }
       bloqueio(xc - .15, xc + .15, -38.9, -37.9);
     }
     objeto(rbox(6, 1.5, .25), [mPortal, mPortal, mPortal, mPortal, toon(null, texMetro), mPortal], -2.5, 5.2, -35.85);
@@ -3207,21 +3512,124 @@
     maquinaBebidas(-11.7, 19.6, Math.PI, TEMAS_MAQ[0], 3); maquinaBebidas(-10.6, 19.6, Math.PI, TEMAS_MAQ[1], 5);
     coletaSeletiva(-9.2, 19.7, Math.PI);
     bloqueio(-12.25, -10.05, 19.2, 20.0); bloqueio(-10.0, -8.4, 19.45, 20.0);
-    // padrão de energia no muro da casa nº 42 (Smart Checkout)
-    const texEnergia = tex(48, 64, (x) => {
-      px(x, P.concreto.luz, 0, 0, 48, 64); px(x, P.tinta, 4, 4, 40, 14); centralizar(x, 'ENERGIA', 48, 5, P.sinal, 10);
-      for (let i = 0; i < 3; i++) { px(x, P.tinta, 7 + i * 12, 24, 10, 10); px(x, P.papel, 9 + i * 12, 26, 6, 6); px(x, '#E03A3A', 11 + i * 12, 27, 2, 3); }
-      px(x, P.concreto.sombra, 4, 40, 40, 2); px(x, P.concreto.sombra, 21, 46, 6, 11);
-    }, false);
-    objeto(rbox(.76, 1.24, .34, .05), frenteMat(texEnergia, P.concreto), 12.12, .78, 19.86, Math.PI); bloqueio(11.68, 12.54, 19.60, 20.10);
-    // caixa eletrônico (Card Issuing)
-    const texATM = tex(40, 64, (x) => {
-      px(x, P.creme.meio, 0, 0, 40, 64); px(x, P.tinta, 4, 4, 32, 12); centralizar(x, 'ATM 24H', 40, 6, P.sinal, 9);
-      px(x, P.tinta, 6, 20, 28, 18); px(x, '#3E6585', 8, 22, 24, 14); px(x, P.ciano, 10, 24, 12, 2); px(x, P.papel, 10, 28, 18, 1); px(x, P.papel, 10, 31, 14, 1);
-      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) px(x, P.concreto.sombra, 9 + c * 5, 42 + r * 4, 4, 3);
-      px(x, P.tinta, 26, 43, 8, 2); px(x, P.tinta, 26, 52, 8, 2);
-    });
-    objeto(rbox(1, 2, .75, .06), frenteMat(texATM, P.creme), 25.55, 1.16, -9.5, -Math.PI / 2); bloqueio(25.1, 26, -10.1, -8.9);
+    // padrão de energia residencial brasileiro no muro da casa nº 42 (Smart Checkout):
+    // mureta de concreto com pingadeira, caixa metálica com visor de relógio kWh, cadeado amarelo, disjuntor e eletroduto com bengala
+    {
+      const gE = new THREE.Group(); gE.position.set(12.12, .16, 19.86); gE.rotation.y = Math.PI; cena.add(gE);
+      const addE = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => { const m = malha(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); gE.add(m); return m; };
+      const mAlv = toon(null, TX.concreto('#BFB6C9')), mAlvE = toon(null, TX.concreto('#8F85A1'));
+      const mCxMet = toon(null, TX.metal('#8C94A8')), mCxEsc = toon(null, TX.metal('#464B5E'));
+      const mGalv = toon(null, TX.metal('#A8AEBE'));
+      // base e corpo de concreto do padrão + pingadeira no topo
+      addE(rbox(.82, .12, .40), mAlvE, 0, .06, 0);
+      addE(rbox(.76, 1.18, .34), mAlv, 0, .71, 0);
+      addE(rbox(.86, .07, .42), toon(null, TX.concreto(P.concreto.luz)), 0, 1.33, .01);
+      // eletroduto galvanizado subindo com curva bengala e isolador no topo
+      const curvaElet = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-.22, 1.34, -.04), new THREE.Vector3(-.22, 2.35, -.04),
+        new THREE.Vector3(-.22, 2.66, .04), new THREE.Vector3(-.22, 2.54, .18),
+      ]);
+      gE.add(malha(new THREE.TubeGeometry(curvaElet, 12, .026, 6, false), mGalv));
+      addE(new THREE.CylinderGeometry(.044, .044, .05, 6), mCxEsc, -.22, 1.39, -.04); // bucha de entrada
+      addE(new THREE.CylinderGeometry(.035, .04, .07, 6), toon('#7D4B3A'), -.22, 2.48, -.10); // isolador cerâmico
+      // caixa metálica do relógio de luz com moldura, dobradiças, visor do medidor e selo 220V
+      const texMedidor = tex(64, 72, (x, W, H) => {
+        px(x, '#7D859A', 0, 0, W, H); px(x, '#A6AEBF', 2, 2, W - 4, 2); px(x, '#4A5064', 0, H - 3, W, 3);
+        px(x, '#596076', 3, 4, W - 6, H - 8); px(x, '#8F97AC', 5, 6, W - 10, H - 12);
+        // plaquinha superior ENERGIA
+        px(x, P.tinta, 7, 8, 50, 11); centralizar(x, 'ENERGIA', W, 9, P.sinal, 9);
+        // visor de vidro do relógio kWh
+        px(x, P.tinta, 9, 23, 46, 26); px(x, '#243448', 11, 25, 42, 22);
+        px(x, '#D8E8F2', 13, 27, 38, 18); px(x, '#FFFFFF', 14, 28, 12, 2); // vidro
+        // 5 dígitos do contador kWh
+        px(x, P.tinta, 17, 30, 30, 6);
+        for (let i = 0; i < 5; i++) px(x, i === 4 ? '#E03A3A' : P.papel, 19 + i * 5, 31, 3, 4);
+        // disco metálico giratório com risquinho vermelho
+        px(x, '#5C6478', 16, 39, 32, 3); px(x, '#E03A3A', 30, 39, 4, 3);
+        // triângulo amarelo de alerta elétrico 220V
+        px(x, P.tinta, 10, 53, 14, 12); px(x, P.sinal, 11, 54, 12, 10);
+        px(x, P.tinta, 16, 55, 2, 4); px(x, P.tinta, 15, 58, 4, 2); px(x, P.tinta, 17, 59, 2, 4);
+        escrever(x, '220V', 28, 54, P.tinta, 9);
+      }, false);
+      addE(rbox(.56, .66, .06), mCxEsc, 0, .92, .175);
+      const mFrenteMed = new THREE.Mesh(new THREE.PlaneGeometry(.50, .58), basico({ map: texMedidor }));
+      mFrenteMed.position.set(0, .92, .208); mFrenteMed.userData.semAssar = true; gE.add(mFrenteMed);
+      // dobradiças à esquerda e trinco + cadeado amarelo à direita
+      for (const hy of [1.10, .74]) addE(rbox(.035, .07, .03), mCxEsc, -.27, hy, .20);
+      addE(rbox(.045, .06, .03), mCxEsc, .26, .91, .205);
+      addE(rbox(.045, .052, .025), toon(P.sinal), .26, .85, .218); // cadeado amarelo
+      // caixa do disjuntor inferior
+      addE(rbox(.36, .26, .05), mCxMet, 0, .37, .175);
+      addE(rbox(.28, .18, .02), mCxEsc, 0, .37, .202);
+      addE(rbox(.06, .05, .03), toon(P.tinta), 0, .37, .215);
+      bloqueio(11.68, 12.54, 19.60, 20.10);
+    }
+    // caixa eletrônico brasileiro (BANCO 24H): cabine blindada, testeira vermelha iluminada, viseira, tela acesa, teclado PIN 3D e dispensador
+    {
+      const gA = new THREE.Group(); gA.position.set(25.55, .16, -9.5); gA.rotation.y = -Math.PI / 2; cena.add(gA);
+      const addA = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0) => { const m = malha(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); gA.add(m); return m; };
+      const mChumbo = toon(null, TX.metal('#343248')), mChumboL = toon(null, TX.metal('#55536E'));
+      const mInoxA = toon(null, TX.metal('#B9B5C9')), mVerm = toon(null, TX.plastico('#D62B3A')), mVermE = toon('#9E1C28');
+      const sombraA = new THREE.Mesh(new THREE.PlaneGeometry(1.18, .96), basico({ color: '#281E42', transparent: true, opacity: .30, depthWrite: false }));
+      sombraA.rotation.x = -Math.PI / 2; sombraA.position.set(0, .004, .04); sombraA.userData.semAssar = true; gA.add(sombraA);
+      // rodapé + cofre inferior blindado
+      addA(rbox(1.04, .12, .78), toon(P.tinta), 0, .06, 0);
+      const texCofre = tex(64, 64, (x, W, H) => {
+        px(x, '#343248', 0, 0, W, H); px(x, '#4E4B68', 2, 2, W - 4, 2); px(x, '#242234', 0, H - 4, W, 4);
+        px(x, '#242234', 6, 8, W - 12, 34); px(x, '#3F3D58', 8, 10, W - 16, 30);
+        // selo vermelho 24H + Pix no cofre
+        px(x, '#D62B3A', 12, 14, 18, 12); centralizar(x, '24H', 42, 16, P.sinal, 8);
+        px(x, '#32BCAD', 34, 14, 18, 12); escrever(x, 'PIX', 36, 16, P.papel, 8);
+        // grade de ventilação embaixo
+        for (let yy = 48; yy <= 56; yy += 3) px(x, '#1A1426', 10, yy, W - 20, 1);
+      }, false);
+      addA(rbox(.98, .96, .72), [mChumbo, mChumbo, mInoxA, mChumbo, toon(null, texCofre), mChumbo], 0, .60, 0);
+      // mesa inclinada em aço escovado com teclado PIN 3D, leitor de cartão e saída de dinheiro/comprovante
+      addA(rbox(.96, .12, .22), mInoxA, 0, 1.06, .34, .22, 0, 0);
+      const texTecladoA = tex(48, 24, (x) => {
+        px(x, '#8E8BA3', 0, 0, 48, 24); px(x, '#242234', 3, 3, 24, 18);
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) px(x, '#E2E5F0', 5 + c * 7, 5 + r * 4, 5, 3);
+        px(x, '#E03A3A', 30, 4, 6, 4); px(x, P.sinal, 30, 10, 6, 4); px(x, '#2CE68A', 30, 16, 6, 4);
+        px(x, '#1A1426', 39, 6, 6, 12); px(x, '#2CE68A', 40, 8, 4, 2); // leitor cartão
+      }, false);
+      const mTec = new THREE.Mesh(new THREE.PlaneGeometry(.52, .16), basico({ map: texTecladoA }));
+      mTec.position.set(-.08, 1.125, .36); mTec.rotation.x = -Math.PI / 2 + .22; mTec.userData.semAssar = true; gA.add(mTec);
+      // saída de cédulas + recibo na faixa frontal do balcão
+      addA(rbox(.32, .05, .04), toon(P.tinta), -.16, 1.01, .43);
+      addA(rbox(.16, .03, .03), toon(P.tinta), .26, 1.03, .43);
+      addA(rbox(.09, .01, .06), basico({ color: P.papel }), .26, 1.02, .46, .35, 0, 0); // comprovante
+      // nicho superior recuado + abas laterais de privacidade (viseira anti-reflexo)
+      addA(rbox(.98, .66, .58), mChumboL, 0, 1.41, -.07);
+      for (const sx of [-.46, .46]) addA(rbox(.08, .66, .24), mChumbo, sx, 1.41, .31);
+      // tela acesa do caixa eletrônico com interface pixel-art nítida
+      const texTelaATM = tex(64, 48, (x, W, H) => {
+        px(x, '#142442', 0, 0, W, H); px(x, '#D62B3A', 0, 0, W, 9);
+        centralizar(x, 'BANCO 24H', W, 1, P.papel, 8);
+        px(x, '#1E3A64', 4, 13, 26, 9); escrever(x, 'SAQUE', 6, 14, P.sinal, 7);
+        px(x, '#1E3A64', 34, 13, 26, 9); escrever(x, 'SALDO', 36, 14, P.ciano, 7);
+        px(x, '#1E3A64', 4, 25, 26, 9); escrever(x, 'PIX', 9, 26, '#3DE88A', 7);
+        px(x, '#1E3A64', 34, 25, 26, 9); escrever(x, 'EXTR.', 36, 26, P.papel, 7);
+        px(x, '#0D182C', 4, 38, 56, 7); centralizar(x, 'INSIRA CARTAO', W, 38, P.ciano, 7);
+      }, false);
+      const mTelaATM = new THREE.Mesh(new THREE.PlaneGeometry(.62, .46), basico({ map: texTelaATM }));
+      mTelaATM.position.set(-.05, 1.44, .225); mTelaATM.userData.semAssar = true; gA.add(mTelaATM);
+      // leitor de cartão / biometria ao lado da tela com LED verde piscando
+      addA(rbox(.16, .34, .05), mChumbo, .34, 1.42, .23);
+      addA(rbox(.10, .022, .03), toon(P.tinta), .34, 1.48, .258);
+      const ledATM = addA(rbox(.06, .022, .02), basico({ color: '#3DE88A' }), .34, 1.52, .258);
+      ledATM.userData.semAssar = true;
+      if (!reduzMov) ANIM_BECOS.push((t) => { ledATM.visible = Math.floor(t * 2.2) % 2 === 0; });
+      // testeira vermelha icônica iluminada "BANCO 24H" no topo
+      const texTopoATM = tex(96, 28, (x, W, H) => {
+        px(x, '#D62B3A', 0, 0, W, H); px(x, '#FF5C6A', 0, 0, W, 2); px(x, '#9E1C28', 0, H - 3, W, 3);
+        px(x, P.tinta, 4, 4, W - 8, H - 8); px(x, '#B8202E', 6, 6, W - 12, H - 12);
+        centralizar(x, 'BANCO 24H', W, 7, P.sinal, 13);
+      }, false);
+      const mTopoATMF = basico({ map: texTopoATM });
+      addA(rbox(1.04, .34, .82), [mVerm, mVerm, mVermE, mVermE, mTopoATMF, mVerm], 0, 1.91, .03);
+      addA(rbox(1.04, .03, .03), basico({ color: P.sinal }), 0, 1.73, .44); // filete luminoso amarelo sob a testeira
+      bloqueio(25.1, 26, -10.1, -8.9);
+    }
     // balcão do mercado (Crypto Checkout)
     const texQR = tex(24, 24, (x) => {
       px(x, P.papel, 0, 0, 24, 24); for (let i = 0; i < 90; i++) px(x, P.tinta, 2 + ((rnd() * 20) | 0), 2 + ((rnd() * 20) | 0), 1, 1);
@@ -3350,38 +3758,190 @@
       }
       bloqueio(-14.15, -13.18, -2.85, -.45);
     }
-    // cavalete da loja de hobby (WarTable)
-    const texCavalete = tex(32, 40, (x) => { px(x, P.tinta, 0, 0, 32, 40); centralizar(x, 'HOJE', 32, 4, P.sinal, 10); centralizar(x, 'WAR', 32, 16, P.papel, 10); centralizar(x, 'GAME', 32, 26, P.papel, 10); });
-    for (const s of [-1, 1]) { const c = objeto(new THREE.BoxGeometry(.7, .9, .04), [toon(P.tinta), toon(P.tinta), toon(P.tinta), toon(P.tinta), toon(null, texCavalete), toon(null, texCavalete)], -25.1, .62, 6.6, Math.PI / 2); c.rotation.z = s * .18; c.position.x += s * .12; }
-    bloqueio(-25.5, -24.7, 6.2, 7);
-    // caixas de som do DJ
+    // cavalete A-frame de madeira com lousa em giz da loja de hobby (WarTable)
+    {
+      const gCv = new THREE.Group(); gCv.position.set(-25.1, .16, 6.6); gCv.rotation.y = Math.PI / 2 + .16; cena.add(gCv);
+      const addCv = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0, pai = gCv) => { const m = malha(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); pai.add(m); return m; };
+      const mMadC = toon(null, TX.madeira('#9E6B3E', '#6E4624')), mMadCE = toon(null, TX.madeira('#754C29', '#4E3018'));
+      const mFerC = toon(null, TX.metal('#3A364E'));
+      const sombraCv = new THREE.Mesh(new THREE.PlaneGeometry(.82, .72), basico({ color: '#281E42', transparent: true, opacity: .30, depthWrite: false }));
+      sombraCv.rotation.x = -Math.PI / 2; sombraCv.position.y = .004; sombraCv.userData.semAssar = true; gCv.add(sombraCv);
+      // arte de lousa em giz nítida (NearestFilter) com dado D20, espadas e "WARTABLE"
+      const texLousa = tex(64, 80, (x, W, H) => {
+        px(x, '#202634', 0, 0, W, H); px(x, '#2B3244', 2, 2, W - 4, H - 4);
+        // moldura desenhada a giz
+        px(x, '#D8D2C5', 4, 4, W - 8, 1); px(x, '#D8D2C5', 4, H - 5, W - 8, 1);
+        px(x, '#D8D2C5', 4, 4, 1, H - 8); px(x, '#D8D2C5', W - 5, 4, 1, H - 8);
+        // faixa superior HOJE!
+        px(x, P.sinal, 8, 8, W - 16, 13); centralizar(x, 'HOJE!', W, 9, P.tinta, 11);
+        centralizar(x, 'WAR', W, 24, P.papel, 11); centralizar(x, 'TABLE', W, 35, P.ciano, 11);
+        // ilustração em giz: dado D20 (hexágono) + detalhe rosa
+        px(x, P.papel, 26, 49, 12, 12); px(x, P.choque, 28, 51, 8, 8); px(x, P.papel, 30, 53, 4, 4);
+        px(x, P.sinal, 12, 54, 10, 2); px(x, P.sinal, 42, 54, 10, 2);
+        centralizar(x, '19H JOGUE', W, 65, '#FFE89A', 9);
+      }, false);
+      const mLousa = basico({ map: texLousa });
+      for (const s of [-1, 1]) {
+        const folha = new THREE.Group(); folha.position.set(0, .98, 0); folha.rotation.x = s * -.22; gCv.add(folha);
+        // 2 pernas laterais de madeira descendo até o chão com ponteira escura
+        for (const sx of [-.31, .31]) {
+          addCv(rbox(.055, 1.02, .045), mMadC, sx, -.50, 0, 0, 0, 0, folha);
+          addCv(rbox(.062, .05, .052), mFerC, sx, -.98, 0, 0, 0, 0, folha);
+        }
+        // travessas superior e inferior + prateleirinha de giz
+        addCv(rbox(.68, .055, .048), mMadCE, 0, -.04, 0, 0, 0, 0, folha);
+        addCv(rbox(.68, .055, .048), mMadCE, 0, -.80, 0, 0, 0, 0, folha);
+        addCv(rbox(.56, .026, .065), mMadC, 0, -.82, s * .032, 0, 0, 0, folha);
+        // giz branco e rosa descansando na canaleta
+        addCv(rbox(.07, .016, .016), basico({ color: P.papel }), -.12, -.80, s * .045, 0, .2, 0, folha);
+        addCv(rbox(.05, .016, .016), basico({ color: P.choque }), .08, -.80, s * .045, 0, -.3, 0, folha);
+        // placa de lousa encaixada dentro da moldura
+        const quadro = new THREE.Mesh(new THREE.PlaneGeometry(.56, .71), mLousa);
+        quadro.position.set(0, -.42, s * .025); if (s < 0) quadro.rotation.y = Math.PI;
+        quadro.userData.semAssar = true; folha.add(quadro);
+        addCv(rbox(.56, .71, .024), toon('#1D2230'), 0, -.42, 0, 0, 0, 0, folha);
+      }
+      // dobradiças metálicas no topo + correntes/travas laterais de ferro
+      for (const sx of [-.24, .24]) addCv(new THREE.CylinderGeometry(.024, .024, .07, 6), mFerC, sx, .99, 0, 0, 0, Math.PI / 2);
+      for (const sx of [-.31, .31]) addCv(rbox(.016, .018, .28), mFerC, sx, .38, 0);
+      bloqueio(-25.5, -24.7, 6.2, 7);
+    }
+
+    // caixas de som PA profissionais da rádio do bairro (RECORDS / Rafael):
+    // gabinete acústico texturizado, cantoneiras metálicas, alças laterais, baffle recuado, woofer 3D em cone animado na batida,
+    // corneta tweeter, dutos bass-reflex, barra VU LED pulsante, pés de borracha e cabo de áudio
     const caixasSom = [];
-    const texSom = tex(24, 32, (x) => { px(x, P.tinta, 0, 0, 24, 32); for (const [cy, r] of [[10, 7], [24, 5]]) for (let yy = -r; yy <= r; yy++) for (let xx = -r; xx <= r; xx++) if (xx * xx + yy * yy <= r * r) px(x, xx * xx + yy * yy <= (r - 2) * (r - 2) ? P.asfalto.meio : P.asfalto.luz, 12 + xx, cy + yy); });
-    for (const z of [-1.4, 1.4]) { const c = objeto(rbox(.7, 1, .6, .05), frenteMat(texSom, P.asfalto), 13.6, .66, z, Math.PI / 2); caixasSom.push(c); bloqueio(13.2, 14, z - .4, z + .4); }
-    // letreiro RADIO e PIX em neon
+    {
+      const texGabinete = tex(32, 32, (x, W, H) => {
+        px(x, '#231F36', 0, 0, W, H);
+        for (let yy = 0; yy < H; yy += 2) for (let xx = 0; xx < W; xx += 2) {
+          const k = (xx * 7 + yy * 13) % 11;
+          if (k === 0) px(x, '#332E4C', xx, yy, 1, 1);
+          else if (k === 1) px(x, '#171326', xx, yy, 1, 1);
+        }
+        px(x, '#393354', 0, 0, W, 2); px(x, '#161224', 0, H - 2, W, 2);
+      }, false);
+      const texBaffle = tex(48, 64, (x, W, H) => {
+        px(x, '#1B172B', 0, 0, W, H);
+        for (let yy = 2; yy < H - 2; yy += 3) for (let xx = 2; xx < W - 2; xx += 3) px(x, '#26213B', xx, yy, 1, 1);
+        // plaquinha metálica "ESQUINA SOUND" na base
+        px(x, P.tinta, 10, 56, 28, 6); px(x, P.sinal, 11, 57, 26, 4); px(x, P.tinta, 13, 58, 22, 2);
+      }, false);
+      const texVU = tex(48, 8, (x) => {
+        for (let i = 0; i < 12; i++) {
+          const cor = i < 6 ? '#3DE88A' : i < 9 ? P.sinal : P.neonRosa;
+          px(x, cor, i * 4, 1, 3, 6);
+        }
+      }, false);
+      const mGab = toon(null, texGabinete), mBaf = toon(null, texBaffle);
+      const mCant = toon(null, TX.metal('#7B7894')), mAcoPA = toon(null, TX.metal('#36324A'));
+      const mBorr = toon('#191526'), mCone = toon('#2D2842'), mCalota = toon('#575272');
+      const mVU = basico({ map: texVU });
+
+      function criarCaixaSom(cx, cz, rot) {
+        const g = new THREE.Group(); g.position.set(cx, .16, cz); g.rotation.y = rot; cena.add(g);
+        const addS = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0, pai = g) => { const m = malha(geo, mat); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); pai.add(m); return m; };
+        // sombra de contato + 4 pés emborrachados
+        const som = new THREE.Mesh(new THREE.PlaneGeometry(.84, .72), basico({ color: '#241B3B', transparent: true, opacity: .34, depthWrite: false }));
+        som.rotation.x = -Math.PI / 2; som.position.y = .004; som.userData.semAssar = true; g.add(som);
+        for (const [fx, fz] of [[-.26, -.20], [.26, -.20], [-.26, .20], [.26, .20]]) addS(new THREE.CylinderGeometry(.045, .05, .045, 8), mBorr, fx, .022, fz);
+        // corpo traseiro do gabinete + moldura frontal formando baffle recuado real
+        addS(rbox(.68, .96, .50), mGab, 0, .52, -.03);
+        addS(rbox(.58, .86, .02), mBaf, 0, .52, .222); // painel acústico recuado
+        for (const sx of [-.315, .315]) addS(rbox(.05, .96, .08), mGab, sx, .52, .25); // laterais do recuo
+        for (const sy of [.065, .975]) addS(rbox(.68, .05, .08), mGab, 0, sy, .25);   // topo e base do recuo
+        // 8 cantoneiras metálicas aparafusadas nos cantos do gabinete
+        for (const sx of [-1, 1]) for (const sy of [0, 1]) for (const sz of [-1, 1]) {
+          addS(rbox(.095, .095, .095), mCant, sx * .305, sy ? .965 : .075, sz > 0 ? .252 : -.245);
+        }
+        // alças laterais embutidas com pegador metálico
+        for (const sx of [-1, 1]) {
+          addS(rbox(.025, .18, .22), mBorr, sx * .342, .56, -.02);
+          addS(new THREE.CylinderGeometry(.014, .014, .18, 6), mCant, sx * .352, .56, -.02, Math.PI / 2, 0, 0);
+        }
+        // grande woofer 15" 3D na metade inferior (aro, suspensão, cone côncavo e calota central animados na batida!)
+        const wooferG = new THREE.Group(); wooferG.position.set(0, .39, .235); g.add(wooferG);
+        addS(new THREE.TorusGeometry(.215, .024, 6, 18), mAcoPA, 0, 0, .012, 0, 0, 0, wooferG); // aro metálico externo
+        addS(new THREE.TorusGeometry(.188, .018, 6, 18), mBorr, 0, 0, .014, 0, 0, 0, wooferG);  // suspensão de borracha
+        for (let k = 0; k < 6; k++) { // 6 parafusos prateados ao redor do woofer
+          const a = k / 6 * Math.PI * 2 + .26;
+          addS(new THREE.CylinderGeometry(.011, .011, .016, 6), mCant, Math.cos(a) * .224, Math.sin(a) * .224, .024, Math.PI / 2, 0, 0, wooferG);
+        }
+        const coneMem = new THREE.Group(); coneMem.position.z = .008; wooferG.add(coneMem);
+        const coneGeo = new THREE.CylinderGeometry(.182, .062, .055, 16, 1, true);
+        coneGeo.rotateX(-Math.PI / 2);
+        const mConeMesh = malha(coneGeo, new THREE.MeshBasicMaterial({ color: '#2F2A46', vertexColors: true, side: THREE.DoubleSide }), false);
+        coneMem.add(mConeMesh);
+        addS(new THREE.TorusGeometry(.125, .009, 5, 16), mAcoPA, 0, 0, .002, 0, 0, 0, coneMem); // vinco do cone
+        const calota = addS(new THREE.SphereGeometry(.066, 10, 6, 0, Math.PI * 2, 0, Math.PI * .55), mCalota, 0, 0, -.018, Math.PI / 2, 0, 0, coneMem);
+        calota.scale.set(1, .65, 1);
+        // corneta tweeter 3D superior com difusores
+        addS(rbox(.42, .16, .04), mAcoPA, 0, .73, .238);
+        addS(rbox(.36, .11, .035), mBorr, 0, .73, .248);
+        for (const dy of [-.024, .024]) addS(rbox(.34, .012, .02), mCant, 0, .73 + dy, .265);
+        addS(new THREE.SphereGeometry(.026, 8, 6), mCant, 0, .73, .258); // plug de fase metálico
+        // 2 dutos bass-reflex inferiores
+        for (const dx of [-.17, .17]) {
+          addS(new THREE.TorusGeometry(.044, .012, 5, 12), mAcoPA, dx, .145, .236);
+          addS(new THREE.CylinderGeometry(.038, .038, .03, 10), mBorr, dx, .145, .225, Math.PI / 2, 0, 0);
+        }
+        // barra de controle + VU Meter LED pulsante no topo do baffle
+        addS(rbox(.48, .068, .03), mBorr, 0, .89, .242);
+        const ledPwr = addS(rbox(.024, .024, .016), basico({ color: P.neonCiano }), -.20, .89, .258); ledPwr.userData.semAssar = true;
+        const vuBase = new THREE.Group(); vuBase.position.set(-.14, .89, .259); g.add(vuBase);
+        const vuBar = new THREE.Mesh(new THREE.PlaneGeometry(.34, .036), mVU);
+        vuBar.position.x = .17; vuBar.userData.semAssar = true; vuBase.add(vuBar);
+        // cabo de áudio curvando atrás da caixa em direção à loja RECORDS
+        const curvaCabo = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0, .18, -.28), new THREE.Vector3(.08, .07, -.42), new THREE.Vector3(.04, .03, -.56)
+        ]);
+        g.add(malha(new THREE.TubeGeometry(curvaCabo, 8, .014, 5, false), mBorr, false));
+        g.userData.cone = coneMem; g.userData.coneZ = coneMem.position.z; g.userData.vu = vuBase;
+        return g;
+      }
+      for (const z of [-1.4, 1.4]) { caixasSom.push(criarCaixaSom(13.6, z, Math.PI / 2)); bloqueio(13.2, 14, z - .4, z + .4); }
+    }
+
+    // letreiro RADIO e PIX em neon com gabinete chanfrado, friso luminoso e mãos-francesas metálicas
     function neon(txt, w, h, cor, vertical) {
       return basico({
-        map: tex(vertical ? 24 : 128, vertical ? 112 : 20, (x, W, H) => {
+        map: tex(vertical ? 32 : 128, vertical ? 120 : 24, (x, W, H) => {
           px(x, P.tinta, 0, 0, W, H);
-          if (vertical) [...txt].forEach((ch, i) => centralizar(x, ch, W, 4 + i * 21, cor, 18)); else centralizar(x, txt, W, 3, cor, 14);
-        })
+          px(x, cor, 1, 1, W - 2, 1); px(x, cor, 1, H - 2, W - 2, 1);
+          px(x, cor, 1, 1, 1, H - 2); px(x, cor, W - 2, 1, 1, H - 2);
+          if (vertical) [...txt].forEach((ch, i) => centralizar(x, ch, W, 7 + i * 21, cor, 18)); else centralizar(x, txt, W, 5, cor, 14);
+        }, false)
       });
     }
+    const mSupNeon = toon(null, TX.metal('#343048'));
     const neonRadio = neon('RADIO', 0, 0, P.neonRosa, true);
-    objeto(rbox(.7, 3.2, .28, .06), [toon(P.tinta), toon(P.tinta), toon(P.tinta), toon(P.tinta), neonRadio, toon(P.tinta)], 13.2, 4.6, 2.2, Math.PI / 2);
+    {
+      const gNR = new THREE.Group(); gNR.position.set(13.36, 5.98, 2.25); gNR.rotation.y = Math.PI / 2; cena.add(gNR);
+      gNR.add(malha(rbox(.72, 3.15, .24), [mSupNeon, mSupNeon, mSupNeon, mSupNeon, neonRadio, mSupNeon]));
+      for (const sy of [-1.15, 1.15]) {
+        const b = malha(rbox(.08, .08, .44), mSupNeon); b.position.set(0, sy, -.28); gNR.add(b);
+        const f = malha(rbox(.16, .22, .05), mSupNeon); f.position.set(0, sy, -.42); gNR.add(f);
+      }
+    }
     const neonPix = neon('PIX 24H', 0, 0, P.neonCiano, false);
-    objeto(rbox(2.6, .6, .2, .05), [toon(P.tinta), toon(P.tinta), toon(P.tinta), toon(P.tinta), neonPix, toon(P.tinta)], -10.2, 4.7, 19.85, Math.PI);
-    const luzRadio = new THREE.PointLight(P.neonRosa, 6, 6, 1.6); luzRadio.position.set(13.9, 4.4, 2.2); cena.add(luzRadio);
+    {
+      const gNP = new THREE.Group(); gNP.position.set(-10.2, 4.75, 19.72); gNP.rotation.y = Math.PI; cena.add(gNP);
+      gNP.add(malha(rbox(2.65, .64, .22), [mSupNeon, mSupNeon, mSupNeon, mSupNeon, neonPix, mSupNeon]));
+      for (const sx of [-.95, .95]) {
+        const b = malha(rbox(.08, .08, .36), mSupNeon); b.position.set(sx, 0, -.24); gNP.add(b);
+      }
+    }
+    const luzRadio = new THREE.PointLight(P.neonRosa, 6, 6, 1.6); luzRadio.position.set(14.0, 5.7, 2.25); cena.add(luzRadio);
     const luzPix = new THREE.PointLight(P.neonCiano, 4, 5, 1.6); luzPix.position.set(-10.2, 4.4, 19.2); cena.add(luzPix);
 
-    // telão com os números dos cases (conteúdo de produção)
+    // telão com os números dos cases (conteúdo de produção): moldura estrutural, 3 refletores no topo e passarela metálica embaixo
     const SLIDES = [
       ['SMART CHECKOUT', 'R$55M', 'TPV em 5 meses'], ['PIX + BACEN', '13', 'jornadas entregues'],
       ['BRADESCO SEGUROS', '+30', 'pontos no NPS'], ['CRYPTO CHECKOUT', '<30s', 'meta no PDV'],
-      ['WARTABLE', '5 dias', 'do zero ao deploy'], ['CARD ISSUING', '30/05', 'prazo de shutdown'],
+      ['WARTABLE', '5 dias', 'do zero ao deploy'],
     ];
     const telaoCanvas = document.createElement('canvas'); telaoCanvas.width = 192; telaoCanvas.height = 108;
-    const telaoTex = new THREE.CanvasTexture(telaoCanvas); telaoTex.magFilter = THREE.NearestFilter; telaoTex.colorSpace = THREE.SRGBColorSpace;
+    const telaoTex = new THREE.CanvasTexture(telaoCanvas); telaoTex.magFilter = THREE.NearestFilter; telaoTex.minFilter = THREE.NearestFilter; telaoTex.generateMipmaps = false; telaoTex.colorSpace = THREE.SRGBColorSpace;
     function desenharTelao(i, brilho) {
       const x = telaoCanvas.getContext('2d'); x.imageSmoothingEnabled = false; const [t1, t2, t3] = SLIDES[i];
       const fundo = [P.tinta, '#2A1E44', '#1E2A44'][i % 3], acento = [P.sinal, P.ciano, P.neonRosa][i % 3];
@@ -3391,17 +3951,88 @@
       telaoTex.needsUpdate = true;
     }
     desenharTelao(0, false);
-    objeto(rbox(7.4, 4.3, .35, .1), [toon(P.tinta), toon(P.tinta), toon(P.tinta), toon(P.tinta), basico({ map: telaoTex }), toon(P.tinta)], -12, 9.6, -19.75, 0);
+    {
+      const gT = new THREE.Group(); gT.position.set(-12, 9.6, -19.72); cena.add(gT);
+      const mTr = toon(null, TX.metal('#2E2A42')), mTrC = toon(null, TX.metal('#555070'));
+      const addT = (geo, mat, x, y, z, rx = 0) => { const m = malha(geo, mat); m.position.set(x, y, z); m.rotation.x = rx; gT.add(m); return m; };
+      addT(rbox(7.68, 4.58, .36), mTr, 0, 0, -.04); // carcaça externa chanfrada
+      const telaM = new THREE.Mesh(new THREE.PlaneGeometry(7.24, 4.14), basico({ map: telaoTex }));
+      telaM.position.z = .152; telaM.userData.semAssar = true; gT.add(telaM);
+      // frisos de moldura ao redor da tela
+      for (const sy of [-2.22, 2.22]) addT(rbox(7.72, .16, .42), mTrC, 0, sy, .02);
+      for (const sx of [-3.78, 3.78]) addT(rbox(.16, 4.58, .42), mTrC, sx, 0, .02);
+      // 3 refletores de outdoor no topo
+      for (const rx of [-2.4, 0, 2.4]) {
+        addT(rbox(.08, .08, .75), mTr, rx, 2.38, .28);
+        addT(rbox(.36, .14, .22), mTrC, rx, 2.34, .64, .35);
+        const foco = addT(rbox(.28, .06, .14), basico({ color: '#FFF0B8' }), rx, 2.26, .66, .35); foco.userData.semAssar = true;
+      }
+      // passarela inferior de manutenção com guarda-corpo
+      addT(rbox(7.6, .08, .55), mTr, 0, -2.42, .32);
+      addT(rbox(7.6, .04, .04), mTrC, 0, -1.96, .58);
+      for (let gx = -3.6; gx <= 3.61; gx += 1.2) addT(rbox(.04, .46, .04), mTrC, gx, -2.19, .58);
+    }
 
     // carro parado com pisca-alerta (Bradesco)
 
-    // postes e fios
+    // postes de concreto brasileiros com textura PS1, faixa reflexiva, cruzeta com mãos-francesas e isoladores cerâmicos,
+    // transformador abraçado ao fuste com buchas e luminária pública com braço metálico
+    const texPosteConcreto = tex(24, 64, (x, W, H) => {
+      px(x, P.concreto.meio, 0, 0, W, H);
+      px(x, P.concreto.luz, 2, 0, 4, H); px(x, P.concreto.sombra, 16, 0, 8, H);
+      // sujeira na base + faixa reflexiva amarela/escura de rua
+      px(x, '#685F82', 0, 54, W, 10);
+      px(x, P.tinta, 0, 44, W, 6);
+      for (let i = 0; i < W; i += 6) px(x, P.sinal, i, 45, 3, 4);
+      // micro-furos do concreto
+      for (let y = 4; y < 42; y += 6) px(x, '#7B7196', (y * 5) % W, y, 1, 2);
+    }, false);
+    const mPosteC = toon(null, texPosteConcreto), mCruz = toon(null, TX.concreto(P.concreto.luz));
+    const mFerrP = toon(null, TX.metal('#4C4962')), mTransf = toon(null, TX.metal('#6B6682'));
+    const mIsol = toon('#7D4838'), mLampP = basico({ color: '#FFE799' });
     function postes(lista) {
       const topos = [];
       for (const [xp, zp] of lista) {
-        objeto(new THREE.CylinderGeometry(.11, .14, 6.2, 6), toon(P.concreto.meio), xp, 3.1, zp);
-        objeto(rbox(1.5, .14, .14, .04), toon(P.concreto.luz), xp, 5.8, zp, Math.abs(xp) > Math.abs(zp) * 1.4 ? Math.PI / 2 : 0);
-        objeto(new THREE.CylinderGeometry(.22, .22, .6, 6), toon(P.concreto.sombra), xp + .3, 5.1, zp);
+        const gp = new THREE.Group(); gp.position.set(xp, 0, zp); cena.add(gp);
+        const addP = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0, sombra = true) => {
+          const m = malha(geo, mat, sombra); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); gp.add(m); return m;
+        };
+        const rotCruz = Math.abs(xp) > Math.abs(zp) * 1.4 ? Math.PI / 2 : 0;
+        addP(new THREE.CylinderGeometry(.11, .145, 6.2, 8), mPosteC, 0, 3.1, 0);
+        addP(new THREE.CylinderGeometry(.165, .175, .24, 8), mFerrP, 0, .28, 0, 0, 0, 0, false); // colarinho protetor na base
+        // cruzeta + 2 mãos-francesas metálicas + 3 isoladores cerâmicos no topo
+        const cg = new THREE.Group(); cg.position.y = 5.80; cg.rotation.y = rotCruz; gp.add(cg);
+        const addC = (geo, mat, x, y, z, rz = 0) => { const m = malha(geo, mat, false); m.position.set(x, y, z); m.rotation.z = rz; cg.add(m); };
+        addC(rbox(1.52, .13, .13), mCruz, 0, 0, 0);
+        for (const sx of [-.62, 0, .62]) {
+          addC(new THREE.CylinderGeometry(.022, .022, .08, 6), mFerrP, sx, .08, 0);
+          addC(new THREE.CylinderGeometry(.045, .055, .07, 6), mIsol, sx, .13, 0);
+        }
+        for (const sx of [-1, 1]) addC(rbox(.035, .64, .035), mFerrP, sx * .26, -.22, 0, -sx * .72); // mãos-francesas em V apoiadas no poste
+        // transformador cilíndrico abraçado ao fuste (nunca flutuando!) com buchas superiores
+        const tg = new THREE.Group(); tg.position.y = 5.05; tg.rotation.y = rotCruz; gp.add(tg);
+        const addTr = (geo, mat, x, y, z) => { const m = malha(geo, mat, false); m.position.set(x, y, z); tg.add(m); };
+        addTr(new THREE.CylinderGeometry(.21, .21, .62, 8), mTransf, .31, 0, 0);
+        addTr(new THREE.CylinderGeometry(.23, .23, .05, 8), mFerrP, .31, .31, 0);
+        for (const sy of [-.18, .18]) {
+          addTr(rbox(.26, .05, .10), mFerrP, .14, sy, 0); // abraçadeiras prendendo no poste
+          addTr(new THREE.CylinderGeometry(.13, .13, .05, 8), mFerrP, 0, sy, 0);
+        }
+        for (const dz of [-.08, .08]) addTr(new THREE.CylinderGeometry(.024, .032, .12, 6), mIsol, .31, .38, dz);
+        // braço metálico alto de luminária pública voltado para o eixo da via (bem acima de toldos e caminhões)
+        let lx = 0, lz = 0;
+        if (xp > 27) lz = zp < 0 ? 1 : -1;
+        else if (Math.abs(zp) > Math.abs(xp)) lz = (Math.abs(zp) < 13 ? Math.sign(zp) : -Math.sign(zp));
+        else lx = (Math.abs(xp) < 19 ? Math.sign(xp) : -Math.sign(xp));
+        const angL = Math.atan2(lx, lz);
+        const lg = new THREE.Group(); lg.position.y = 5.42; lg.rotation.y = angL; gp.add(lg);
+        const curvaBraco = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0, 0, .10), new THREE.Vector3(0, .28, .44), new THREE.Vector3(0, .36, .82)
+        ]);
+        lg.add(malha(new THREE.TubeGeometry(curvaBraco, 8, .026, 6, false), mFerrP, false));
+        const cup = malha(rbox(.24, .10, .42), mFerrP, false); cup.position.set(0, .35, .94); cup.rotation.x = .12; lg.add(cup);
+        const vidL = malha(rbox(.18, .04, .32), mLampP, false); vidL.position.set(0, .295, .94); vidL.rotation.x = .12; vidL.userData.semAssar = true; lg.add(vidL);
+
         topos.push(new THREE.Vector3(xp, 5.75, zp)); bloqueio(xp - .2, xp + .2, zp - .2, zp + .2);
       }
       const matFio = new THREE.LineBasicMaterial({ color: P.tinta });
@@ -4257,14 +4888,6 @@
         opcoes: [{ r: 'Ligar a rádio', acao: 'som', cta: true }, { r: 'Ver todos os cases', href: 'cases.html' }, { r: 'Seguir andando' }]
       },
       {
-        id: 'card-issuing', nome: 'Fernanda, no caixa eletrônico', pos: [25.15, -8], rot: -Math.PI / 2,
-        cfg: { modelo: 'curador_museu', tex: 'rina_br.png', jeito: 'caixa' },
-        falas: [
-          { t: 'Meu cartão quase parou de funcionar. O fornecedor ia encerrar a parceria em 30 de maio, e a data não mudava.', e: 'neutro' },
-          { t: 'Eram dois candidatos com filosofias opostas: REAP, no modelo Web2.5, e Gnosis Pay, nativo de Web3.', e: 'neutro' },
-          { t: 'A análise técnica encontrou um bloqueador no candidato escolhido, e ele foi superado. Quer ver a decisão?', e: 'feliz' }]
-      },
-      {
         id: 'bradesco-sinistro', nome: 'Ricardo, com o carro batido', pos: [5.8, -19.15], rot: 0,
         cfg: { modelo: 'executivo', tex: 'takeda_br.png', jeito: 'costas' },
         falas: [
@@ -4463,7 +5086,7 @@
       return tex(64, 32, (x) => {
         px(x, GATO.escuro, 0, 0, 64, 32); px(x, GATO.luz, 0, 0, 64, 2); px(x, GATO.sombra, 0, 29, 64, 3);
         for (const [y, a, w] of [[9, 15, 2], [10, 15, 2], [11, 14, 4], [12, 14, 4], [13, 13, 6], [14, 13, 6], [15, 13, 6], [16, 12, 8], [17, 10, 12], [18, 10, 12],
-          [19, 10, 12], [20, 10, 12], [21, 11, 10], [22, 11, 10], [23, 12, 8], [24, 13, 6]]) px(x, GATO.branco, a, y, w, 1); // máscara de frajola
+        [19, 10, 12], [20, 10, 12], [21, 11, 10], [22, 11, 10], [23, 12, 8], [24, 13, 6]]) px(x, GATO.branco, a, y, w, 1); // máscara de frajola
         for (const y of [18, 20]) { px(x, GATO.bigode, 4, y, 6, 1); px(x, GATO.bigode, 22, y, 6, 1); } // bigodes claros sobre o pelo escuro
         for (const cx of [10, 19]) {
           if (expr === 'aberto') { px(x, GATO.olho, cx, 13, 3, 3); px(x, P.tinta, cx + 1, 13, 1, 3); px(x, P.papel, cx, 13, 1, 1); } // íris lima, pupila em fenda, brilho
@@ -4512,8 +5135,10 @@
       }
       sombraBicho(g, .62);
       bloqueio(pos.x - .26, pos.x + .26, pos.z - .26, pos.z + .26);
-      BICHOS.push({ tipo: 'gato', g, cab, mCab, orelhas, rabo, peito, rot, altura: .36, fase: 2.3, puloCoracaoAte: 0, wF: 0, wP: 0,
-        distCarinho: .62, petClip: PET_CLIP_BAIXO, camPet: { lado: 1.25, alto: 1.75, olhar: .62 } });
+      BICHOS.push({
+        tipo: 'gato', g, cab, mCab, orelhas, rabo, peito, rot, altura: .36, fase: 2.3, puloCoracaoAte: 0, wF: 0, wP: 0,
+        distCarinho: .62, petClip: PET_CLIP_BAIXO, camPet: { lado: 1.25, alto: 1.75, olhar: .62 }
+      });
     }
     function animarGato(b, t, dt, dx, dz, d) {
       const recebendo = carinho.ativo && carinho.alvo === b && (t - carinho.t0) < carinho.durAcao, feliz = t < (b.puloCoracaoAte || 0);
@@ -4920,7 +5545,7 @@
         catch { fora.push(a.name); } finally { URL.revokeObjectURL(url); }
       }
       avisarArte([ok.length ? `Prévia aplicada: ${ok.join(', ')}. Só neste navegador; recarregar a página desfaz.` : '',
-        fora.length ? `Sem vaga para: ${fora.join(', ')}. O nome do arquivo precisa ser o nome da vaga (veja o kit).` : ''].filter(Boolean).join(' '));
+      fora.length ? `Sem vaga para: ${fora.join(', ')}. O nome do arquivo precisa ser o nome da vaga (veja o kit).` : ''].filter(Boolean).join(' '));
     });
 
     function animarCaoNpc(n, dt, t, j, falando) {
@@ -4986,6 +5611,426 @@
       m.p.g.position.set(m.pos[0], .16, m.pos[1]); m.p.g.rotation.y = m.rot;
       bloqueio(m.pos[0] - .4, m.pos[0] + .4, m.pos[1] - .4, m.pos[1] + .4);
     }
+    // =============== Orelhão brasileiro (Chu II) ===============
+    // Posicionado junto à parede lateral sul da RECORDS (entre o CAFÉ 2000 e a esquina leste):
+    // fora da rota dos pedestres (z = 8.85, folga > 0.85 m) e visível logo à frente ao iniciar.
+    function criarOrelhao(px0, pz0, rot = 0) {
+      const g = new THREE.Group();
+      g.position.set(px0, .16, pz0);
+      g.rotation.y = rot;
+      cena.add(g);
+
+      // Concha esférica clássica do Orelhão Carioca (Chu II): esfera suavemente ovoide inclinada
+      // com boca contínua oval/circular (zero pontas ou recortes no topo e na base)
+      const CY = 1.66, CZ = -.02, R = .475, SX = 1.0, SY = 1.06, SZ = 1.02;
+      const TILT = .60, BETA_MAX = Math.PI * .545;
+      const nApex = new THREE.Vector3(0, Math.sin(TILT), -Math.cos(TILT));
+      const eUp = new THREE.Vector3(0, Math.cos(TILT), Math.sin(TILT));
+      const eRight = new THREE.Vector3(1, 0, 0);
+      function dirDome(u, v) {
+        const beta = v * BETA_MAX, ang = u * Math.PI * 2;
+        const sinB = Math.sin(beta), cosB = Math.cos(beta);
+        const cA = Math.cos(ang), sA = Math.sin(ang);
+        return new THREE.Vector3(
+          nApex.x * cosB + (eUp.x * cA + eRight.x * sA) * sinB,
+          nApex.y * cosB + (eUp.y * cA + eRight.y * sA) * sinB,
+          nApex.z * cosB + (eUp.z * cA + eRight.z * sA) * sinB
+        );
+      }
+      function ptFromDir(d, inset = 1) {
+        return new THREE.Vector3(d.x * R * SX * inset, CY + d.y * R * SY * inset, CZ + d.z * R * SZ * inset);
+      }
+      function ptEsferaInterna(yaw, elev, inset = .912) {
+        const ce = Math.cos(elev);
+        return new THREE.Vector3(
+          Math.sin(yaw) * ce * R * SX * inset,
+          CY + Math.sin(elev) * R * SY * inset,
+          CZ - Math.cos(yaw) * ce * R * SZ * inset
+        );
+      }
+
+      // Ícone pixel-art de monofone telefônico (para a casca externa)
+      function desenharTelIcon(x, cx, cy, cor, s = 1) {
+        const r = (a, b, w, h) => px(x, cor, Math.round(cx + a * s), Math.round(cy + b * s), Math.max(1, Math.round(w * s)), Math.max(1, Math.round(h * s)));
+        r(-6, -3, 12, 3); r(-7, -2, 3, 5); r(4, -2, 3, 5); r(-7, 2, 4, 2); r(3, 2, 4, 2);
+      }
+      // Logo pixel-art fiel do LinkedIn ("in" branco em quadrado azul #0A66C2 com chanfro 3 tons)
+      function desenharLogoLinkedIn(x, x0, y0, tam) {
+        const S = (v) => Math.round(v * tam);
+        px(x, '#0A66C2', x0 + 1, y0, tam - 2, tam);
+        px(x, '#0A66C2', x0, y0 + 1, tam, tam - 2);
+        px(x, '#2D8AE8', x0 + 2, y0 + 1, tam - 4, Math.max(1, S(.06)));
+        px(x, '#07488B', x0 + 2, y0 + tam - Math.max(1, S(.08)), tam - 4, Math.max(1, S(.07)));
+        // letra "i"
+        const dot = Math.max(2, S(.15));
+        px(x, '#FFFFFF', x0 + S(.17), y0 + S(.16), dot, dot);
+        px(x, '#FFFFFF', x0 + S(.18), y0 + S(.37), Math.max(2, S(.14)), S(.46));
+        // letra "n"
+        const nw = Math.max(2, S(.14));
+        px(x, '#FFFFFF', x0 + S(.40), y0 + S(.37), nw, S(.46));
+        px(x, '#FFFFFF', x0 + S(.47), y0 + S(.36), S(.30), Math.max(2, S(.14)));
+        px(x, '#FFFFFF', x0 + S(.51), y0 + S(.34), S(.22), Math.max(1, S(.06)));
+        px(x, '#FFFFFF', x0 + S(.70), y0 + S(.44), nw, S(.39));
+        px(x, '#0A66C2', x0 + S(.54), y0 + S(.48), S(.16), S(.36));
+        px(x, '#FFFFFF', x0 + S(.54), y0 + S(.46), S(.05), S(.05));
+        px(x, '#FFFFFF', x0 + S(.66), y0 + S(.46), S(.05), S(.05));
+      }
+
+      // 1) Textura externa da concha Chu II (azul Telebrás 3 tons + faixa amarela horizontal + emblemas)
+      const texCasco = tex(128, 64, (x, W, H) => {
+        px(x, '#1C5BC0', 0, 0, W, H);
+        px(x, '#2F79DE', 0, 0, W, 18); // coroa iluminada
+        px(x, '#4E97F2', 0, 4, W, 5);  // brilho da fibra de vidro
+        px(x, '#184496', 0, 42, W, 22); // sombra azul-violeta embaixo
+        px(x, '#1A2D6E', 0, 56, W, 8);
+        // costura sutil do molde nas costas
+        px(x, '#15387D', 63, 0, 2, H);
+        // faixa equatorial amarela clássica com contorno de tinta
+        px(x, P.tinta, 0, 29, W, 1);
+        px(x, '#FFE066', 0, 30, W, 3);
+        px(x, P.sinal, 0, 33, W, 5);
+        px(x, '#E3A41E', 0, 38, W, 2);
+        px(x, P.tinta, 0, 40, W, 1);
+        // emblemas de telefone nas duas laterais e nas costas
+        for (const cx of [32, 64, 96]) {
+          px(x, P.tinta, cx - 10, 16, 20, 12);
+          px(x, P.papel, cx - 9, 17, 18, 10);
+          desenharTelIcon(x, cx, 22, '#1C5BC0', 1);
+        }
+        // pontilhado leve de fibra
+        for (let i = 0; i < 42; i++) {
+          const sx = (i * 29 + 7) % W, sy = (i * 13 + 3) % 26;
+          px(x, '#5BA6FA', sx, sy, 1, 1);
+        }
+      }, false);
+      texCasco.wrapS = THREE.RepeatWrapping;
+
+      // 2) Forro interno acústico creme-claro da fibra de vidro
+      const texForro = tex(96, 64, (x, W, H) => {
+        px(x, '#F3ECDE', 0, 0, W, H);
+        px(x, '#E7DEC9', 0, 0, W, 16);
+        px(x, '#DCD0BC', 0, 50, W, 14);
+        for (let yy = 5; yy < 58; yy += 4) for (let xx = 4; xx < W - 2; xx += 5) {
+          px(x, '#CEC2B0', xx + (yy % 8 ? 2 : 0), yy, 1, 1);
+        }
+      }, false);
+      texForro.wrapS = THREE.RepeatWrapping;
+
+      // Malhas esféricas da casca externa, forro interno e borda contínua da boca
+      const NU = 24, NV = 12;
+      const gDir = [], gOut = [], gIn = [];
+      for (let i = 0; i <= NV; i++) {
+        const rowD = [], rowO = [], rowI = [], v = i / NV;
+        for (let j = 0; j <= NU; j++) {
+          const u = j / NU, d = dirDome(u, v);
+          rowD.push(d);
+          rowO.push(ptFromDir(d, 1.0));
+          rowI.push(ptFromDir(d, .93));
+        }
+        gDir.push(rowD); gOut.push(rowO); gIn.push(rowI);
+      }
+      function uvEsferica(d) {
+        return [Math.atan2(d.x, -d.z) / (Math.PI * 2) + .5, THREE.MathUtils.clamp(.5 + d.y * .5, .02, .98)];
+      }
+      function construirCasca(grade, inverter, corManual = false) {
+        const pos = [], uvs = [], cols = [];
+        const addTri = (pA, dA, pB, dB, pC, dC) => {
+          const [uA, vA] = uvEsferica(dA);
+          let [uB, vB] = uvEsferica(dB), [uC, vC] = uvEsferica(dC);
+          if (uB - uA > .5) uB -= 1; else if (uB - uA < -.5) uB += 1;
+          if (uC - uA > .5) uC -= 1; else if (uC - uA < -.5) uC += 1;
+          for (const [p, d, uu, vv] of [[pA, dA, uA, vA], [pB, dB, uB, vB], [pC, dC, uC, vC]]) {
+            pos.push(p.x, p.y, p.z); uvs.push(uu, vv);
+            if (corManual) {
+              const k = .88 + .12 * Math.max(0, d.z + .5) - .06 * Math.max(0, d.y);
+              cols.push(k, k * .985, k * .965);
+            }
+          }
+        };
+        for (let i = 0; i < NV; i++) for (let j = 0; j < NU; j++) {
+          const p00 = grade[i][j], p10 = grade[i + 1][j], p11 = grade[i + 1][j + 1], p01 = grade[i][j + 1];
+          const d00 = gDir[i][j], d10 = gDir[i + 1][j], d11 = gDir[i + 1][j + 1], d01 = gDir[i][j + 1];
+          if (!inverter) {
+            addTri(p00, d00, p10, d10, p11, d11);
+            addTri(p00, d00, p11, d11, p01, d01);
+          } else {
+            addTri(p00, d00, p11, d11, p10, d10);
+            addTri(p00, d00, p01, d01, p11, d11);
+          }
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+        if (corManual) geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+        geo.computeVertexNormals();
+        return geo;
+      }
+      const mCascaOut = malha(construirCasca(gOut, false), toon(null, texCasco));
+      g.add(mCascaOut);
+      const mCascaIn = malha(construirCasca(gIn, true, true), basico({ map: texForro, vertexColors: true }), false);
+      mCascaIn.userData.semAssar = true;
+      g.add(mCascaIn);
+
+      // Parede de espessura contínua em toda a volta da boca circular/oval
+      const rimPos = [];
+      const addQuad = (a, b, c, d) => {
+        rimPos.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z, a.x, a.y, a.z, c.x, c.y, c.z, d.x, d.y, d.z);
+      };
+      for (let j = 0; j < NU; j++) addQuad(gOut[NV][j], gIn[NV][j], gIn[NV][j + 1], gOut[NV][j + 1]);
+      const rimGeo = new THREE.BufferGeometry();
+      rimGeo.setAttribute('position', new THREE.Float32BufferAttribute(rimPos, 3));
+      rimGeo.computeVertexNormals();
+      g.add(malha(rimGeo, new THREE.MeshBasicMaterial({ color: '#173C86', vertexColors: true, side: THREE.DoubleSide })));
+
+      // Friso de borracha escura em curva fechada contínua ao redor da boca do orelhão carioca
+      const ptsFriso = [];
+      for (let j = 0; j < NU; j++) ptsFriso.push(gOut[NV][j].clone().lerp(gIn[NV][j], .45));
+      const mFriso = malha(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ptsFriso, true), 36, .016, 6, true), toon('#1E2238'));
+      g.add(mFriso);
+
+      // 3) Propagandas e adesivos internos curvados rente à esfera interna (nivelados ao horizonte, com destaque para o LinkedIn!)
+      function criarAdesivoInterno(yawEsq, yawDir, elevTop, elevBot, mapa, inset = .910) {
+        const S = 4, pos = [], uvs = [];
+        const pt = (tu, tv) => ptEsferaInterna(yawEsq + (yawDir - yawEsq) * tu, elevTop + (elevBot - elevTop) * tv, inset);
+        for (let i = 0; i < S; i++) for (let j = 0; j < S; j++) {
+          const u0 = j / S, u1 = (j + 1) / S, v0 = i / S, v1 = (i + 1) / S;
+          const p00 = pt(u0, v0), p10 = pt(u1, v0), p01 = pt(u0, v1), p11 = pt(u1, v1);
+          pos.push(
+            p00.x, p00.y, p00.z, p01.x, p01.y, p01.z, p11.x, p11.y, p11.z,
+            p00.x, p00.y, p00.z, p11.x, p11.y, p11.z, p10.x, p10.y, p10.z
+          );
+          uvs.push(u0, 1 - v0, u0, 1 - v1, u1, 1 - v1, u0, 1 - v0, u1, 1 - v1, u1, 1 - v0);
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+        geo.computeVertexNormals();
+        const m = new THREE.Mesh(geo, basico({ map: mapa, transparent: true, alphaTest: .35, side: THREE.DoubleSide }));
+        m.userData.semAssar = true;
+        g.add(m);
+        return m;
+      }
+
+      // Adesivo 1 (parede interna esquerda, destaque principal): Cartaz LinkedIn + Herllon
+      const texAdLinkedIn = tex(96, 96, (x, W, H) => {
+        px(x, P.tinta, 3, 4, W - 6, H - 8);
+        px(x, '#F7F3EA', 5, 6, W - 10, H - 12);
+        px(x, 'rgba(255,210,63,.85)', 2, 2, 16, 6);
+        px(x, 'rgba(255,210,63,.85)', W - 18, 2, 16, 6);
+        desenharLogoLinkedIn(x, 26, 11, 44);
+        centralizar(x, 'LINKEDIN', W, 58, '#0A66C2', 11);
+        centralizar(x, 'HERLLON', W, 70, P.tinta, 10);
+        px(x, P.sinal, 14, 81, W - 28, 9);
+        centralizar(x, 'DIGA OI >', W, 81, P.tinta, 9);
+      }, false);
+      criarAdesivoInterno(-1.18, -.46, .52, -.06, texAdLinkedIn);
+
+      // Adesivo 2 (parede interna esquerda inferior): clássico CHAVEIRO 24H amarelo
+      const texAdChaveiro = tex(80, 52, (x, W, H) => {
+        px(x, P.tinta, 1, 1, W - 2, H - 2);
+        px(x, P.sinal, 3, 3, W - 6, H - 6);
+        px(x, P.tinta, 3, 3, W - 6, 14);
+        centralizar(x, 'CHAVEIRO', W, 4, P.sinal, 11);
+        px(x, P.tinta, 9, 23, 9, 9); px(x, P.sinal, 11, 25, 5, 5);
+        px(x, P.tinta, 18, 26, 14, 3); px(x, P.tinta, 25, 29, 2, 4); px(x, P.tinta, 29, 29, 2, 3);
+        escrever(x, '24H', 37, 20, '#C8223C', 14);
+        centralizar(x, 'ABRE TUDO', W, 37, P.tinta, 9);
+      }, false);
+      criarAdesivoInterno(-1.02, -.45, -.11, -.47, texAdChaveiro);
+
+      // Adesivo 3 (parede interna direita superior, visível para quem vem do CAFÉ 2000): selo azul LinkedIn
+      const texAdLinkedInDir = tex(88, 76, (x, W, H) => {
+        px(x, P.tinta, 2, 2, W - 4, H - 4);
+        px(x, '#0A66C2', 4, 4, W - 8, H - 8);
+        px(x, '#2D8AE8', 4, 4, W - 8, 3);
+        px(x, '#F7F3EA', 24, 9, 40, 40);
+        desenharLogoLinkedIn(x, 26, 11, 36);
+        centralizar(x, 'HERLLON', W, 51, '#FFFFFF', 10);
+        centralizar(x, 'CONECTE-SE', W, 62, P.sinal, 9);
+      }, false);
+      criarAdesivoInterno(.46, 1.18, .50, -.04, texAdLinkedInDir);
+
+      // Adesivo 4 (parede interna direita inferior): panfleto FRETE & MUDANÇA com tirinhas de telefone
+      const texAdFrete = tex(80, 64, (x, W, H) => {
+        px(x, P.tinta, 2, 1, W - 4, 46);
+        px(x, '#F5EFE2', 4, 3, W - 8, 42);
+        px(x, P.ciano, 4, 3, W - 8, 15);
+        centralizar(x, 'FRETE', W, 4, P.tinta, 12);
+        centralizar(x, 'MUDANCA', W, 20, P.tinta, 10);
+        px(x, '#1C5BC0', 12, 33, 12, 7); px(x, P.choque, 24, 35, 6, 5);
+        px(x, P.tinta, 14, 40, 3, 3); px(x, P.tinta, 25, 40, 3, 3);
+        escrever(x, 'RAPIDO!', 34, 33, '#1C5BC0', 9);
+        for (let k = 0; k < 5; k++) {
+          if (k === 2) continue;
+          const tx = 6 + k * 14;
+          px(x, P.tinta, tx, 47, 11, 15);
+          px(x, '#F5EFE2', tx + 1, 47, 9, 13);
+          px(x, '#1C5BC0', tx + 4, 50, 2, 8);
+        }
+      }, false);
+      criarAdesivoInterno(.45, 1.02, -.10, -.47, texAdFrete);
+
+      // Adesivo 5 (placa oficial no fundo acima do telefone + selinho vizinho JOIA GUIOZA)
+      const texPlacaTel = tex(76, 40, (x, W, H) => {
+        px(x, P.tinta, 1, 1, W - 2, H - 2);
+        px(x, '#F5EFE2', 3, 3, W - 6, H - 6);
+        px(x, '#1C5BC0', 3, 3, W - 6, 12);
+        centralizar(x, 'ESQUINA TEL', W, 4, P.sinal, 9);
+        centralizar(x, 'LIGUE GRATIS', W, 17, P.tinta, 9);
+        centralizar(x, 'DISK HERLLON', W, 27, '#0A66C2', 9);
+      }, false);
+      criarAdesivoInterno(-.38, .38, .66, .30, texPlacaTel);
+
+      const texAdJoia = tex(64, 34, (x, W, H) => {
+        px(x, P.tinta, 1, 1, W - 2, H - 2);
+        px(x, P.choque, 3, 3, W - 6, H - 6);
+        centralizar(x, 'JOIA', W, 4, P.sinal, 12);
+        centralizar(x, 'GUIOZA!', W, 18, P.papel, 10);
+      }, false);
+      criarAdesivoInterno(.42, 1.02, .80, .56, texAdJoia);
+
+      // 4) Pedestal tubular curvado clássico do Chu II + base parafusada na calçada
+      const sombraBase = new THREE.Mesh(
+        new THREE.CircleGeometry(.48, 12),
+        basico({ color: '#281E42', transparent: true, opacity: .34, depthWrite: false })
+      );
+      sombraBase.rotation.x = -Math.PI / 2; sombraBase.position.set(0, .004, -.12);
+      sombraBase.userData.semAssar = true; g.add(sombraBase);
+
+      const mAco = toon('#4B4A63'), mAcoEsc = toon('#2F2E44'), mAcoClr = toon('#72708C');
+      const addP = (geo, mat, x, y, z, rx = 0, ry = 0, rz = 0, sombra = true) => {
+        const m = malha(geo, mat, sombra); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); g.add(m); return m;
+      };
+      // sapata quadrada parafusada na calçada
+      addP(rbox(.38, .042, .38), mAcoEsc, 0, .021, -.22);
+      addP(rbox(.26, .034, .26), mAco, 0, .058, -.22);
+      for (const [bx, bz] of [[-.14, -.14], [.14, -.14], [-.14, .14], [.14, .14]]) {
+        addP(new THREE.CylinderGeometry(.016, .016, .024, 6), mAcoClr, bx, .052, -.22 + bz, 0, 0, 0, false);
+      }
+      // tubo curvo de aço (sai da base, acompanha a curvatura e entra nas costas da concha)
+      const curvaPoste = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, .06, -.22),
+        new THREE.Vector3(0, .62, -.22),
+        new THREE.Vector3(0, 1.05, -.25),
+        new THREE.Vector3(0, 1.38, -.37),
+        new THREE.Vector3(0, 1.56, -.43),
+        new THREE.Vector3(0, 1.62, -.33),
+      ]);
+      g.add(malha(new THREE.TubeGeometry(curvaPoste, 14, .046, 8, false), mAco));
+      addP(new THREE.CylinderGeometry(.064, .072, .08, 8), mAcoEsc, 0, .10, -.22); // colarinho inferior
+      // adesivo pequeno de manutenção/serviço no tubo
+      const texSeloPoste = tex(32, 32, (x, W, H) => {
+        px(x, P.sinal, 0, 0, W, H); px(x, P.tinta, 0, 0, W, 3); px(x, P.tinta, 0, H - 3, W, 3);
+        centralizar(x, 'TEL', W, 5, P.tinta, 10); centralizar(x, '042', W, 17, '#1C5BC0', 10);
+      }, false);
+      const mSeloPoste = addP(new THREE.CylinderGeometry(.049, .049, .14, 8, 1, true), basico({ map: texSeloPoste }), 0, .78, -.22, 0, 0, 0, false);
+      mSeloPoste.userData.semAssar = true;
+
+      // 5) Aparelho de telefone público brasileiro (cartão indutivo + prateleira + monofone + cabo espiral)
+      // prateleira perfurada embaixo do telefone (encaixada dentro da curva esférica da concha)
+      addP(rbox(.32, .024, .14), mAco, 0, 1.29, -.21);
+      addP(rbox(.30, .016, .018), mAcoClr, 0, 1.306, -.145, 0, 0, 0, false); // batente frontal da prateleira
+      for (const sx of [-.12, .12]) addP(rbox(.022, .055, .07), mAcoEsc, sx, 1.255, -.24, .28, 0, 0, false);
+      // suporte traseiro metálico interno
+      addP(rbox(.26, .36, .05), mAcoEsc, 0, 1.53, -.34);
+      // corpo principal do aparelho
+      addP(rbox(.23, .33, .11), mAco, 0, 1.51, -.26);
+      addP(rbox(.24, .062, .125), mAcoEsc, 0, 1.695, -.255, .14, 0, 0); // capota superior acima do visor LCD
+      // painel frontal em pixel art: visor LCD verde aceso, teclado 3x4 metálico, botões vermelho/amarelo e fenda do cartão
+      const texPainelTel = tex(64, 96, (x, W, H) => {
+        px(x, '#2D344A', 0, 0, W, H);
+        px(x, '#4A5473', 2, 2, W - 4, H - 4);
+        px(x, '#22283B', 4, 4, W - 8, H - 8);
+        // visor LCD verde iluminado
+        px(x, '#101826', 8, 8, 48, 18);
+        px(x, '#86F2A6', 10, 10, 44, 14);
+        px(x, '#A8FBC0', 10, 10, 44, 3);
+        centralizar(x, 'LIGUE!', W, 11, '#123320', 11);
+        // teclado 3x4 prateado com destaque
+        for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
+          const kx = 10 + c * 10, ky = 32 + r * 10;
+          px(x, '#141928', kx, ky, 8, 8);
+          px(x, '#D5DBE8', kx + 1, ky + 1, 6, 6);
+          px(x, '#FFFFFF', kx + 1, ky + 1, 5, 1);
+        }
+        // coluna lateral: fenda do cartão telefônico + botões vermelho/amarelo
+        px(x, '#101420', 43, 32, 13, 24);
+        px(x, P.sinal, 44, 33, 11, 5);   // seta cartão
+        px(x, '#090C14', 45, 40, 9, 13); // ranhura do cartão
+        px(x, '#E53E4E', 43, 59, 6, 6);  // botão vermelho
+        px(x, P.sinal, 51, 59, 6, 6);    // botão amarelo
+        // grade de som / devolução
+        for (let s = 0; s < 5; s++) px(x, '#111624', 12 + s * 8, 77, 5, 7);
+      }, false);
+      const mPainelTel = new THREE.Mesh(new THREE.PlaneGeometry(.21, .31), basico({ map: texPainelTel }));
+      mPainelTel.position.set(0, 1.505, -.203);
+      mPainelTel.userData.semAssar = true;
+      g.add(mPainelTel);
+
+      // Cartão telefônico brasileiro colorido espetado pela metade na leitora!
+      const texCartao = tex(24, 16, (x, W, H) => {
+        px(x, P.sinal, 0, 0, W, H);
+        px(x, P.choque, 0, 0, W, 5);
+        px(x, P.ciano, 2, 7, 9, 6);
+        px(x, '#1C5BC0', 13, 7, 9, 6);
+      }, false);
+      const mCartao = new THREE.Mesh(rbox(.046, .006, .054), basico({ map: texCartao }));
+      mCartao.position.set(.055, 1.515, -.182);
+      mCartao.rotation.set(.12, .05, 0);
+      mCartao.userData.semAssar = true;
+      g.add(mCartao);
+
+      // Gancho lateral + Monofone 3D preto + cabo espiral blindado
+      addP(rbox(.05, .06, .05), mAcoClr, -.125, 1.57, -.245, 0, 0, 0, false);
+      const monofone = new THREE.Group();
+      monofone.position.set(-.152, 1.525, -.225);
+      const mFioPreto = toon('#232033'), mFioLuz = toon('#3A3652');
+      const mf = (geo, mat, x, y, z, rx = 0) => { const m = malha(geo, mat, false); m.position.set(x, y, z); m.rotation.x = rx; monofone.add(m); };
+      mf(rbox(.042, .20, .036), mFioPreto, 0, 0, 0);          // haste do monofone
+      mf(rbox(.052, .064, .052), mFioLuz, 0, .095, .016, .12); // cápsula auricular
+      mf(rbox(.050, .060, .050), mFioLuz, 0, -.095, .016, -.12); // microfone
+      g.add(monofone);
+
+      // Cabo espiralado pendendo do aparelho até o monofone
+      const ptsCabo = [];
+      for (let i = 0; i <= 18; i++) {
+        const t = i / 18;
+        const bx = -.05 + (-.152 + .05) * t;
+        const by = 1.35 + (1.42 - 1.35) * t - Math.sin(t * Math.PI) * .17;
+        const bz = -.22 + Math.sin(t * Math.PI) * .04;
+        const ang = t * Math.PI * 10;
+        ptsCabo.push(new THREE.Vector3(bx + Math.cos(ang) * .009, by, bz + Math.sin(ang) * .009));
+      }
+      g.add(malha(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ptsCabo), 28, .008, 5, false), mAcoClr, false));
+
+      // Ondas de toque sutis (aparecem pulsando quando o jogador se aproxima convidando a atender)
+      const ondas = new THREE.Group();
+      ondas.position.set(-.19, 1.66, -.14);
+      const matOnda = basico({ color: P.sinal, transparent: true, opacity: .88, side: THREE.DoubleSide });
+      for (const [r0, r1, dy] of [[.045, .065, .02], [.085, .105, .05]]) {
+        const arc = new THREE.Mesh(new THREE.RingGeometry(r0, r1, 8, 1, Math.PI * .62, Math.PI * .72), matOnda);
+        arc.position.y = dy; arc.userData.semAssar = true;
+        ondas.add(arc);
+      }
+      ondas.visible = false;
+      g.add(ondas);
+
+      // Losango dourado acima do orelhão (sinaliza contato interativo sem confundir com os 7 losangos rosa de histórias)
+      const marcador = new THREE.Mesh(
+        new THREE.OctahedronGeometry(.145, 0),
+        basico({ color: P.sinal })
+      );
+      marcador.scale.set(1, 1.35, 1);
+      marcador.position.set(0, 2.58, 0);
+      marcador.userData.semAssar = true;
+      g.add(marcador);
+
+      bloqueio(px0 - .47, px0 + .47, pz0 - .47, pz0 + .44);
+      return { g, altura: 2.38, marcador, baseMarcador: 2.58, monofone, monofoneBase: monofone.position.clone(), ondas };
+    }
+    const ORELHAO_POS = [11.35, 7.62];
+    const ORELHAO_OBJ = criarOrelhao(ORELHAO_POS[0], ORELHAO_POS[1], 0);
+
     // NPCs de conversa: falam quando o jogador chega perto, mas não contam como história nem acrescentam camada na rádio
     const CONVERSAS = [{
       extra: true, nome: 'Seu Antônio, jornaleiro', p: MORADORES[2].p, pos: MORADORES[2].pos, rot: MORADORES[2].rot, ang: MORADORES[2].rot,
@@ -4993,6 +6038,18 @@
         { t: 'Jornal do dia! Tá dando uma volta? Quem tem o losango rosa em cima tem história pra contar.', e: 'feliz' },
         { t: 'E se bater a pressa, o metrô ali no fim do calçadão leva direto para os cases.', e: 'neutro' }],
       opcoes: [{ r: 'Valeu, seu Antônio' }],
+    }, {
+      extra: true, fixo: true, orelhao: true, portraitHerllon: true, acaoPrompt: 'Ligar',
+      nome: 'Orelhão · Herllon Alves', p: ORELHAO_OBJ, pos: ORELHAO_POS, rot: 0, ang: 0, camFora: [0, 1],
+      falas: [
+        { t: 'Alô? Aqui é o Herllon! Que massa você ter ligado nesse orelhão. Curtiu a volta pela Esquina?', e: 'feliz' },
+        { t: 'Vamos fazer algo incrível juntos? Comece dizendo oi no meu LinkedIn ou manda um e-mail em herllon.alves@gmail.com.', e: 'feliz' },
+      ],
+      opcoes: [
+        { r: 'Abrir LinkedIn ↗', href: 'https://www.linkedin.com/in/herllon-alves/', novaAba: true, linkedin: true },
+        { r: 'Copiar e-mail', acao: 'copiarEmail' },
+        { r: 'Desligar' },
+      ],
     }];
 
     // =============== Entrada ===============
@@ -5001,8 +6058,22 @@
     const $ = (id) => document.getElementById(id);
     const UI = {
       inicio: $('inicio'), jogar: $('jogar'), dica: $('dica'), prompt: $('prompt'), dlg: $('dialogo'), nome: $('dlg-nome'), texto: $('dlg-texto'),
+      inicio: $('inicio'), jogar: $('jogar'), dica: $('dica'), prompt: $('prompt'), dlg: $('dialogo'),
+      portraitWrap: $('dlg-portrait-wrap'), portrait: $('dlg-portrait'),
+      nome: $('dlg-nome'), texto: $('dlg-texto'),
       leitor: $('dlg-leitor'), opcoes: $('dlg-opcoes'), dlgDica: $('dlg-dica'), som: $('som'), nota: $('nota-mov'), mapaBox: $('mapa-box'), mapa: $('mapa'), contador: $('contador')
     };
+    let portraitProm = null, portraitCtrl = null;
+    function obterPortraitHerllon() {
+      if (!portraitProm) {
+        portraitProm = montarPortraitHerllon(UI.portrait)
+          .then((ctrl) => { portraitCtrl = ctrl; return ctrl; })
+          .catch((err) => { console.warn('Retrato 3D do Herllon indisponível:', err); return null; });
+      }
+      return portraitProm;
+    }
+    // Pré-carrega o retrato 3D discretamente após a abertura para responder na hora ao atender o orelhão
+    setTimeout(() => { obterPortraitHerllon(); }, 600);
     UI.jogar.textContent = 'Jogar'; UI.jogar.disabled = false;
     if (reduzMov) UI.nota.textContent = 'Movimento reduzido ativo: pulsação e efeitos na batida ficam desligados.';
     UI.jogar.addEventListener('click', () => { UI.inicio.hidden = true; UI.dica.hidden = false; UI.mapaBox.hidden = false; jogando = true; canvas.focus(); });
@@ -5043,9 +6114,10 @@
       }
       const r = canvas.getBoundingClientRect();
       ray.setFromCamera(new THREE.Vector2(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1), camera);
-      for (const n of HISTORIAS) if (ray.intersectObject(n.p.g, true).length || (n.parceiro && ray.intersectObject(n.parceiro.p.g, true).length)) {
+      for (const n of [...HISTORIAS, ...CONVERSAS]) if (ray.intersectObject(n.p.g, true).length || (n.parceiro && ray.intersectObject(n.parceiro.p.g, true).length)) {
         const fx = n.camFora ? n.camFora[0] : Math.sin(n.rot), fz = n.camFora ? n.camFora[1] : Math.cos(n.rot);
-        alvo = new THREE.Vector3(n.pos[0] + fx * 1.2, 0, n.pos[1] + fz * 1.2); falarAoChegar = n; return;
+        const distAlvo = n.orelhao ? 1.35 : 1.2;
+        alvo = new THREE.Vector3(n.pos[0] + fx * distAlvo, 0, n.pos[1] + fz * distAlvo); falarAoChegar = n; return;
       }
       const ponto = new THREE.Vector3(); if (ray.ray.intersectPlane(planoChao, ponto)) { alvo = ponto; falarAoChegar = null; }
     });
@@ -5094,7 +6166,22 @@
       } else if (n.extra) {
         n.visto = true;
       }
+      const comPortrait = !!n.portraitHerllon;
+      UI.dlg.classList.toggle('com-portrait', comPortrait);
+      UI.portraitWrap.hidden = !comPortrait;
       UI.prompt.hidden = true; UI.dica.hidden = true; UI.dlg.hidden = false; UI.nome.textContent = n.nome;
+      if (comPortrait) {
+        obterPortraitHerllon().then((ctrl) => {
+          if (ctrl && dialogo.aberto && dialogo.npc === n) {
+            ctrl.setAtivo(true);
+            ctrl.setFalando(dialogo.digitando);
+            ctrl.pulsar(2.1);
+          }
+        });
+      } else {
+        portraitCtrl?.setFalando(false);
+        portraitCtrl?.setAtivo(false);
+      }
       mostrarFala();
     }
     function mostrarFala() {
@@ -5103,20 +6190,36 @@
       UI.opcoes.innerHTML = ''; UI.leitor.textContent = f.t;
       dialogo.mostrado = reduzMov ? f.t.length : 0; dialogo.digitando = !reduzMov;
       UI.texto.textContent = reduzMov ? f.t : ''; UI.dlgDica.hidden = false;
+      if (dialogo.npc?.portraitHerllon && portraitCtrl) {
+        portraitCtrl.setFalando(dialogo.digitando);
+        portraitCtrl.pulsar(1.8);
+      }
       if (reduzMov) terminouFala();
     }
     function terminouFala() {
       dialogo.digitando = false;
       const n = dialogo.npc, f = n.falas[dialogo.i];
       if (n.p.face && n.p.exprs) n.p.face.map = n.p.exprs[f.e];
+      if (n.portraitHerllon && portraitCtrl) portraitCtrl.setFalando(false);
       if (dialogo.i === n.falas.length - 1) {
         UI.dlgDica.hidden = true; dialogo.opcoesEm = relogio();
         n.opcoes.forEach((o, idx) => {
           const b = document.createElement(o.href ? 'a' : 'button');
-          b.className = 'btn' + (o.cta ? ' cta' : ''); b.textContent = o.r;
+          b.className = 'btn' + (o.cta ? ' cta' : '') + (o.linkedin ? ' linkedin' : '');
+          if (o.linkedin) {
+            b.innerHTML = `<span class="in-mark" aria-hidden="true">in</span><span>${o.r}</span>`;
+          } else {
+            b.textContent = o.r;
+          }
           if (o.href) { b.href = o.href; if (o.novaAba) { b.target = '_blank'; b.rel = 'noopener'; } } else b.type = 'button';
           if (o.acao === 'som') b.addEventListener('click', () => { alternarSom(); fecharDialogo(); });
           else if (o.acao === 'cafune') b.addEventListener('click', () => { fecharDialogo(); iniciarCarinho(n); });
+          else if (o.acao === 'copiarEmail') b.addEventListener('click', () => {
+            const email = 'herllon.alves@gmail.com';
+            const confirmar = () => { b.textContent = 'E-mail copiado! ✓'; portraitCtrl?.pulsar(2.2); };
+            if (navigator.clipboard?.writeText) navigator.clipboard.writeText(email).then(confirmar, confirmar);
+            else confirmar();
+          });
           else if (!o.href) b.addEventListener('click', fecharDialogo);
           UI.opcoes.appendChild(b); if (idx === 0) b.focus();
         });
@@ -5131,6 +6234,10 @@
       const n = dialogo.npc;
       if (n?.p.face && n.p.exprs) n.p.face.map = n.p.exprs.neutro;
       dialogo.aberto = false; dialogo.npc = null; UI.dlg.hidden = true; UI.dica.hidden = false; canvas.focus();
+      dialogo.aberto = false; dialogo.npc = null; UI.dlg.hidden = true; UI.dica.hidden = false;
+      UI.dlg.classList.remove('com-portrait'); UI.portraitWrap.hidden = true;
+      portraitCtrl?.setFalando(false); portraitCtrl?.setAtivo(false);
+      canvas.focus();
       if (n?.saida) { // quem desiste de sair dá meia-volta e se afasta da boca
         const j = jogador.g; j.rotation.y += Math.PI;
         j.position.x += Math.sin(j.rotation.y) * 1.4; j.position.z += Math.cos(j.rotation.y) * 1.4;
@@ -5147,7 +6254,7 @@
     // nível de cada canal (linear), medido com ponderação K e o piano como referência:
     // baixo +1,5 dB, flauta +1, vibrafone -2, violão -3, bumbo -2, aro -9 (estalo), chocalho -14
     const NIVEL = { piano: 1, baixo: .452, chocalho: 1.778, aro: 1.995, bumbo: .49, violao: 1.245, vibra: .7, flauta: .841 }; // conferido a 44,1 kHz
-    const CAMADAS = ['', '+ aro', '+ violão', '+ bumbo', '+ vibrafone', '+ flauta', '+ contracanto', 'completa'];
+    const CAMADAS = ['', '+ aro', '+ violão', '+ bumbo', '+ vibrafone', '+ flauta', 'completa'];
     const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
     // acorde: [baixo, vozes do piano] em MIDI (41 = Fá2)
     const ACORDES = {
@@ -5298,7 +6405,7 @@
         for (const [p, q, dur] of BAIXO) if (p === ps) baixo(t, q ? quinta(raiz) : raiz, dur * d, .32);
         chocalho(t, .05 * (ps % 4 === 2 ? 1 : ps & 1 ? .55 : .35));
         if (cam >= 1 && (ps === 4 || ps === 12)) aro(t, .12);
-        if (cam >= 2) for (const [p, i] of (cam >= 7 && secao === 'C' ? VIOLAO_C : VIOLAO)) if (p === ps) violao(t, voz[i] < 60 ? voz[i] + 12 : voz[i], 3 * d, .22);
+        if (cam >= 2) for (const [p, i] of (cam >= 6 && secao === 'C' ? VIOLAO_C : VIOLAO)) if (p === ps) violao(t, voz[i] < 60 ? voz[i] + 12 : voz[i], 3 * d, .22);
         if (cam >= 3 && (ps === 0 || ps === 8)) bumbo(t, .4);
         if (cam >= 4 && ps >= 10 && !(ps & 1)) { // resposta à frase da flauta
           const responde = secao === 'B' ? cs % 4 === 3 : (cs & 1) === 1 && !(secao === 'C' && cs === 7);
@@ -5307,7 +6414,7 @@
         const mel = MELODIA[secao]?.get(ss);
         if (cam >= 5 && mel) flauta(t, mel[0], mel[1] * d, .13);
         if (cam >= 6 && secao === 'B') { const c = CONTRACANTO.get(ss); if (c) flauta(t, c[0], c[1] * d, .09); }
-        if (cam >= 7 && secao === 'C') {
+        if (cam >= 6 && secao === 'C') {
           if (mel) vibra(t, mel[0], mel[1] * d, .06);
           if (cs === 7 && BRILHO[ps]) vibra(t, BRILHO[ps], (ps === 12 ? 4 : 1) * d, .08);
         }
@@ -5396,6 +6503,9 @@
         c.fillStyle = n.visto ? P.concreto.sombra : (n.extra ? P.ciano : P.choque); c.beginPath(); c.arc(MX(n.pos[0]), MZ(n.pos[1]), 3.2, 0, 7); c.fill();
         c.strokeStyle = P.tinta; c.lineWidth = 1; c.stroke();
       }
+      // ponto azul-LinkedIn com anel dourado para o orelhão interativo no minimapa
+      c.fillStyle = '#0A66C2'; c.beginPath(); c.arc(MX(ORELHAO_POS[0]), MZ(ORELHAO_POS[1]), 3.4, 0, 7); c.fill();
+      c.strokeStyle = P.sinal; c.lineWidth = 1.5; c.stroke();
       const j = jogador.g, r = j.rotation.y;
       c.save(); c.translate(MX(j.position.x), MZ(j.position.z)); c.rotate(-r + Math.PI);
       c.fillStyle = P.sinal; c.strokeStyle = P.tinta; c.beginPath(); c.moveTo(0, -5); c.lineTo(4, 4); c.lineTo(-4, 4); c.closePath(); c.fill(); c.stroke(); c.restore();
@@ -5488,9 +6598,13 @@
     // teto do carro embaixo do jogador quando os pés já passaram dele: dá para pousar e ficar em pé em cima do carro
     function alturaCarro(c) { // altura do teto medida na malha, só no miolo do carro (fora retrovisor e para-choque)
       const v = new THREE.Vector3(), fx = Math.sin(c.g.rotation.y), fz = Math.cos(c.g.rotation.y); let y1 = 0; c.g.updateMatrixWorld(true);
-      c.g.traverse((o) => { if (!o.isMesh) return; const p = o.geometry.attributes.position;
-        for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); const dx = v.x - c.g.position.x, dz = v.z - c.g.position.z;
-          if (Math.abs(dx * fx + dz * fz) < 1.1 && Math.abs(-dx * fz + dz * fx) < .6) y1 = Math.max(y1, v.y - c.g.position.y); } });
+      c.g.traverse((o) => {
+        if (!o.isMesh) return; const p = o.geometry.attributes.position;
+        for (let i = 0; i < p.count; i++) {
+          v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); const dx = v.x - c.g.position.x, dz = v.z - c.g.position.z;
+          if (Math.abs(dx * fx + dz * fz) < 1.1 && Math.abs(-dx * fz + dz * fx) < .6) y1 = Math.max(y1, v.y - c.g.position.y);
+        }
+      });
       return y1 || 1.6;
     }
     function tetoCarroSob(x, z, y) {
@@ -5512,339 +6626,374 @@
       const j = jogador.g.position;
       if (dialogo.aberto && !dialogo.npc.saida) { // na saída a câmera fica atrás, olhando para a boca
         const n = dialogo.npc.p.g.position, baixo = !!dialogo.npc.caoNpc;
-        if (dialogo.npc.parceiro) {
-          const pa = dialogo.npc.parceiro.p.g.position;
-          const foco = n.clone().add(pa).multiplyScalar(.5);
-          const fora = dialogo.npc.camFora
-            ? new THREE.Vector3(dialogo.npc.camFora[0], 0, dialogo.npc.camFora[1]).normalize()
-            : new THREE.Vector3(Math.sin(dialogo.npc.rot), 0, Math.cos(dialogo.npc.rot));
-          const lat = new THREE.Vector3(-fora.z, 0, fora.x);
-          // enquadra os dois lado a lado no portão (Dona Nair à esquerda no vão, Seu Jorge à direita na calçada) e desvia se o jogador chegar pelo lado esquerdo
-          const jogLat = (j.x - foco.x) * lat.x + (j.z - foco.z) * lat.z;
-          const offLat = jogLat > .25 ? -.35 : .45;
-          alvoCam = foco.clone().addScaledVector(fora, 3.25).addScaledVector(lat, offLat); alvoCam.y = 1.72;
-          alvoOlhar = foco.clone().addScaledVector(lat, .08); alvoOlhar.y = 1.12;
+        if (dialogo.npc.orelhao) {
+          // enquadra o orelhão em 3/4 exibindo a concha, o telefone, os adesivos internos (LinkedIn) e o jogador
+          const ladoEsq = j.x > n.x + .35;
+          alvoCam = new THREE.Vector3(n.x + (ladoEsq ? -1.18 : 1.32), 1.88, n.z + (ladoEsq ? 1.82 : 2.12));
+          alvoOlhar = new THREE.Vector3(n.x + (ladoEsq ? .04 : -.06), 1.52, n.z + .08);
+        } else if (dialogo.npc.parceiro) {
+            const pa = dialogo.npc.parceiro.p.g.position;
+            const foco = n.clone().add(pa).multiplyScalar(.5);
+            const fora = dialogo.npc.camFora
+              ? new THREE.Vector3(dialogo.npc.camFora[0], 0, dialogo.npc.camFora[1]).normalize()
+              : new THREE.Vector3(Math.sin(dialogo.npc.rot), 0, Math.cos(dialogo.npc.rot));
+            const lat = new THREE.Vector3(-fora.z, 0, fora.x);
+            // enquadra os dois lado a lado no portão (Dona Nair à esquerda no vão, Seu Jorge à direita na calçada) e desvia se o jogador chegar pelo lado esquerdo
+            const jogLat = (j.x - foco.x) * lat.x + (j.z - foco.z) * lat.z;
+            const offLat = jogLat > .25 ? -.35 : .45;
+            alvoCam = foco.clone().addScaledVector(fora, 3.25).addScaledVector(lat, offLat); alvoCam.y = 1.72;
+            alvoOlhar = foco.clone().addScaledVector(lat, .08); alvoOlhar.y = 1.12;
+          } else {
+            const meio = n.clone().add(j).multiplyScalar(.5), dir = j.clone().sub(n).setY(0).normalize();
+            const lado = new THREE.Vector3(dir.z, 0, -dir.x); if (lado.dot(meio) > 0) lado.negate();
+            const fora = dialogo.npc.camFora
+              ? new THREE.Vector3(dialogo.npc.camFora[0], 0, dialogo.npc.camFora[1]).normalize()
+              : new THREE.Vector3(Math.sin(dialogo.npc.rot), 0, Math.cos(dialogo.npc.rot));
+            alvoCam = meio.clone().addScaledVector(lado, baixo ? 2.3 : 2.9).addScaledVector(fora, baixo ? 1.1 : 1.5); alvoCam.y = baixo ? 1.35 : 1.75;
+            alvoOlhar = meio.clone().addScaledVector(dir, -.25); alvoOlhar.y = baixo ? .85 : 1.2;
+          }
+        } else if (carinho.ativo && carinho.alvo) {
+          // enquadramento escolhido uma vez por carinho (escolher a cada quadro fazia a câmera pular perto de parede)
+          if (carinho.camT0 !== carinho.t0) { carinho.camT0 = carinho.t0; escolherCamCarinho(); }
+          alvoCam = carinho.camPos; alvoOlhar = carinho.camOlhar;
         } else {
-          const meio = n.clone().add(j).multiplyScalar(.5), dir = j.clone().sub(n).setY(0).normalize();
-          const lado = new THREE.Vector3(dir.z, 0, -dir.x); if (lado.dot(meio) > 0) lado.negate();
-          const fora = dialogo.npc.camFora
-            ? new THREE.Vector3(dialogo.npc.camFora[0], 0, dialogo.npc.camFora[1]).normalize()
-            : new THREE.Vector3(Math.sin(dialogo.npc.rot), 0, Math.cos(dialogo.npc.rot));
-          alvoCam = meio.clone().addScaledVector(lado, baixo ? 2.3 : 2.9).addScaledVector(fora, baixo ? 1.1 : 1.5); alvoCam.y = baixo ? 1.35 : 1.75;
-          alvoOlhar = meio.clone().addScaledVector(dir, -.25); alvoOlhar.y = baixo ? .85 : 1.2;
+          frente.set(Math.sin(camYaw), 0, Math.cos(camYaw)); // a câmera segue o próprio rumo, não o giro do corpo
+          const yCam = j.y - puloJog.h * .58; // acompanha o pulo com leveza sem sacudir o horizonte
+          alvoCam = j.clone().addScaledVector(frente, -4.8); alvoCam.y = yCam + 2.45;
+          alvoOlhar = j.clone().addScaledVector(frente, 2); alvoOlhar.y = yCam + 1.3 + puloJog.h * .3;
         }
-      } else if (carinho.ativo && carinho.alvo) {
-        // enquadramento escolhido uma vez por carinho (escolher a cada quadro fazia a câmera pular perto de parede)
-        if (carinho.camT0 !== carinho.t0) { carinho.camT0 = carinho.t0; escolherCamCarinho(); }
-        alvoCam = carinho.camPos; alvoOlhar = carinho.camOlhar;
-      } else {
-        frente.set(Math.sin(camYaw), 0, Math.cos(camYaw)); // a câmera segue o próprio rumo, não o giro do corpo
-        const yCam = j.y - puloJog.h * .58; // acompanha o pulo com leveza sem sacudir o horizonte
-        alvoCam = j.clone().addScaledVector(frente, -4.8); alvoCam.y = yCam + 2.45;
-        alvoOlhar = j.clone().addScaledVector(frente, 2); alvoOlhar.y = yCam + 1.3 + puloJog.h * .3;
+        // câmera não atravessa prédio: encolhe na hora ao bater e volta devagar quando libera (na quina da parede não fica pulando)
+        const cabeca = j.clone(); cabeca.y += 1.6;
+        const rumo = alvoCam.clone().sub(cabeca), dist = rumo.length(); rumo.normalize();
+        raioCam.set(cabeca, rumo); raioCam.far = dist;
+        const hit = raioCam.intersectObjects(predios, false)[0];
+        const livre = hit ? Math.max(.6, hit.distance - .35) : dist;
+        distCam = instantaneo || distCam === null || livre < distCam ? livre : distCam + (livre - distCam) * (1 - Math.exp(-dt * 2.5));
+        if (distCam < dist) alvoCam.copy(cabeca).addScaledVector(rumo, distCam);
+        const k = instantaneo ? 1 : 1 - Math.exp(-dt * 5);
+        camPos.lerp(alvoCam, k); camOlha.lerp(alvoOlhar, k);
+        camera.position.copy(camPos); camera.lookAt(camOlha);
+        sol.position.copy(j).add(new THREE.Vector3(-9, 18, 11)); sol.target.position.copy(j);
       }
-      // câmera não atravessa prédio: encolhe na hora ao bater e volta devagar quando libera (na quina da parede não fica pulando)
-      const cabeca = j.clone(); cabeca.y += 1.6;
-      const rumo = alvoCam.clone().sub(cabeca), dist = rumo.length(); rumo.normalize();
-      raioCam.set(cabeca, rumo); raioCam.far = dist;
-      const hit = raioCam.intersectObjects(predios, false)[0];
-      const livre = hit ? Math.max(.6, hit.distance - .35) : dist;
-      distCam = instantaneo || distCam === null || livre < distCam ? livre : distCam + (livre - distCam) * (1 - Math.exp(-dt * 2.5));
-      if (distCam < dist) alvoCam.copy(cabeca).addScaledVector(rumo, distCam);
-      const k = instantaneo ? 1 : 1 - Math.exp(-dt * 5);
-      camPos.lerp(alvoCam, k); camOlha.lerp(alvoOlhar, k);
-      camera.position.copy(camPos); camera.lookAt(camOlha);
-      sol.position.copy(j).add(new THREE.Vector3(-9, 18, 11)); sol.target.position.copy(j);
-    }
 
-    function quadro() {
-      requestAnimationFrame(quadro);
-      const t = relogio(), dt = Math.min(.05, t - anterior); anterior = t;
-      const fase = (t / DUR_BATIDA) % 1, pulso = fase < .2 ? 1 - fase / .2 : 0, batida = Math.floor(t / DUR_BATIDA);
+      function quadro() {
+        requestAnimationFrame(quadro);
+        const t = relogio(), dt = Math.min(.05, t - anterior); anterior = t;
+        const fase = (t / DUR_BATIDA) % 1, pulso = fase < .2 ? 1 - fase / .2 : 0, batida = Math.floor(t / DUR_BATIDA);
 
-      // neons, caixas de som e telão na batida
-      const naBatida = somLigado && !reduzMov; // neon e caixas só pulsam com a rádio ligada
-      const b1 = naBatida ? .55 + .45 * pulso : 1, b2 = naBatida ? .55 + .45 * ((((t / DUR_BATIDA) + .5) % 1) < .2 ? 1 : 0) : 1;
-      neonRadio.color.setScalar(b1); luzRadio.intensity = 6 * b1; neonPix.color.setScalar(b2); luzPix.intensity = 4 * b2;
-      for (const c of caixasSom) c.scale.setScalar(naBatida ? 1 + pulso * .04 : 1);
-      if (carroParado.lanterna) carroParado.lanterna.color.set(Math.floor(t * 2) % 2 ? '#E03A3A' : '#FFB547');
-      if (batida !== ultimaBatida) { ultimaBatida = batida; if (batida % 6 === 0) slide = (slide + 1) % SLIDES.length; desenharTelao(slide, naBatida && batida % 2 === 0); }
-      for (const n of nuvens) { const u = n.userData; u.ang += dt * u.vel; n.position.set(Math.cos(u.ang) * u.r, u.y, Math.sin(u.ang) * u.r); }
-      domo.position.x = tampaCeu.position.x = camera.position.x; domo.position.z = tampaCeu.position.z = camera.position.z;
-      bando.position.set(Math.cos(t * .05) * 45, 28 + Math.sin(t * .3) * 2, Math.sin(t * .05) * 38); bando.rotation.y = -t * .05;
-      for (const a of aves) {
-        const bate = Math.sin(t * 7 + a.fase) * .55, o = a.ossos;
-        if (o.Bone001) o.Bone001.rotation.z = bate;
-        if (o.Bone002) o.Bone002.rotation.z = bate * .55;
-        if (o.Bone003) o.Bone003.rotation.z = -bate;
-        if (o.Bone004) o.Bone004.rotation.z = -bate * .55;
-      }
-      gaviaoObj.position.set(Math.cos(-t * .08 + 1.2) * 32, 34 + Math.sin(t * .4) * 1.5, Math.sin(-t * .08 + 1.2) * 26);
-      gaviaoObj.rotation.y = t * .08 - 1.2 + Math.PI;
-      gaviaoObj.rotation.z = .18;
-      for (const lu of luzesAntena) lu.visible = Math.floor(t * 1.2 + lu.id) % 2 === 0;
-      if (!reduzMov) { // trem no viaduto: passa a cada 26 s, alternando o sentido
-        const ciclo = 26, k = (t % ciclo) / ciclo, sentido = Math.floor(t / ciclo) % 2 ? -1 : 1;
-        trem.visible = k < .6; trem.position.z = sentido * (-130 + 260 * Math.min(1, k / .6));
-      }
-      if (!reduzMov) for (const f of ANIM_BECOS) f(t); // exaustor, lâmpadas do grafite, roupa no varal e led da câmera
-
-      // controle tanque (e sequência "pet the dog" quando fazendo carinho)
-      let vel = 0, petPeso = 0, tPet = 0;
-      const j = jogador.g;
-      if (carinho.ativo && carinho.alvo) {
-        puloJog.noAr = false; puloJog.vy = 0; puloJog.buffer = 0; puloJog.h = 0; puloJog.pousoT = 0; puloJog.pousoW = 0;
-        tPet = t - carinho.t0;
-        const gCao = carinho.alvo.p ? carinho.alvo.p.g : carinho.alvo.g;
-        const ossosCao = carinho.alvo.p ? carinho.alvo.p.ossos : carinho.alvo.ossos;
-        const altCao = carinho.alvo.p ? carinho.alvo.p.altura : (carinho.alvo.altura || .7);
-        if (tPet < carinho.durAcao + .15) {
-          j.position.x += (carinho.posAlvo.x - j.position.x) * (1 - Math.exp(-dt * 10));
-          j.position.z += (carinho.posAlvo.z - j.position.z) * (1 - Math.exp(-dt * 10));
-          j.rotation.y += anguloDif(j.rotation.y, carinho.rotAlvo) * (1 - Math.exp(-dt * 12));
+        // neons, caixas de som e telão na batida
+        const naBatida = somLigado && !reduzMov; // neon e caixas só pulsam com a rádio ligada
+        const b1 = naBatida ? .55 + .45 * pulso : 1, b2 = naBatida ? .55 + .45 * ((((t / DUR_BATIDA) + .5) % 1) < .2 ? 1 : 0) : 1;
+        neonRadio.color.setScalar(b1); luzRadio.intensity = 6 * b1; neonPix.color.setScalar(b2); luzPix.intensity = 4 * b2;
+        for (const c of caixasSom) {
+          c.scale.set(naBatida ? 1 + pulso * .022 : 1, naBatida ? 1 + pulso * .038 : 1, naBatida ? 1 + pulso * .022 : 1);
+          if (c.userData.cone) c.userData.cone.position.z = c.userData.coneZ + (naBatida ? pulso * .042 : 0);
+          if (c.userData.vu) c.userData.vu.scale.x = naBatida ? (.32 + pulso * .68) : .22;
         }
-        petPeso = tPet < carinho.durAcao
-          ? suave(Math.min(1, tPet / .28))
-          : Math.max(0, 1 - (tPet - carinho.durAcao) / .35);
-        if (tPet >= carinho.durAcao && !carinho.coracoesSoltos) {
-          carinho.coracoesSoltos = true;
-          if (ossosCao?.Bone001) {
-            ossosCao.Bone001.getWorldPosition(tmpA);
-            tmpA.y += .28;
-          } else {
-            tmpA.copy(gCao.position); tmpA.y += altCao + .15;
+        if (carroParado.lanterna) carroParado.lanterna.color.set(Math.floor(t * 2) % 2 ? '#E03A3A' : '#FFB547');
+        if (batida !== ultimaBatida) { ultimaBatida = batida; if (batida % 6 === 0) slide = (slide + 1) % SLIDES.length; desenharTelao(slide, naBatida && batida % 2 === 0); }
+        for (const n of nuvens) { const u = n.userData; u.ang += dt * u.vel; n.position.set(Math.cos(u.ang) * u.r, u.y, Math.sin(u.ang) * u.r); }
+        domo.position.x = tampaCeu.position.x = camera.position.x; domo.position.z = tampaCeu.position.z = camera.position.z;
+        bando.position.set(Math.cos(t * .05) * 45, 28 + Math.sin(t * .3) * 2, Math.sin(t * .05) * 38); bando.rotation.y = -t * .05;
+        for (const a of aves) {
+          const bate = Math.sin(t * 7 + a.fase) * .55, o = a.ossos;
+          if (o.Bone001) o.Bone001.rotation.z = bate;
+          if (o.Bone002) o.Bone002.rotation.z = bate * .55;
+          if (o.Bone003) o.Bone003.rotation.z = -bate;
+          if (o.Bone004) o.Bone004.rotation.z = -bate * .55;
+        }
+        gaviaoObj.position.set(Math.cos(-t * .08 + 1.2) * 32, 34 + Math.sin(t * .4) * 1.5, Math.sin(-t * .08 + 1.2) * 26);
+        gaviaoObj.rotation.y = t * .08 - 1.2 + Math.PI;
+        gaviaoObj.rotation.z = .18;
+        for (const lu of luzesAntena) lu.visible = Math.floor(t * 1.2 + lu.id) % 2 === 0;
+        if (!reduzMov) { // trem no viaduto: passa a cada 26 s, alternando o sentido
+          const ciclo = 26, k = (t % ciclo) / ciclo, sentido = Math.floor(t / ciclo) % 2 ? -1 : 1;
+          trem.visible = k < .6; trem.position.z = sentido * (-130 + 260 * Math.min(1, k / .6));
+        }
+        if (!reduzMov) for (const f of ANIM_BECOS) f(t); // exaustor, lâmpadas do grafite, roupa no varal e led da câmera
+
+        // controle tanque (e sequência "pet the dog" quando fazendo carinho)
+        let vel = 0, petPeso = 0, tPet = 0;
+        const j = jogador.g;
+        if (carinho.ativo && carinho.alvo) {
+          puloJog.noAr = false; puloJog.vy = 0; puloJog.buffer = 0; puloJog.h = 0; puloJog.pousoT = 0; puloJog.pousoW = 0;
+          tPet = t - carinho.t0;
+          const gCao = carinho.alvo.p ? carinho.alvo.p.g : carinho.alvo.g;
+          const ossosCao = carinho.alvo.p ? carinho.alvo.p.ossos : carinho.alvo.ossos;
+          const altCao = carinho.alvo.p ? carinho.alvo.p.altura : (carinho.alvo.altura || .7);
+          if (tPet < carinho.durAcao + .15) {
+            j.position.x += (carinho.posAlvo.x - j.position.x) * (1 - Math.exp(-dt * 10));
+            j.position.z += (carinho.posAlvo.z - j.position.z) * (1 - Math.exp(-dt * 10));
+            j.rotation.y += anguloDif(j.rotation.y, carinho.rotAlvo) * (1 - Math.exp(-dt * 12));
           }
-          soltarCoracoes(tmpA, 7);
-          carinho.alvo.puloCoracaoAte = t + 1.2;
-        }
-        if (tPet >= carinho.durCam) carinho.ativo = false;
-        jogador.vAnda = jogador.vGiro = 0;
-      } else if (jogando && !dialogo.aberto) {
-        // controle relativo à câmera: a seta aponta para onde correr; o corpo vira rápido, arranca e freia firme
-        let ix = 0, iz = 0;
-        if (teclas.has('arrowleft') || teclas.has('a')) ix -= 1;
-        if (teclas.has('arrowright') || teclas.has('d')) ix += 1;
-        if (teclas.has('arrowup') || teclas.has('w')) iz += 1;
-        if (teclas.has('arrowdown') || teclas.has('s')) iz -= 1;
-        const sY = Math.sin(camYaw), cY = Math.cos(camYaw);
-        let dx = sY * iz - cY * ix, dz = cY * iz + sY * ix, vAlvo = 0;
-        if (dx || dz) vAlvo = VEL_CORRIDA;
-        else if (alvo) { // toque ou clique no chão: corre até o ponto e desacelera perto dele
-          dx = alvo.x - j.position.x; dz = alvo.z - j.position.z;
-          const dAlvo = Math.hypot(dx, dz);
-          if (dAlvo < .25) { alvo = null; dx = dz = 0; } else vAlvo = Math.min(VEL_CORRIDA, 1.5 + dAlvo * 3);
-        }
-        if (vAlvo > 0) {
-          const dif = anguloDif(j.rotation.y, Math.atan2(dx, dz));
-          j.rotation.y += dif * (1 - Math.exp(-dt * (puloJog.noAr ? 7.5 : 16)));
-          if (!puloJog.noAr && Math.abs(dif) > 1.7) vAlvo *= .3; // meia-volta no chão: quase para, gira e arranca de novo
-        }
-        const taxaMov = puloJog.noAr ? (vAlvo > (jogador.vAnda || 0) ? 7 : 2.2) : (vAlvo > (jogador.vAnda || 0) ? 11 : 14);
-        jogador.vAnda = (jogador.vAnda || 0) + (vAlvo - (jogador.vAnda || 0)) * (1 - Math.exp(-dt * taxaMov));
-        if (jogador.vAnda < .03) jogador.vAnda = 0;
-        vel = jogador.vAnda;
-        if (vel > 0) {
-          frente.set(Math.sin(j.rotation.y), 0, Math.cos(j.rotation.y)); j.position.addScaledVector(frente, vel * dt);
-          camYaw += Math.sin(anguloDif(camYaw, j.rotation.y)) * Math.min(1, vel / VEL_CORRIDA) * 1.5 * dt; // correndo de lado, a câmera vem para trás
-        }
-        colidir(j.position, .32);
-        const saida = SAIDAS.find((s) => dentro(s.zona, j.position.x, j.position.z));
-        if (saida) abrirDialogo(saida);
-      } else { jogador.vAnda = jogador.vGiro = 0; puloJog.buffer = 0; }
-
-      // física do pulo: alto e flutuante (~2,3 m, ~1,2 s), corte ao soltar Espaço cedo, jump buffer, pouso no teto dos carros e sombra no chão
-      const yChao = Math.max(naCalcada(j.position.x, j.position.z) ? .16 : 0, tetoCarroSob(j.position.x, j.position.z, j.position.y)); // ou o teto do carro
-      if (puloJog.buffer > 0) puloJog.buffer = Math.max(0, puloJog.buffer - dt);
-      if (!puloJog.noAr) puloJog.coyote = .08;
-      else if (puloJog.coyote > 0) puloJog.coyote = Math.max(0, puloJog.coyote - dt);
-      if (jogando && !dialogo.aberto && !carinho.ativo && puloJog.buffer > 0 && (!puloJog.noAr || puloJog.coyote > 0)) {
-        dispararPulo();
-      }
-      if (puloJog.noAr) {
-        if (puloJog.vy > PULO_CORTE && !teclas.has(' ')) puloJog.vy = PULO_CORTE; // soltou cedo: pulinho menor
-        const flutua = Math.abs(puloJog.vy) < PULO_FAIXA_FLUTUA ? PULO_FLUTUA : 1; // fica um instante no alto
-        puloJog.vy -= GRAV_PULO * (puloJog.vy < 0 ? PULO_QUEDA : 1) * flutua * dt;
-        j.position.y += puloJog.vy * dt;
-        if (j.position.y <= yChao && puloJog.vy <= 0) {
-          j.position.y = yChao;
-          puloJog.noAr = false;
-          puloJog.vy = 0;
-          puloJog.pousoDur = vel > 2.2 ? .13 : .19;
-          puloJog.pousoT = puloJog.pousoDur;
-        }
-      } else if (j.position.y - yChao > .3) { puloJog.noAr = true; puloJog.vy = 0; } // o carro saiu de baixo dos pés: cai
-      else j.position.y += (yChao - j.position.y) * Math.min(1, dt * 14);
-      if (puloJog.pousoT > 0) {
-        puloJog.pousoT = Math.max(0, puloJog.pousoT - dt);
-        puloJog.pousoW = suave(puloJog.pousoT / puloJog.pousoDur);
-      } else {
-        puloJog.pousoW = 0;
-      }
-      puloJog.h = Math.max(0, j.position.y - yChao);
-      if (jogador.sombra) { // sombra fica sempre no piso embaixo do jogador e encolhe conforme ele sobe
-        jogador.sombra.position.y = .012 - puloJog.h;
-        jogador.sombra.scale.setScalar(Math.max(.46, 1 - puloJog.h * .42));
-        jogador.sombra.material.opacity = .32 * Math.max(.38, 1 - puloJog.h * .45);
-      }
-      animar(jogador, dt, vel, pulso, t, false, petPeso, tPet, puloJog);
-      if (window.__poseTeste) window.__poseTeste(jogador); // gancho de teste: fixa uma fase da corrida para fotografar
-      if (!reduzMov) animarBichos(t, dt, j);
-      animarCoracoes(dt);
-
-      // carros: circulam no anel, entram no túnel desaparecendo suavemente e retornam ciclando entre os 9 modelos
-      for (const c of carros) {
-        if (c.estado === 'espera') {
-          c.espera -= dt;
-          if (c.espera <= 0) {
-            const saidaLivre = carros.every((o) => o === c || o.estado !== 'saindo' || o.u > 11.5);
-            if (saidaLivre) {
-              const n0 = carros.filter((o) => o !== c && o.faixaIdx === 0).length;
-              const n1 = carros.filter((o) => o !== c && o.faixaIdx === 1).length;
-              c.faixaIdx = n0 < n1 ? 0 : n1 < n0 ? 1 : (1 - c.faixaIdx);
-              c.faixa = FAIXAS[c.faixaIdx];
-              aplicarModeloCarro(c, proxSpecCarro(c.specId));
-              c.trocas++;
-              c.estado = 'saindo';
-              c.trilha = TRILHA_SAI[c.faixaIdx];
-              c.u = 0;
-              c.vel = 5.5;
-              c.voltas = rnd() < .75 ? 0 : 1;
-              posicionarCarro(c);
-            }
-          }
-          continue;
-        }
-        let alvoVel = 5.5;
-        const px = c.g.position.x, pz = c.g.position.z, fx = c.fx, fz = c.fz;
-        if (px < 50.5) {
-          const jdx = j.position.x - px, jdz = j.position.z - pz;
-          const jfwd = jdx * fx + jdz * fz, jlat = Math.abs(-jdx * fz + jdz * fx);
-          if (jfwd > .4 && jfwd < 4.8 && jlat < 1.55) alvoVel = 0;
-        }
-        for (const o of carros) { // segue só quem vai no mesmo sentido e na mesma faixa; quem cruza é resolvido pelo gestor do cruzamento
-          if (o === c || o.estado === 'espera' || o.op <= .2) continue;
-          const odx = o.g.position.x - px, odz = o.g.position.z - pz, fwd = odx * fx + odz * fz;
-          if (fwd <= .3 || fwd >= 8.2) continue;
-          if (Math.abs(-odx * fz + odz * fx) >= 1.7 || fx * o.fx + fz * o.fz < .3) continue;
-          alvoVel = Math.min(alvoVel, Math.max(0, (fwd - 4.7) * 2.4));
-        }
-        for (const w of PEDESTRES) { // pedestre à frente (atravessando na faixa): para e espera ele passar
-          const wdx = w.p.g.position.x - px, wdz = w.p.g.position.z - pz, wf = wdx * fx + wdz * fz;
-          if (wf > .3 && wf < 5.5 && Math.abs(-wdx * fz + wdz * fx) < 1.5) alvoVel = 0;
-        }
-        alvoVel = Math.min(alvoVel, cruzamento(c, px, pz, fx, fz, t));
-        const taxaVel = alvoVel < c.vel ? 7.0 : 3.5;
-        c.vel += (Math.max(0, alvoVel) - c.vel) * Math.min(1, dt * taxaVel);
-        const passo = c.vel * dt;
-        if (c.estado === 'anel') {
-          const { c: cam, dir } = c.faixa;
-          const dAntes = ((c.d % cam.L) + cam.L) % cam.L;
-          const dEnt = D_ENT[c.faixaIdx];
-          const distEnt = (((dEnt - dAntes) * dir) % cam.L + cam.L) % cam.L;
-          if (passo > 0 && distEnt <= passo && (distEnt > 0 || passo > .001)) {
-            if (c.voltas > 0) {
-              c.voltas--;
-              c.d = ((c.d + dir * passo) % cam.L + cam.L) % cam.L;
+          petPeso = tPet < carinho.durAcao
+            ? suave(Math.min(1, tPet / .28))
+            : Math.max(0, 1 - (tPet - carinho.durAcao) / .35);
+          if (tPet >= carinho.durAcao && !carinho.coracoesSoltos) {
+            carinho.coracoesSoltos = true;
+            if (ossosCao?.Bone001) {
+              ossosCao.Bone001.getWorldPosition(tmpA);
+              tmpA.y += .28;
             } else {
-              c.estado = 'entrando';
-              c.trilha = TRILHA_ENT[c.faixaIdx];
-              c.u = Math.max(0, passo - distEnt);
+              tmpA.copy(gCao.position); tmpA.y += altCao + .15;
             }
-          } else {
-            c.d = ((c.d + dir * passo) % cam.L + cam.L) % cam.L;
+            soltarCoracoes(tmpA, 7);
+            carinho.alvo.puloCoracaoAte = t + 1.2;
           }
-        } else if (c.estado === 'entrando') {
-          c.u += passo;
-          if (c.u >= c.trilha.L) {
-            c.u = c.trilha.L;
-            posicionarCarro(c);
-            c.estado = 'espera';
-            c.espera = .7 + rnd() * 2.0;
-            c.vel = 0;
+          if (tPet >= carinho.durCam) carinho.ativo = false;
+          jogador.vAnda = jogador.vGiro = 0;
+        } else if (jogando && !dialogo.aberto) {
+          // controle relativo à câmera: a seta aponta para onde correr; o corpo vira rápido, arranca e freia firme
+          let ix = 0, iz = 0;
+          if (teclas.has('arrowleft') || teclas.has('a')) ix -= 1;
+          if (teclas.has('arrowright') || teclas.has('d')) ix += 1;
+          if (teclas.has('arrowup') || teclas.has('w')) iz += 1;
+          if (teclas.has('arrowdown') || teclas.has('s')) iz -= 1;
+          const sY = Math.sin(camYaw), cY = Math.cos(camYaw);
+          let dx = sY * iz - cY * ix, dz = cY * iz + sY * ix, vAlvo = 0;
+          if (dx || dz) vAlvo = VEL_CORRIDA;
+          else if (alvo) { // toque ou clique no chão: corre até o ponto e desacelera perto dele
+            dx = alvo.x - j.position.x; dz = alvo.z - j.position.z;
+            const dAlvo = Math.hypot(dx, dz);
+            if (dAlvo < .25) { alvo = null; dx = dz = 0; } else vAlvo = Math.min(VEL_CORRIDA, 1.5 + dAlvo * 3);
+          }
+          if (vAlvo > 0) {
+            const dif = anguloDif(j.rotation.y, Math.atan2(dx, dz));
+            j.rotation.y += dif * (1 - Math.exp(-dt * (puloJog.noAr ? 7.5 : 16)));
+            if (!puloJog.noAr && Math.abs(dif) > 1.7) vAlvo *= .3; // meia-volta no chão: quase para, gira e arranca de novo
+          }
+          const taxaMov = puloJog.noAr ? (vAlvo > (jogador.vAnda || 0) ? 7 : 2.2) : (vAlvo > (jogador.vAnda || 0) ? 11 : 14);
+          jogador.vAnda = (jogador.vAnda || 0) + (vAlvo - (jogador.vAnda || 0)) * (1 - Math.exp(-dt * taxaMov));
+          if (jogador.vAnda < .03) jogador.vAnda = 0;
+          vel = jogador.vAnda;
+          if (vel > 0) {
+            frente.set(Math.sin(j.rotation.y), 0, Math.cos(j.rotation.y)); j.position.addScaledVector(frente, vel * dt);
+            camYaw += Math.sin(anguloDif(camYaw, j.rotation.y)) * Math.min(1, vel / VEL_CORRIDA) * 1.5 * dt; // correndo de lado, a câmera vem para trás
+          }
+          colidir(j.position, .32);
+          const saida = SAIDAS.find((s) => dentro(s.zona, j.position.x, j.position.z));
+          if (saida) abrirDialogo(saida);
+        } else { jogador.vAnda = jogador.vGiro = 0; puloJog.buffer = 0; }
+
+        // física do pulo: alto e flutuante (~2,3 m, ~1,2 s), corte ao soltar Espaço cedo, jump buffer, pouso no teto dos carros e sombra no chão
+        const yChao = Math.max(naCalcada(j.position.x, j.position.z) ? .16 : 0, tetoCarroSob(j.position.x, j.position.z, j.position.y)); // ou o teto do carro
+        if (puloJog.buffer > 0) puloJog.buffer = Math.max(0, puloJog.buffer - dt);
+        if (!puloJog.noAr) puloJog.coyote = .08;
+        else if (puloJog.coyote > 0) puloJog.coyote = Math.max(0, puloJog.coyote - dt);
+        if (jogando && !dialogo.aberto && !carinho.ativo && puloJog.buffer > 0 && (!puloJog.noAr || puloJog.coyote > 0)) {
+          dispararPulo();
+        }
+        if (puloJog.noAr) {
+          if (puloJog.vy > PULO_CORTE && !teclas.has(' ')) puloJog.vy = PULO_CORTE; // soltou cedo: pulinho menor
+          const flutua = Math.abs(puloJog.vy) < PULO_FAIXA_FLUTUA ? PULO_FLUTUA : 1; // fica um instante no alto
+          puloJog.vy -= GRAV_PULO * (puloJog.vy < 0 ? PULO_QUEDA : 1) * flutua * dt;
+          j.position.y += puloJog.vy * dt;
+          if (j.position.y <= yChao && puloJog.vy <= 0) {
+            j.position.y = yChao;
+            puloJog.noAr = false;
+            puloJog.vy = 0;
+            puloJog.pousoDur = vel > 2.2 ? .13 : .19;
+            puloJog.pousoT = puloJog.pousoDur;
+          }
+        } else if (j.position.y - yChao > .3) { puloJog.noAr = true; puloJog.vy = 0; } // o carro saiu de baixo dos pés: cai
+        else j.position.y += (yChao - j.position.y) * Math.min(1, dt * 14);
+        if (puloJog.pousoT > 0) {
+          puloJog.pousoT = Math.max(0, puloJog.pousoT - dt);
+          puloJog.pousoW = suave(puloJog.pousoT / puloJog.pousoDur);
+        } else {
+          puloJog.pousoW = 0;
+        }
+        puloJog.h = Math.max(0, j.position.y - yChao);
+        if (jogador.sombra) { // sombra fica sempre no piso embaixo do jogador e encolhe conforme ele sobe
+          jogador.sombra.position.y = .012 - puloJog.h;
+          jogador.sombra.scale.setScalar(Math.max(.46, 1 - puloJog.h * .42));
+          jogador.sombra.material.opacity = .32 * Math.max(.38, 1 - puloJog.h * .45);
+        }
+        animar(jogador, dt, vel, pulso, t, false, petPeso, tPet, puloJog);
+        if (window.__poseTeste) window.__poseTeste(jogador); // gancho de teste: fixa uma fase da corrida para fotografar
+        if (!reduzMov) animarBichos(t, dt, j);
+        animarCoracoes(dt);
+
+        // carros: circulam no anel, entram no túnel desaparecendo suavemente e retornam ciclando entre os 9 modelos
+        for (const c of carros) {
+          if (c.estado === 'espera') {
+            c.espera -= dt;
+            if (c.espera <= 0) {
+              const saidaLivre = carros.every((o) => o === c || o.estado !== 'saindo' || o.u > 11.5);
+              if (saidaLivre) {
+                const n0 = carros.filter((o) => o !== c && o.faixaIdx === 0).length;
+                const n1 = carros.filter((o) => o !== c && o.faixaIdx === 1).length;
+                c.faixaIdx = n0 < n1 ? 0 : n1 < n0 ? 1 : (1 - c.faixaIdx);
+                c.faixa = FAIXAS[c.faixaIdx];
+                aplicarModeloCarro(c, proxSpecCarro(c.specId));
+                c.trocas++;
+                c.estado = 'saindo';
+                c.trilha = TRILHA_SAI[c.faixaIdx];
+                c.u = 0;
+                c.vel = 5.5;
+                c.voltas = rnd() < .75 ? 0 : 1;
+                posicionarCarro(c);
+              }
+            }
             continue;
           }
-        } else if (c.estado === 'saindo') {
-          c.u += passo;
-          if (c.u >= c.trilha.L) {
-            const sobra = c.u - c.trilha.L;
-            c.estado = 'anel';
-            c.trilha = null;
-            c.d = ((D_SAI[c.faixaIdx] + c.faixa.dir * sobra) % c.faixa.c.L + c.faixa.c.L) % c.faixa.c.L;
+          let alvoVel = 5.5;
+          const px = c.g.position.x, pz = c.g.position.z, fx = c.fx, fz = c.fz;
+          if (px < 50.5) {
+            const jdx = j.position.x - px, jdz = j.position.z - pz;
+            const jfwd = jdx * fx + jdz * fz, jlat = Math.abs(-jdx * fz + jdz * fx);
+            if (jfwd > .4 && jfwd < 4.8 && jlat < 1.55) alvoVel = 0;
+          }
+          for (const o of carros) { // segue só quem vai no mesmo sentido e na mesma faixa; quem cruza é resolvido pelo gestor do cruzamento
+            if (o === c || o.estado === 'espera' || o.op <= .2) continue;
+            const odx = o.g.position.x - px, odz = o.g.position.z - pz, fwd = odx * fx + odz * fz;
+            if (fwd <= .3 || fwd >= 8.2) continue;
+            if (Math.abs(-odx * fz + odz * fx) >= 1.7 || fx * o.fx + fz * o.fz < .3) continue;
+            alvoVel = Math.min(alvoVel, Math.max(0, (fwd - 4.7) * 2.4));
+          }
+          for (const w of PEDESTRES) { // pedestre à frente (atravessando na faixa): para e espera ele passar
+            const wdx = w.p.g.position.x - px, wdz = w.p.g.position.z - pz, wf = wdx * fx + wdz * fz;
+            if (wf > .3 && wf < 5.5 && Math.abs(-wdx * fz + wdz * fx) < 1.5) alvoVel = 0;
+          }
+          alvoVel = Math.min(alvoVel, cruzamento(c, px, pz, fx, fz, t));
+          const taxaVel = alvoVel < c.vel ? 7.0 : 3.5;
+          c.vel += (Math.max(0, alvoVel) - c.vel) * Math.min(1, dt * taxaVel);
+          const passo = c.vel * dt;
+          if (c.estado === 'anel') {
+            const { c: cam, dir } = c.faixa;
+            const dAntes = ((c.d % cam.L) + cam.L) % cam.L;
+            const dEnt = D_ENT[c.faixaIdx];
+            const distEnt = (((dEnt - dAntes) * dir) % cam.L + cam.L) % cam.L;
+            if (passo > 0 && distEnt <= passo && (distEnt > 0 || passo > .001)) {
+              if (c.voltas > 0) {
+                c.voltas--;
+                c.d = ((c.d + dir * passo) % cam.L + cam.L) % cam.L;
+              } else {
+                c.estado = 'entrando';
+                c.trilha = TRILHA_ENT[c.faixaIdx];
+                c.u = Math.max(0, passo - distEnt);
+              }
+            } else {
+              c.d = ((c.d + dir * passo) % cam.L + cam.L) % cam.L;
+            }
+          } else if (c.estado === 'entrando') {
+            c.u += passo;
+            if (c.u >= c.trilha.L) {
+              c.u = c.trilha.L;
+              posicionarCarro(c);
+              c.estado = 'espera';
+              c.espera = .7 + rnd() * 2.0;
+              c.vel = 0;
+              continue;
+            }
+          } else if (c.estado === 'saindo') {
+            c.u += passo;
+            if (c.u >= c.trilha.L) {
+              const sobra = c.u - c.trilha.L;
+              c.estado = 'anel';
+              c.trilha = null;
+              c.d = ((D_SAI[c.faixaIdx] + c.faixa.dir * sobra) % c.faixa.c.L + c.faixa.c.L) % c.faixa.c.L;
+            }
+          }
+          posicionarCarro(c);
+          const faseCar = c.estado === 'anel' ? c.d : c.u;
+          if (c.mesh && !reduzMov) c.mesh.position.y = Math.sin(t * 24 + faseCar) * .01 * (c.vel / 5.5);
+          for (const r of c.rodas) r.rotation.x += c.vel * dt / .32;
+        }
+        // pedestres
+        for (const w of PEDESTRES) {
+          w.rota.ponto(w.d + w.dir * 1.1, tmpA);
+          let vAlvoW = Math.hypot(tmpA.x - j.position.x, tmpA.z - j.position.z) < 1.1 ? 0 : w.vel;
+          if (vAlvoW > 0 && w.rota.travessia) { const tr = w.rota.travessia(w.d); if (tr && tr.falta < .8 && carroAmeaca(tr.a, tr.b)) vAlvoW = 0; } // espera na beira da faixa
+          w.vAt = (w.vAt ?? vAlvoW) + (vAlvoW - (w.vAt ?? vAlvoW)) * (1 - Math.exp(-dt * 5)); const vw = Math.abs(w.vAt) < .03 ? 0 : w.vAt;
+          w.d += w.dir * vw * dt;
+          w.rota.ponto(w.d, tmpA); w.rota.ponto(w.d + w.dir * .3, tmpB);
+          w.p.g.position.set(tmpA.x, naCalcada(tmpA.x, tmpA.z) ? .16 : 0, tmpA.z); w.p.g.rotation.y = Math.atan2(tmpB.x - tmpA.x, tmpB.z - tmpA.z);
+          w.p.g.visible = Math.hypot(tmpA.x - camera.position.x, tmpA.z - camera.position.z) > ((dialogo.aberto || carinho.ativo) ? 3.2 : 1.4); // não tapa a câmera
+          animar(w.p, dt, vw, pulso, t);
+          if (w.p.face && w.p.exprs && t > w.piscaEm) { w.p.face.map = w.p.exprs.pisca; if (t > w.piscaEm + .13) { w.p.face.map = w.p.exprs.neutro; w.piscaEm = t + 2 + rnd() * 3; } }
+        }
+        for (const m of MORADORES) animar(m.p, dt, 0, pulso, t + m.pos[0], dialogo.aberto && dialogo.npc?.p === m.p && dialogo.digitando);
+        // histórias e NPCs especiais
+        perto = null; pertoCao = null; let menor = 2.2;
+        for (const n of HISTORIAS) {
+          const falando = dialogo.aberto && dialogo.npc === n;
+          if (n.caoNpc) {
+            animarCaoNpc(n, dt, t, j, (falando && dialogo.digitando) || window.__falaTeste);
+            const d = Math.hypot(j.position.x - n.pos[0], j.position.z - n.pos[1]);
+            if (d < menor) { menor = d; perto = n; }
+            n.p.marcador.visible = !falando && !(carinho.ativo && carinho.alvo === n);
+            n.p.marcador.position.y = n.p.baseMarcador + (reduzMov ? 0 : Math.sin(t * 3.5) * .045);
+            n.p.marcador.rotation.y = t * 1.8;
+            n.p.marcador.material.color.set(n.visto ? P.sinal : P.ciano);
+            continue;
+          }
+          if (n.spriteNpc) { // NPC do convidado em sprite: só troca o quadro; o sprite já encara a câmera
+            animarSpriteNpc(n, t, falando && dialogo.digitando);
+            const d = Math.hypot(j.position.x - n.pos[0], j.position.z - n.pos[1]);
+            if (d < menor) { menor = d; perto = n; }
+            n.p.marcador.visible = !falando; n.p.marcador.rotation.y = t * 1.5;
+            n.p.marcador.position.y = n.p.baseMarcador + (reduzMov ? 0 : Math.sin(t * 3 + n.pos[0]) * .05);
+            n.p.marcador.material.color.set(n.visto ? P.sinal : P.ciano);
+            continue;
+          }
+          const dx = j.position.x - n.pos[0], dz = j.position.z - n.pos[1];
+          const dBase = Math.hypot(dx, dz);
+          const d = n.parceiro ? Math.min(dBase, Math.hypot(j.position.x - n.parceiro.pos[0], j.position.z - n.parceiro.pos[1])) : dBase;
+          if (d < menor) { menor = d; perto = n; }
+          const falaParc = falando && !!n.falas[dialogo.i]?.parceiro;
+          const falaPrinc = falando && !falaParc;
+          const angJog = Math.atan2(dx, dz);
+          const alvoRot = n.parceiro
+            ? (falaParc ? n.rot + anguloDif(n.rot, angJog) * .25 : (falando || dBase < 3.4 ? angJog : n.rot))
+            : (d < 4.5 ? angJog : n.rot);
+          n.ang += anguloDif(n.ang, alvoRot) * (1 - Math.exp(-dt * 5)); n.p.g.rotation.y = n.ang;
+          animar(n.p, dt, 0, pulso, t + n.pos[0], (falaPrinc && dialogo.digitando) || window.__falaTeste);
+          if (n.parceiro) {
+            const pa = n.parceiro, pdx = j.position.x - pa.pos[0], pdz = j.position.z - pa.pos[1];
+            const pAngJog = Math.atan2(pdx, pdz);
+            const pAlvo = falaParc ? pa.rot + anguloDif(pa.rot, pAngJog) * .55 : (falando ? pa.rot : (d < 3.0 ? pAngJog : pa.rot));
+            pa.ang += anguloDif(pa.ang, pAlvo) * (1 - Math.exp(-dt * 5)); pa.p.g.rotation.y = pa.ang;
+            animar(pa.p, dt, 0, pulso, t + pa.pos[0], falaParc && dialogo.digitando);
+          }
+          n.p.marcador.visible = !falando; n.p.marcador.position.y = n.p.baseMarcador + (reduzMov ? 0 : Math.sin(t * 3 + n.pos[0]) * .05); n.p.marcador.rotation.y = t * 1.5;
+          n.p.marcador.material.color.set(n.visto ? P.sinal : P.choque);
+          if (n.p.face && n.p.exprs) {
+            if (falaPrinc && dialogo.digitando) n.p.face.map = n.p.exprs[Math.floor(t * 8) % 2 ? 'fala' : 'neutro'];
+            else if (!falando && t > n.piscaEm) { n.p.face.map = n.p.exprs.pisca; if (t > n.piscaEm + .13) { n.p.face.map = n.p.exprs.neutro; n.piscaEm = t + 2 + rnd() * 3; } }
           }
         }
-        posicionarCarro(c);
-        const faseCar = c.estado === 'anel' ? c.d : c.u;
-        if (c.mesh && !reduzMov) c.mesh.position.y = Math.sin(t * 24 + faseCar) * .01 * (c.vel / 5.5);
-        for (const r of c.rodas) r.rotation.x += c.vel * dt / .32;
-      }
-      // pedestres
-      for (const w of PEDESTRES) {
-        w.rota.ponto(w.d + w.dir * 1.1, tmpA);
-        let vAlvoW = Math.hypot(tmpA.x - j.position.x, tmpA.z - j.position.z) < 1.1 ? 0 : w.vel;
-        if (vAlvoW > 0 && w.rota.travessia) { const tr = w.rota.travessia(w.d); if (tr && tr.falta < .8 && carroAmeaca(tr.a, tr.b)) vAlvoW = 0; } // espera na beira da faixa
-        w.vAt = (w.vAt ?? vAlvoW) + (vAlvoW - (w.vAt ?? vAlvoW)) * (1 - Math.exp(-dt * 5)); const vw = Math.abs(w.vAt) < .03 ? 0 : w.vAt;
-        w.d += w.dir * vw * dt;
-        w.rota.ponto(w.d, tmpA); w.rota.ponto(w.d + w.dir * .3, tmpB);
-        w.p.g.position.set(tmpA.x, naCalcada(tmpA.x, tmpA.z) ? .16 : 0, tmpA.z); w.p.g.rotation.y = Math.atan2(tmpB.x - tmpA.x, tmpB.z - tmpA.z);
-        w.p.g.visible = Math.hypot(tmpA.x - camera.position.x, tmpA.z - camera.position.z) > ((dialogo.aberto || carinho.ativo) ? 3.2 : 1.4); // não tapa a câmera
-        animar(w.p, dt, vw, pulso, t);
-        if (w.p.face && w.p.exprs && t > w.piscaEm) { w.p.face.map = w.p.exprs.pisca; if (t > w.piscaEm + .13) { w.p.face.map = w.p.exprs.neutro; w.piscaEm = t + 2 + rnd() * 3; } }
-      }
-      for (const m of MORADORES) animar(m.p, dt, 0, pulso, t + m.pos[0], dialogo.aberto && dialogo.npc?.p === m.p && dialogo.digitando);
-      // histórias e NPCs especiais
-      perto = null; pertoCao = null; let menor = 2.2;
-      for (const n of HISTORIAS) {
-        const falando = dialogo.aberto && dialogo.npc === n;
-        if (n.caoNpc) {
-          animarCaoNpc(n, dt, t, j, (falando && dialogo.digitando) || window.__falaTeste);
-          const d = Math.hypot(j.position.x - n.pos[0], j.position.z - n.pos[1]);
-          if (d < menor) { menor = d; perto = n; }
-          n.p.marcador.visible = !falando && !(carinho.ativo && carinho.alvo === n);
-          n.p.marcador.position.y = n.p.baseMarcador + (reduzMov ? 0 : Math.sin(t * 3.5) * .045);
-          n.p.marcador.rotation.y = t * 1.8;
-          n.p.marcador.material.color.set(n.visto ? P.sinal : P.ciano);
-          continue;
-        }
-        if (n.spriteNpc) { // NPC do convidado em sprite: só troca o quadro; o sprite já encara a câmera
-          animarSpriteNpc(n, t, falando && dialogo.digitando);
-          const d = Math.hypot(j.position.x - n.pos[0], j.position.z - n.pos[1]);
-          if (d < menor) { menor = d; perto = n; }
-          n.p.marcador.visible = !falando; n.p.marcador.rotation.y = t * 1.5;
-          n.p.marcador.position.y = n.p.baseMarcador + (reduzMov ? 0 : Math.sin(t * 3 + n.pos[0]) * .05);
-          n.p.marcador.material.color.set(n.visto ? P.sinal : P.ciano);
-          continue;
-        }
-        const dx = j.position.x - n.pos[0], dz = j.position.z - n.pos[1];
-        const dBase = Math.hypot(dx, dz);
-        const d = n.parceiro ? Math.min(dBase, Math.hypot(j.position.x - n.parceiro.pos[0], j.position.z - n.parceiro.pos[1])) : dBase;
-        if (d < menor) { menor = d; perto = n; }
-        const falaParc = falando && !!n.falas[dialogo.i]?.parceiro;
-        const falaPrinc = falando && !falaParc;
-        const angJog = Math.atan2(dx, dz);
-        const alvoRot = n.parceiro
-          ? (falaParc ? n.rot + anguloDif(n.rot, angJog) * .25 : (falando || dBase < 3.4 ? angJog : n.rot))
-          : (d < 4.5 ? angJog : n.rot);
-        n.ang += anguloDif(n.ang, alvoRot) * (1 - Math.exp(-dt * 5)); n.p.g.rotation.y = n.ang;
-        animar(n.p, dt, 0, pulso, t + n.pos[0], (falaPrinc && dialogo.digitando) || window.__falaTeste);
-        if (n.parceiro) {
-          const pa = n.parceiro, pdx = j.position.x - pa.pos[0], pdz = j.position.z - pa.pos[1];
-          const pAngJog = Math.atan2(pdx, pdz);
-          const pAlvo = falaParc ? pa.rot + anguloDif(pa.rot, pAngJog) * .55 : (falando ? pa.rot : (d < 3.0 ? pAngJog : pa.rot));
-          pa.ang += anguloDif(pa.ang, pAlvo) * (1 - Math.exp(-dt * 5)); pa.p.g.rotation.y = pa.ang;
-          animar(pa.p, dt, 0, pulso, t + pa.pos[0], falaParc && dialogo.digitando);
-        }
-        n.p.marcador.visible = !falando; n.p.marcador.position.y = n.p.baseMarcador + (reduzMov ? 0 : Math.sin(t * 3 + n.pos[0]) * .05); n.p.marcador.rotation.y = t * 1.5;
-        n.p.marcador.material.color.set(n.visto ? P.sinal : P.choque);
-        if (n.p.face && n.p.exprs) {
-          if (falaPrinc && dialogo.digitando) n.p.face.map = n.p.exprs[Math.floor(t * 8) % 2 ? 'fala' : 'neutro'];
-          else if (!falando && t > n.piscaEm) { n.p.face.map = n.p.exprs.pisca; if (t > n.piscaEm + .13) { n.p.face.map = n.p.exprs.neutro; n.piscaEm = t + 2 + rnd() * 3; } }
-        }
-      }
-      for (const n of CONVERSAS) { // vira para quem chega e mexe a boca enquanto fala
+      for (const n of CONVERSAS) { // vira para quem chega e mexe a boca enquanto fala; props fixos (orelhão) mantêm orientação
         const dx = j.position.x - n.pos[0], dz = j.position.z - n.pos[1], d = Math.hypot(dx, dz);
         if (d < menor) { menor = d; perto = n; }
-        n.ang += anguloDif(n.ang, d < 4.5 ? Math.atan2(dx, dz) : n.rot) * (1 - Math.exp(-dt * 5)); n.p.g.rotation.y = n.ang;
         const falando = dialogo.aberto && dialogo.npc === n;
+        if (!n.fixo) {
+          n.ang += anguloDif(n.ang, d < 4.5 ? Math.atan2(dx, dz) : n.rot) * (1 - Math.exp(-dt * 5)); n.p.g.rotation.y = n.ang;
+        }
+        if (n.orelhao) {
+          n.p.marcador.visible = !falando;
+          n.p.marcador.position.y = n.p.baseMarcador + (reduzMov ? 0 : Math.sin(t * 3.2) * .055);
+          n.p.marcador.rotation.y = t * 1.6;
+          n.p.marcador.material.color.set(n.visto ? P.ciano : P.sinal);
+          const cicloToque = t % 3.6;
+          const tocando = !falando && !reduzMov && d < 7.5 && cicloToque < 1.05;
+          if (falando) {
+            // monofone levemente desencostado do gancho enquanto está na linha
+            n.p.monofone.position.set(n.p.monofoneBase.x - .018, n.p.monofoneBase.y + .035, n.p.monofoneBase.z + .065);
+            n.p.monofone.rotation.set(.18, .22, .12);
+            n.p.ondas.visible = false;
+          } else if (tocando) {
+            n.p.monofone.position.copy(n.p.monofoneBase);
+            n.p.monofone.rotation.set(0, 0, Math.sin(t * 42) * .11);
+            n.p.ondas.visible = true;
+            const escOnda = .88 + (cicloToque % .35) * .9;
+            n.p.ondas.scale.setScalar(escOnda);
+          } else {
+            n.p.monofone.position.copy(n.p.monofoneBase);
+            n.p.monofone.rotation.set(0, 0, 0);
+            n.p.ondas.visible = false;
+          }
+        }
         if (falando && n.p.face && n.p.exprs) n.p.face.map = n.p.exprs[dialogo.digitando && Math.floor(t * 8) % 2 ? 'fala' : 'neutro'];
       }
       if (!perto) {
@@ -5865,9 +7014,9 @@
       if (camYawAlvo !== null) { const dc = anguloDif(camYaw, camYawAlvo); camYaw += dc * (1 - Math.exp(-dt * 3.5)); if (Math.abs(dc) < .01) camYawAlvo = null; }
       if (!window.__camLivre) posicionarCamera(dt);
       if (jogando && (perto || pertoCao) && !dialogo.aberto && !carinho.ativo) {
-        const rot = perto ? 'Falar' : 'Carinho';
+        const rot = perto ? (perto.acaoPrompt || 'Falar') : 'Carinho';
         if (promptRotulo !== rot) { promptRotulo = rot; UI.prompt.innerHTML = `${rot} <kbd>E</kbd>`; }
-        if (perto) { v.copy(perto.p.g.position); v.y += (perto.p.altura || 1.8) + (perto.caoNpc ? .52 : .75); }
+        if (perto) { v.copy(perto.p.g.position); v.y += perto.orelhao ? 2.86 : (perto.p.altura || 1.8) + (perto.caoNpc ? .52 : .75); }
         else { v.copy(pertoCao.g.position); v.y += (pertoCao.altura || .7) + .42; }
         v.project(camera);
         UI.prompt.style.left = ((v.x + 1) / 2 * innerWidth) + 'px'; UI.prompt.style.top = ((1 - v.y) / 2 * innerHeight) + 'px';
@@ -5876,33 +7025,34 @@
       if (jogando) desenharMapa(t);
       renderer.render(cena, camera);
     }
-    posicionarCamera(0, true);
-    quadro();
-    // luz assada por vértice (como o PS1 fazia): direção fixa do sol + céu; nada é calculado por quadro
-    function assar(raiz) {
-      const L = new THREE.Vector3(-.5, .75, .45).normalize(), nm = new THREE.Matrix3(), nv = new THREE.Vector3();
-      raiz.updateMatrixWorld(true);
-      raiz.traverse(o => {
-        if (!o.isMesh || o.userData.semAssar || ![].concat(o.material).some(m => m.vertexColors)) return;
-        if (o.geometry.userData.assado) o.geometry = o.geometry.clone();
-        const g = o.geometry, n = g.attributes.normal; g.userData.assado = true;
-        const cor = new Float32Array(g.attributes.position.count * 3).fill(1);
-        if (n) {
-          nm.getNormalMatrix(o.matrixWorld);
-          for (let i = 0; i < n.count; i++) {
-            nv.fromBufferAttribute(n, i).applyMatrix3(nm).normalize();
-            const k = Math.min(1.06, .6 + .4 * Math.max(0, nv.dot(L)) + .1 * Math.max(0, nv.y)); cor[i * 3] = cor[i * 3 + 1] = cor[i * 3 + 2] = k;
-          }
+        posicionarCamera(0, true);
+        quadro();
+        // luz assada por vértice (como o PS1 fazia): direção fixa do sol + céu; nada é calculado por quadro
+        function assar(raiz) {
+          const L = new THREE.Vector3(-.5, .75, .45).normalize(), nm = new THREE.Matrix3(), nv = new THREE.Vector3();
+          raiz.updateMatrixWorld(true);
+          raiz.traverse(o => {
+            if (!o.isMesh || o.userData.semAssar || ![].concat(o.material).some(m => m.vertexColors)) return;
+            if (o.geometry.userData.assado) o.geometry = o.geometry.clone();
+            const g = o.geometry, n = g.attributes.normal; g.userData.assado = true;
+            const cor = new Float32Array(g.attributes.position.count * 3).fill(1);
+            if (n) {
+              nm.getNormalMatrix(o.matrixWorld);
+              for (let i = 0; i < n.count; i++) {
+                nv.fromBufferAttribute(n, i).applyMatrix3(nm).normalize();
+                const k = Math.min(1.06, .6 + .4 * Math.max(0, nv.dot(L)) + .1 * Math.max(0, nv.y)); cor[i * 3] = cor[i * 3 + 1] = cor[i * 3 + 2] = k;
+              }
+            }
+            g.setAttribute('color', new THREE.BufferAttribute(cor, 3));
+          });
         }
-        g.setAttribute('color', new THREE.BufferAttribute(cor, 3));
-      });
-    }
-    assar(cena);
-    window.__esquina = {
-      VAGAS, ARTE, P, npcConvidado, BICHOS, BECOS, jogador, HISTORIAS, carros, PEDESTRES, abrirDialogo, iniciarCarinho, CORACOES, camera, cena, SAIDAS, AREAS, dialogo, trem,
-      puloJog, dispararPulo,
-      definirCam: (y) => { camYaw = y; camYawAlvo = null; }, lerCam: () => camYaw, LOJA, anim: { CORRIDA, PASSO, BASE, JUNTAS, OSSO, amostra, JEITOS, pose, PULO_SOBE, PULO_APICE, PULO_CAI, PULO_POUSO }
-    };
+        assar(cena);
+        window.__esquina = {
+          VAGAS, ARTE, P, npcConvidado, BICHOS, BECOS, jogador, HISTORIAS, carros, PEDESTRES, abrirDialogo, iniciarCarinho, CORACOES, camera, cena, SAIDAS, AREAS, dialogo, trem,
+          VAGAS, ARTE, P, npcConvidado, BICHOS, BECOS, jogador, HISTORIAS, CONVERSAS, ORELHAO_OBJ, ORELHAO_POS, carros, PEDESTRES, abrirDialogo, iniciarCarinho, CORACOES, camera, cena, SAIDAS, AREAS, dialogo, trem,
+          puloJog, dispararPulo,
+          definirCam: (y) => { camYaw = y; camYawAlvo = null; }, lerCam: () => camYaw, LOJA, anim: { CORRIDA, PASSO, BASE, JUNTAS, OSSO, amostra, JEITOS, pose, PULO_SOBE, PULO_APICE, PULO_CAI, PULO_POUSO }
+        };
   </script>
 </body>
 

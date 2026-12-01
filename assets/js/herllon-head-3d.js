@@ -295,6 +295,20 @@ function criarCabeloOpcao6(prefeitaRaw) {
   return g;
 }
 
+let cacheAssets = null;
+function carregarAssetsCabeca() {
+  if (!cacheAssets) {
+    const texLoader = new THREE.TextureLoader();
+    cacheAssets = Promise.all([
+      extrairCabecaRawDAE(`./modelos/produtor_de_tv.dae${VER}`),
+      extrairCabecaRawDAE(`./modelos/prefeita.dae${VER}`),
+      carregarTexPS1(texLoader, `./modelos/herllon_cabeca.png${VER}`),
+      carregarTexPS1(texLoader, `./modelos/herllon_cabeca_pisca.png${VER}`),
+    ]);
+  }
+  return cacheAssets;
+}
+
 export async function montarCabecaHerllon(container) {
   if (!container) return;
 
@@ -314,13 +328,7 @@ export async function montarCabecaHerllon(container) {
   camera.position.set(0, 0.04, 3.78);
   camera.lookAt(0, 0.02, 0);
 
-  const texLoader = new THREE.TextureLoader();
-  const [cabecaRaw, prefeitaRaw, texAberta, texPisca] = await Promise.all([
-    extrairCabecaRawDAE(`./modelos/produtor_de_tv.dae${VER}`),
-    extrairCabecaRawDAE(`./modelos/prefeita.dae${VER}`),
-    carregarTexPS1(texLoader, `./modelos/herllon_cabeca.png${VER}`),
-    carregarTexPS1(texLoader, `./modelos/herllon_cabeca_pisca.png${VER}`),
-  ]);
+  const [cabecaRaw, prefeitaRaw, texAberta, texPisca] = await carregarAssetsCabeca();
   const cabecaGeo = assarPS1(cabecaRaw, null, 0.76, 1.07);
 
   const raiz = new THREE.Group();
@@ -493,4 +501,169 @@ export async function montarCabecaHerllon(container) {
     talkPulse,
     cabecaGrupo,
   };
+}
+
+export async function montarPortraitHerllon(container) {
+  if (!container) return null;
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'dlg-portrait-canvas';
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', 'Retrato 3D de Herllon Alves falando ao telefone');
+  canvas.style.cssText = 'width:100%;height:100%;display:block;cursor:pointer;';
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setClearColor(0x000000, 0);
+
+  const cena = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(25, 1, 0.1, 20);
+  camera.position.set(0, 0.06, 3.52);
+  camera.lookAt(0, 0.03, 0);
+
+  const [cabecaRaw, prefeitaRaw, texAberta, texPisca] = await carregarAssetsCabeca();
+  const cabecaGeo = assarPS1(cabecaRaw, null, 0.78, 1.09);
+
+  const raiz = new THREE.Group();
+  cena.add(raiz);
+
+  const cabecaGrupo = new THREE.Group();
+  raiz.add(cabecaGrupo);
+
+  const matCabeca = new THREE.MeshBasicMaterial({
+    map: texAberta,
+    vertexColors: true,
+    alphaTest: 0.5,
+    side: THREE.DoubleSide,
+  });
+  cabecaGrupo.add(new THREE.Mesh(cabecaGeo, matCabeca));
+  cabecaGrupo.add(criarOrelhas());
+  cabecaGrupo.add(criarOculos());
+  cabecaGrupo.add(criarCabeloOpcao6(prefeitaRaw));
+
+  container.innerHTML = '';
+  container.appendChild(canvas);
+
+  const reduzMov = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  let ativo = false, falando = false, rafId = 0;
+  let alvoX = 0.24, alvoY = -0.02; // olhar amigável voltado para o texto do diálogo à direita
+  let curYaw = 0.18, curPitch = -0.01, curRoll = -0.02;
+  let nodVel = 0, nodOff = 0, ultimoMov = 0;
+  let piscandoAte = 0, proxPisca = performance.now() + 2200;
+
+  function resize() {
+    const r = container.getBoundingClientRect();
+    const w = Math.max(82, Math.round(r.width || 112));
+    const h = Math.max(82, Math.round(r.height || 112));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', () => { if (ativo) resize(); });
+
+  window.addEventListener('pointermove', (ev) => {
+    if (!ativo) return;
+    const r = canvas.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const cx = r.left + r.width * 0.5;
+    const cy = r.top + r.height * 0.5;
+    const dx = (ev.clientX - cx) / Math.max(220, window.innerWidth * 0.45);
+    const dy = (ev.clientY - cy) / Math.max(180, window.innerHeight * 0.45);
+    alvoX = 0.16 + Math.tanh(dx * 0.95) * 0.65;
+    alvoY = Math.tanh(dy * 0.85) * 0.55;
+    ultimoMov = performance.now();
+  }, { passive: true });
+
+  function piscarAgora(ms = 110) {
+    piscandoAte = performance.now() + ms;
+    matCabeca.map = texPisca;
+  }
+
+  function pulsar(intens = 2.0) {
+    if (!reduzMov) nodVel = intens;
+    piscarAgora(95);
+  }
+
+  canvas.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    pulsar(2.4);
+  });
+
+  function renderizar(agora, dt) {
+    const t = agora / 1000;
+    if (piscandoAte > 0 && agora >= piscandoAte) {
+      piscandoAte = 0;
+      matCabeca.map = texAberta;
+    } else if (piscandoAte === 0 && agora >= proxPisca) {
+      piscarAgora(105);
+      proxPisca = agora + (falando ? 1800 + Math.random() * 1900 : 2600 + Math.random() * 2600);
+    }
+
+    let tx = (agora - ultimoMov) < 4200 ? alvoX : 0.24;
+    let ty = (agora - ultimoMov) < 4200 ? alvoY : -0.02;
+    let talkPitch = 0, talkYaw = 0, talkRoll = 0, talkBob = 0;
+    if (!reduzMov) {
+      if (falando) {
+        talkPitch = Math.sin(t * 11.2) * 0.048 + Math.sin(t * 5.7) * 0.024;
+        talkYaw = Math.sin(t * 3.8) * 0.075;
+        talkRoll = Math.sin(t * 4.6 + 0.6) * 0.055;
+        talkBob = Math.abs(Math.sin(t * 5.6)) * 0.028;
+      } else {
+        tx += Math.sin(t * 0.7) * 0.10;
+        ty += Math.sin(t * 0.45 + 0.9) * 0.06;
+      }
+    }
+
+    const alvoYaw = THREE.MathUtils.clamp(tx * 0.56 + talkYaw, -0.58, 0.58);
+    const alvoPitch = THREE.MathUtils.clamp(ty * 0.34, -0.34, 0.34);
+    const k = 1 - Math.exp(-dt * 9);
+    curYaw += (alvoYaw - curYaw) * k;
+    curPitch += (alvoPitch - curPitch) * k;
+    const alvoRoll = THREE.MathUtils.clamp(-curYaw * 0.12 + talkRoll, -0.16, 0.16);
+    curRoll += (alvoRoll - curRoll) * (1 - Math.exp(-dt * 8));
+
+    nodVel += (-52 * nodOff - 9.5 * nodVel) * dt;
+    nodOff += nodVel * dt;
+
+    cabecaGrupo.rotation.order = 'YXZ';
+    cabecaGrupo.rotation.y = curYaw;
+    cabecaGrupo.rotation.x = curPitch + nodOff + talkPitch;
+    cabecaGrupo.rotation.z = curRoll;
+
+    raiz.position.y = (reduzMov ? 0 : Math.sin(t * 2.1) * 0.032 + talkBob) + 0.02;
+    renderer.render(cena, camera);
+  }
+
+  let tAnt = performance.now();
+  function quadro(agora) {
+    if (!ativo) { rafId = 0; return; }
+    rafId = requestAnimationFrame(quadro);
+    const dt = Math.min(0.05, (agora - tAnt) / 1000);
+    tAnt = agora;
+    renderizar(agora, dt);
+  }
+
+  const ctrl = {
+    setAtivo(flag) {
+      ativo = !!flag;
+      if (ativo) {
+        resize();
+        tAnt = performance.now();
+        proxPisca = tAnt + 1800;
+        renderizar(tAnt, 0.016);
+        if (!rafId) rafId = requestAnimationFrame(quadro);
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    },
+    setFalando(flag) {
+      falando = !!flag;
+    },
+    pulsar,
+    cabecaGrupo,
+  };
+  window.__herllonPortrait = ctrl;
+  return ctrl;
 }
